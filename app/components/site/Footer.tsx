@@ -3,7 +3,7 @@ import CookieResetButton from '../CookieResetButton';
 import { villes } from '../../lib/villes-data';
 import { AUDIT_LINK, CONTACT, SERVICES } from '../../lib/site';
 
-const linkCls = 'text-[15px] text-gray-600 transition-colors duration-150 hover:text-gray-900';
+const linkCls = 'whitespace-nowrap text-[15px] text-gray-600 transition-colors duration-150 hover:text-gray-900';
 
 function Column({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -21,7 +21,7 @@ export default function Footer() {
     <footer className="border-t border-gray-200 bg-gray-50">
       <div className="mx-auto max-w-6xl px-4 pt-16 pb-10 sm:px-6 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-4">
+          <div className="lg:col-span-3">
             <Link href="/" translate="no" className="text-[22px] font-bold tracking-[-0.02em] text-gray-900">
               Atelier<span className="text-gray-400">Code</span>
             </Link>
@@ -41,7 +41,7 @@ export default function Footer() {
             </address>
           </div>
 
-          <div className="grid gap-10 sm:grid-cols-3 lg:col-span-8">
+          <div className="grid gap-10 sm:grid-cols-[1.1fr_0.8fr_1.6fr] lg:col-span-9">
             <Column title="Services">
               {[...SERVICES, AUDIT_LINK].map((s) => (
                 <li key={s.href}>
@@ -62,13 +62,19 @@ export default function Footer() {
                 </li>
               ))}
             </Column>
-            <Column title="Zones d’intervention">
-              {zones.map((z) => (
-                <li key={z.slug}>
-                  <Link href={`/agence-web/${z.slug}`} className={linkCls}>Agence web {z.nom}</Link>
-                </li>
-              ))}
-            </Column>
+            <div>
+              <h2 className="text-sm font-medium text-gray-900">Zones d’intervention</h2>
+              {/* Deux colonnes de noms courts : la liste ne rallonge plus le pied de page. */}
+              <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-3">
+                {zones.map((z) => (
+                  <li key={z.slug}>
+                    <Link href={`/agence-web/${z.slug}`} className={linkCls} title={`Agence web ${z.nom}`}>
+                      {z.nom}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
 
