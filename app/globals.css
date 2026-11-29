@@ -101,6 +101,9 @@ input, textarea, select {
 .service-card-arrow {
   transition: transform 200ms var(--ease-out), color 150ms ease;
 }
+.service-card-photo {
+  transition: transform 700ms var(--ease-out);
+}
 .service-card:focus-visible {
   border-color: var(--ink);
 }
@@ -112,6 +115,9 @@ input, textarea, select {
   .service-card:hover .service-card-arrow {
     transform: translate(2px, -2px);
     color: var(--ink);
+  }
+  .service-card:hover .service-card-photo {
+    transform: scale(1.04);
   }
 }
 

@@ -1,6 +1,8 @@
 import Audit from '../components/Audit';
 import FormContact from '../components/site/FormContact';
-import { Container, JsonLd, Prose, Section, Split } from '../components/site/ui';
+import { Container, JsonLd, Prose, Section } from '../components/site/ui';
+import RevealImage from '../components/site/RevealImage';
+import { PHOTOS } from '../lib/images';
 import { breadcrumbSchema, pageMetadata } from '../lib/site';
 
 export const metadata = pageMetadata({
@@ -70,7 +72,21 @@ export default function AuditPage() {
       </section>
 
       <Section tone="muted" labelledBy="analyse-title">
-        <Split title="Ce qu’on analyse" id="analyse-title">
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-5">
+            <div className="lg:sticky lg:top-28">
+              <h2 id="analyse-title" className="text-3xl md:text-4xl font-semibold tracking-[-0.025em] text-gray-900">
+                Ce qu’on analyse
+              </h2>
+              <RevealImage
+                photo={PHOTOS.analysisLaptop}
+                parallax
+                sizes="(min-width: 1024px) 440px, 90vw"
+                className="mt-10 aspect-4/3"
+              />
+            </div>
+          </div>
+          <div className="lg:col-span-7">
           <ul className="border-t border-gray-300">
             {ANALYSE.map((a) => (
               <li key={a.title} className="grid gap-2 border-b border-gray-300 py-7 md:grid-cols-[14rem_1fr] md:gap-8">
@@ -82,11 +98,16 @@ export default function AuditPage() {
               </li>
             ))}
           </ul>
-        </Split>
+          </div>
+        </div>
       </Section>
 
       <Section labelledBy="recu-title">
-        <Split title="Ce que vous recevez" id="recu-title">
+        <div className="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
+          <div className="lg:col-span-6">
+          <h2 id="recu-title" className="mb-8 text-3xl md:text-4xl font-semibold tracking-[-0.025em] text-gray-900">
+            Ce que vous recevez
+          </h2>
           <Prose>
             <p>
               Un rapport structuré avec les points prioritaires, des recommandations concrètes, et si pertinent, une proposition d’accompagnement.
@@ -99,7 +120,11 @@ export default function AuditPage() {
           >
             Demander mon audit
           </a>
-        </Split>
+          </div>
+          <div className="lg:col-span-6">
+            <RevealImage photo={PHOTOS.searchConsole} parallax sizes="(min-width: 1024px) 540px, 90vw" className="aspect-4/3" />
+          </div>
+        </div>
       </Section>
 
       <Section tone="muted">

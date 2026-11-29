@@ -11,22 +11,30 @@ import {
   ServiceCard,
   ServiceGrid,
   Split,
-  unsplash,
 } from './ui';
+import { Collage } from './RevealImage';
+import { PHOTOS, type SitePhoto } from '../../lib/images';
 import { SERVICES, breadcrumbSchema, serviceSchema } from '../../lib/site';
 
-const IMAGES: Record<string, { src: string; alt: string }> = {
+/** Photos par service : en-tête, collage (grande + détail), carte. */
+const VISUALS: Record<string, { header: SitePhoto; main: SitePhoto; detail: SitePhoto; card: SitePhoto }> = {
   'applications-metier': {
-    src: unsplash('1551288049-bebda4e38f71'),
-    alt: 'Tableau de bord avec graphiques de performance sur un écran d’ordinateur portable',
+    header: PHOTOS.dashboardLaptop,
+    main: PHOTOS.phoneLaptop,
+    detail: PHOTOS.analyticsCloseup,
+    card: PHOTOS.dashboardLaptop,
   },
   'automatisation-ia': {
-    src: unsplash('1784652852605-6945598f2af3'),
-    alt: 'Salle de serveurs aux armoires alignées',
+    header: PHOTOS.aiKey,
+    main: PHOTOS.analyticsCloseup,
+    detail: PHOTOS.mobileApp,
+    card: PHOTOS.aiKey,
   },
   'sites-web-ecommerce': {
-    src: unsplash('1759752394755-1241472b589d'),
-    alt: 'Mains sur le clavier d’un ordinateur portable affichant une interface web',
+    header: PHOTOS.websiteLaptop,
+    main: PHOTOS.devWorkspace,
+    detail: PHOTOS.searchConsole,
+    card: PHOTOS.devWorkspace,
   },
 };
 
@@ -83,7 +91,7 @@ export default function ServicePage({
         title={h1}
         intro={intro}
         crumbs={[{ label: 'Accueil', href: '/' }, { label: 'Services' }, { label: current.title }]}
-        image={IMAGES[slug]}
+        image={VISUALS[slug].header}
       >
         <div className="mt-10 flex flex-col gap-3 sm:flex-row">
           <ButtonLink href={cta.href}>{cta.label}</ButtonLink>
@@ -98,10 +106,18 @@ export default function ServicePage({
       </Section>
 
       <Section tone="muted" labelledBy="approche-title">
-        <Split title={approachTitle} id="approche-title">
-          <Prose>{approach}</Prose>
-          {extra}
-        </Split>
+        <div className="grid gap-14 lg:grid-cols-12 lg:items-center lg:gap-16">
+          <div className="lg:col-span-6">
+            <Collage main={VISUALS[slug].main} detail={VISUALS[slug].detail} frame="border-gray-50" />
+          </div>
+          <div className="lg:col-span-6">
+            <h2 id="approche-title" className="text-3xl md:text-4xl font-semibold tracking-[-0.025em] text-gray-900 text-balance leading-[1.1]">
+              {approachTitle}
+            </h2>
+            <Prose className="mt-6">{approach}</Prose>
+            {extra}
+          </div>
+        </div>
       </Section>
 
       <Section labelledBy="autres-title">
@@ -110,7 +126,7 @@ export default function ServicePage({
         </h2>
         <ServiceGrid cols={2}>
           {others.map((s) => (
-            <ServiceCard key={s.slug} href={s.href} title={s.title} icon={ICONS[s.slug]}>
+            <ServiceCard key={s.slug} href={s.href} title={s.title} icon={ICONS[s.slug]} photo={VISUALS[s.slug].card}>
               <p>{s.short}.</p>
             </ServiceCard>
           ))}

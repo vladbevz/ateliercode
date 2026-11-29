@@ -14,6 +14,8 @@ import {
   unsplash,
 } from './components/site/ui';
 import { RotatingWord } from './components/site/motion';
+import RevealImage from './components/site/RevealImage';
+import { PHOTOS } from './lib/images';
 import { CONTACT, pageMetadata } from './lib/site';
 import { villes } from './lib/villes-data';
 
@@ -119,15 +121,15 @@ export default function Home() {
           </p>
         </div>
         <ServiceGrid>
-          <ServiceCard href="/services/applications-metier" title="Applications & outils métier" icon={LayoutDashboard}>
+          <ServiceCard href="/services/applications-metier" title="Applications & outils métier" icon={LayoutDashboard} photo={PHOTOS.dashboardLaptop}>
             <p>Tableaux de bord, suivi de flotte, gestion d’équipes, portails clients.</p>
             <p>Du logiciel construit pour votre façon de travailler, pas l’inverse.</p>
           </ServiceCard>
-          <ServiceCard href="/services/automatisation-ia" title="Automatisation & IA" icon={Workflow}>
+          <ServiceCard href="/services/automatisation-ia" title="Automatisation & IA" icon={Workflow} photo={PHOTOS.aiKey}>
             <p>Notifications automatiques, traitement de documents, agents IA.</p>
             <p>Les tâches répétitives gérées sans intervention humaine.</p>
           </ServiceCard>
-          <ServiceCard href="/services/sites-web-ecommerce" title="Sites web & e-commerce" icon={Globe}>
+          <ServiceCard href="/services/sites-web-ecommerce" title="Sites web & e-commerce" icon={Globe} photo={PHOTOS.devWorkspace}>
             <p>Vitrine, catalogue, boutique en ligne.</p>
             <p>Rapide, sécurisé, optimisé pour le référencement local.</p>
           </ServiceCard>
@@ -136,10 +138,24 @@ export default function Home() {
 
       {/* Méthode */}
       <Section id="methode" tone="muted" labelledBy="methode-title">
-        <h2 id="methode-title" className="mb-12 text-3xl md:mb-16 md:text-5xl font-semibold tracking-[-0.03em] text-gray-900">
-          Comment on travaille
-        </h2>
-        <StepList steps={STEPS} />
+        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-5">
+            <div className="lg:sticky lg:top-28">
+              <h2 id="methode-title" className="text-3xl md:text-5xl font-semibold tracking-[-0.03em] text-gray-900">
+                Comment on travaille
+              </h2>
+              <RevealImage
+                photo={PHOTOS.uxWall}
+                parallax
+                sizes="(min-width: 1024px) 440px, 90vw"
+                className="mt-10 aspect-4/3 lg:aspect-4/5"
+              />
+            </div>
+          </div>
+          <div className="lg:col-span-7 lg:pt-2">
+            <StepList steps={STEPS} layout="stack" />
+          </div>
+        </div>
       </Section>
 
       {/* Ancrage local — photo des Arènes de Nîmes, voile sombre pour la lisibilité */}
@@ -195,6 +211,7 @@ export default function Home() {
         text="L’audit est gratuit et sans engagement. On répond sous 24 heures."
         href="/audit"
         label="Demander un audit gratuit"
+        photo={PHOTOS.teamMeeting}
       />
     </>
   );

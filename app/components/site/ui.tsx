@@ -4,6 +4,8 @@ import type { LucideIcon } from 'lucide-react';
 import { ArrowUpRight } from 'lucide-react';
 import Image from 'next/image';
 import { MotionItem, MotionList } from './motion';
+import RevealImage from './RevealImage';
+import type { SitePhoto } from '../../lib/images';
 
 /** Image Unsplash (licence Unsplash, libre de droits). */
 export function unsplash(id: string) {
@@ -115,8 +117,19 @@ export function PageHeader({
   intro?: ReactNode;
   crumbs?: { label: string; href?: string }[];
   children?: ReactNode;
-  image?: { src: string; alt: string };
+  /** Photo affichée à droite du titre (colonne haute) sur grand écran. */
+  image?: SitePhoto;
 }) {
+  const text = (
+    <>
+      <h1 className="max-w-4xl text-[2.5rem] leading-[1.05] sm:text-5xl lg:text-6xl font-semibold tracking-[-0.035em] text-gray-900 text-balance">
+        {title}
+      </h1>
+      {intro && <Prose className="mt-8 md:text-xl">{intro}</Prose>}
+      {children}
+    </>
+  );
+
   return (
     <header className="bg-white pt-14 pb-16 md:pt-20 md:pb-24">
       <Container>
@@ -138,22 +151,20 @@ export function PageHeader({
             </ol>
           </nav>
         )}
-        <h1 className="max-w-4xl text-[2.5rem] leading-[1.05] sm:text-5xl lg:text-6xl font-semibold tracking-[-0.035em] text-gray-900 text-balance">
-          {title}
-        </h1>
-        {intro && <Prose className="mt-8 md:text-xl">{intro}</Prose>}
-        {children}
-        {image && (
-          <div className="relative mt-14 aspect-video w-full overflow-hidden rounded-lg bg-gray-100 md:mt-20 md:aspect-21/9">
-            <Image
-              src={image.src}
-              alt={image.alt}
-              fill
-              priority
-              sizes="(min-width: 1152px) 1088px, 100vw"
-              className="object-cover grayscale"
-            />
+        {image ? (
+          <div className="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
+            <div className="lg:col-span-7">{text}</div>
+            <div className="lg:col-span-5">
+              <RevealImage
+                photo={image}
+                priority
+                sizes="(min-width: 1024px) 440px, 90vw"
+                className="aspect-4/3 lg:aspect-4/5"
+              />
+            </div>
           </div>
+        ) : (
+          text
         )}
       </Container>
     </header>
@@ -167,6 +178,7 @@ export type ServiceCardProps = {
   title: string;
   icon: LucideIcon;
   children: ReactNode;
+  photo?: SitePhoto;
 };
 
 export function ServiceGrid({ children, cols = 3 }: { children: ReactNode; cols?: 2 | 3 }) {
@@ -177,24 +189,39 @@ export function ServiceGrid({ children, cols = 3 }: { children: ReactNode; cols?
   );
 }
 
-export function ServiceCard({ href, title, icon: Icon, children }: ServiceCardProps) {
+export function ServiceCard({ href, title, icon: Icon, children, photo }: ServiceCardProps) {
   return (
     <MotionItem className="flex">
       <Link
         href={href}
-        className="service-card group relative flex w-full flex-col rounded-lg border border-gray-200 bg-white p-7 md:p-8"
+        className="service-card group relative flex w-full flex-col overflow-hidden rounded-lg border border-gray-200 bg-white"
       >
+        {photo && (
+          <div className="relative aspect-4/3 overflow-hidden bg-gray-100">
+            <Image
+              src={photo.src}
+              alt=""
+              fill
+              sizes="(min-width: 768px) 360px, 90vw"
+              placeholder="blur"
+              className="service-card-photo object-cover"
+              style={photo.position ? { objectPosition: photo.position } : undefined}
+            />
+          </div>
+        )}
+        <div className="flex flex-1 flex-col p-7 md:p-8">
         <div className="flex items-start justify-between">
           <span className="flex h-11 w-11 items-center justify-center rounded-md border border-gray-200 bg-white text-gray-900">
             <Icon className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
           </span>
           <ArrowUpRight className="service-card-arrow h-5 w-5 text-gray-400" aria-hidden="true" />
         </div>
-        <h3 className="mt-10 text-xl font-semibold tracking-[-0.015em] text-gray-900">{title}</h3>
+        <h3 className={`${photo ? 'mt-6' : 'mt-10'} text-xl font-semibold tracking-[-0.015em] text-gray-900`}>{title}</h3>
         <div className="mt-3 space-y-2 text-[15px] leading-relaxed text-gray-600">{children}</div>
         <span className="mt-8 pt-6 text-sm font-medium text-gray-900 underline decoration-gray-300 underline-offset-4 group-hover:decoration-gray-900 md:mt-auto">
           En savoir plus<span className="sr-only"> sur {title}</span>
         </span>
+        </div>
       </Link>
     </MotionItem>
   );
@@ -202,7 +229,35 @@ export function ServiceCard({ href, title, icon: Icon, children }: ServiceCardPr
 
 /* ─── StepList : 01 / 02 / 03 — une vraie séquence ──────────────────── */
 
-export function StepList({ steps }: { steps: { title: string; body: ReactNode }[] }) {
+export function StepList({
+  steps,
+  layout = 'row',
+}: {
+  steps: { title: string; body: ReactNode }[];
+  layout?: 'row' | 'stack';
+}) {
+  if (layout === 'stack') {
+    return (
+      <MotionList as="ol" stagger={0.15} className="border-b border-gray-300">
+        {steps.map((step, i) => (
+          <MotionItem
+            key={step.title}
+            direction="left"
+            className="grid grid-cols-[3.5rem_1fr] gap-x-4 border-t border-gray-300 py-8 md:grid-cols-[6rem_1fr] md:py-10"
+          >
+            <span className="text-4xl md:text-6xl font-semibold leading-none tracking-[-0.04em] tabular-nums text-gray-300" aria-hidden="true">
+              {String(i + 1).padStart(2, '0')}
+            </span>
+            <div>
+              <h3 className="text-2xl md:text-3xl font-semibold tracking-[-0.02em] text-gray-900">{step.title}</h3>
+              <div className="mt-3 max-w-[52ch] space-y-2 text-[17px] leading-relaxed text-gray-600">{step.body}</div>
+            </div>
+          </MotionItem>
+        ))}
+      </MotionList>
+    );
+  }
+
   return (
     <MotionList as="ol" stagger={0.15} className="grid gap-10 md:grid-cols-3 md:gap-8">
       {steps.map((step, i) => (
@@ -286,12 +341,40 @@ export function CTABanner({
   text,
   href,
   label,
+  photo,
 }: {
   title: string;
   text?: string;
   href: string;
   label: string;
+  /** Photo pleine hauteur à droite du bloc (grand écran). */
+  photo?: SitePhoto;
 }) {
+  if (photo) {
+    return (
+      <section aria-labelledby="cta-title" className="bg-white py-16 md:py-24">
+        <Container>
+          <div className="grid overflow-hidden rounded-xl bg-gray-900 lg:grid-cols-12">
+            <div className="flex flex-col justify-center px-6 py-14 sm:px-12 md:py-20 lg:col-span-7">
+              <h2 id="cta-title" className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-[-0.03em] text-white text-balance leading-[1.08]">
+                {title}
+              </h2>
+              {text && <p className="mt-5 max-w-[46ch] text-lg leading-relaxed text-gray-300">{text}</p>}
+              <div className="mt-10">
+                <ButtonLink href={href} variant="inverse" className="cta-scale w-full sm:w-auto">
+                  {label}
+                </ButtonLink>
+              </div>
+            </div>
+            <div className="relative min-h-64 lg:col-span-5 lg:min-h-full">
+              <RevealImage photo={photo} parallax rounded="rounded-none" sizes="(min-width: 1024px) 460px, 100vw" className="absolute! inset-0" />
+            </div>
+          </div>
+        </Container>
+      </section>
+    );
+  }
+
   return (
     <section aria-labelledby="cta-title" className="bg-white py-16 md:py-24">
       <Container>
