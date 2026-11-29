@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import AgenceWebNimesContent from '../../components/AgenceWebNimes';
+import CityPage from '../../components/site/CityPage';
+import { NIMES_CONTENT } from '../../lib/city-content';
 
 export const metadata: Metadata = {
   title: 'Agence web Nîmes — Sites React/Next.js sur mesure',
@@ -34,5 +35,5 @@ export const metadata: Metadata = {
 };
 
 export default function AgenceWebNimesPage() {
-  return <AgenceWebNimesContent />;
+  return <CityPage city={NIMES_CONTENT} />;
 }

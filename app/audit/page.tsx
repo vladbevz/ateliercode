@@ -253,7 +253,7 @@ export default function AuditPage() {
       </Section>
 
       {/* Ce que vous recevez + formulaire */}
-      <Section id="demande" tone="muted" labelledBy="recu-title" className="scroll-mt-20">
+      <Section id="demande" tone="muted" labelledBy="recu-title">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-5">
             <h2 id="recu-title" className="text-3xl md:text-4xl font-semibold tracking-[-0.025em] text-gray-900">

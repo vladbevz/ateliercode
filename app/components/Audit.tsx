@@ -154,7 +154,7 @@ function ScoreCard({ label, score, hint }: { label: string; score: number; hint:
 
 function SectionCard({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
   return (
-    <div id={id} className="scroll-mt-24 bg-gray-50 rounded-2xl p-6 md:p-8">
+    <div id={id} className="bg-gray-50 rounded-2xl p-6 md:p-8">
       <h3 className="text-lg font-bold text-gray-900 mb-6">{title}</h3>
       {children}
     </div>
@@ -438,7 +438,7 @@ export default function Audit() {
   }
 
   return (
-    <div id="verifier" className="scroll-mt-24">
+    <div id="verifier">
       <div className="max-w-4xl">
 
         {status !== 'results' && (

@@ -15,7 +15,8 @@ import uxWall from '../../public/images/site/ux-wall.webp';
 import websiteLaptop from '../../public/images/site/website-laptop.webp';
 
 export type SitePhoto = {
-  src: StaticImageData;
+  /** Import statique (avec flou de chargement) ou chemin public. */
+  src: StaticImageData | string;
   alt: string;
   /** object-position quand le cadrage coupe la photo. */
   position?: string;

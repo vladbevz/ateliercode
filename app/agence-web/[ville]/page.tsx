@@ -1,7 +1,8 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { villes, getVilleBySlug } from '../../lib/villes-data';
-import AgenceWebVilleContent from '../../components/AgenceWebVilleContent';
+import CityPage from '../../components/site/CityPage';
+import { villeContent } from '../../lib/city-content';
 
 type Props = { params: Promise<{ ville: string }> };
 
@@ -52,5 +53,5 @@ export default async function AgenceWebVillePage({ params }: Props) {
   const ville = getVilleBySlug(slug);
   if (!ville) notFound();
 
-  return <AgenceWebVilleContent ville={ville} />;
+  return <CityPage city={villeContent(ville)} />;
 }

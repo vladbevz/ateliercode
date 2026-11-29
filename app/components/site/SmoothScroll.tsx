@@ -4,7 +4,7 @@ import Lenis from 'lenis';
 import 'lenis/dist/lenis.css';
 import { MotionConfig } from 'framer-motion';
 import { usePathname } from 'next/navigation';
-import { useEffect, type ReactNode } from 'react';
+import { useEffect, useRef, type ReactNode } from 'react';
 
 let lenisInstance: Lenis | null = null;
 
@@ -16,6 +16,8 @@ export function scrollToTop() {
 
 export default function SmoothScroll({ children }: { children: ReactNode }) {
   const pathname = usePathname();
+  const isFirstRender = useRef(true);
+  const isHistoryNav = useRef(false);
 
   useEffect(() => {
     // Respect de prefers-reduced-motion : pas d'inertie, scroll natif.
@@ -23,20 +25,38 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
 
     const lenis = new Lenis({
       autoRaf: true,
-      // Les ancres (#methode, #demande…) passent par Lenis, en tenant compte du header sticky.
+      // Ancres : même décalage que scroll-padding-top sur <html> (header sticky).
       anchors: { offset: -88 },
       // Les zones scrollables internes (menu mobile) gardent leur scroll natif.
       prevent: (node) => node.hasAttribute('data-lenis-prevent'),
     });
     lenisInstance = lenis;
+
+    // Retour / avance du navigateur : on laisse la position restaurée.
+    const onPopState = () => {
+      isHistoryNav.current = true;
+    };
+    window.addEventListener('popstate', onPopState);
+
     return () => {
+      window.removeEventListener('popstate', onPopState);
       lenis.destroy();
       lenisInstance = null;
     };
   }, []);
 
-  // Navigation App Router : repartir du haut sans animation.
+  // Nouvelle page (lien interne) : repartir du haut sans animation, pour que
+  // Lenis et la position native restent synchronisés. Pas au premier rendu
+  // (rechargement en milieu de page) ni sur retour arrière.
   useEffect(() => {
+    if (isFirstRender.current) {
+      isFirstRender.current = false;
+      return;
+    }
+    if (isHistoryNav.current) {
+      isHistoryNav.current = false;
+      return;
+    }
     if (!lenisInstance || window.location.hash) return;
     lenisInstance.scrollTo(0, { immediate: true });
   }, [pathname]);

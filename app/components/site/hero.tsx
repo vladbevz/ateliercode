@@ -17,7 +17,7 @@ export type HeroSlide = {
   href: string;
 };
 
-type Ctx = { index: number; prev: number; slides: HeroSlide[] };
+type Ctx = { index: number; prev: number; slides: HeroSlide[]; setPaused: (p: boolean) => void };
 const HeroContext = createContext<Ctx | null>(null);
 
 function useHero() {
@@ -26,19 +26,26 @@ function useHero() {
   return ctx;
 }
 
-/** Une seule horloge pour le mot et la photo : ils changent ensemble toutes les 2,5 s. */
+/**
+ * Une seule horloge pour le mot et la photo : ils changent ensemble.
+ * La rotation s'arrête au survol / focus de la photo (WCAG 2.2.2) et ne
+ * démarre pas du tout avec prefers-reduced-motion.
+ */
 export function HeroRotation({ slides, interval = 2500, children }: { slides: HeroSlide[]; interval?: number; children: ReactNode }) {
   const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const reduce = useReducedMotion();
   const prev = (index - 1 + slides.length) % slides.length;
 
   useEffect(() => {
+    if (paused || reduce) return;
     const id = setInterval(() => {
       if (document.visibilityState === 'visible') setIndex((i) => (i + 1) % slides.length);
     }, interval);
     return () => clearInterval(id);
-  }, [slides.length, interval]);
+  }, [slides.length, interval, paused, reduce]);
 
-  return <HeroContext.Provider value={{ index, prev, slides }}>{children}</HeroContext.Provider>;
+  return <HeroContext.Provider value={{ index, prev, slides, setPaused }}>{children}</HeroContext.Provider>;
 }
 
 export function HeroWord({ className = '' }: { className?: string }) {
@@ -67,18 +74,24 @@ export function HeroWord({ className = '' }: { className?: string }) {
  * précédente (clip-path), avec un léger resserrement de l'image.
  */
 export function HeroPhotos({ className = '' }: { className?: string }) {
-  const { index, prev, slides } = useHero();
+  const { index, prev, slides, setPaused } = useHero();
   const reduce = useReducedMotion();
   const current = slides[index];
 
   return (
-    <div className={`relative overflow-hidden rounded-lg bg-gray-100 ${className}`}>
+    <div
+      className={`relative overflow-hidden rounded-lg bg-gray-100 ${className}`}
+      onPointerEnter={() => setPaused(true)}
+      onPointerLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
+    >
       {slides.map((s, i) => {
         const isCur = i === index;
         const isPrev = i === prev;
         return (
           <motion.div
-            key={s.href}
+            key={i}
             aria-hidden={!isCur}
             className="absolute inset-0"
             style={{ zIndex: isCur ? 2 : isPrev ? 1 : 0 }}
@@ -98,7 +111,7 @@ export function HeroPhotos({ className = '' }: { className?: string }) {
                 fill
                 priority={i === 0}
                 sizes="(min-width: 1024px) 460px, 90vw"
-                placeholder="blur"
+                placeholder={typeof s.photo.src === 'string' ? 'empty' : 'blur'}
                 className="object-cover"
                 style={s.photo.position ? { objectPosition: s.photo.position } : undefined}
               />

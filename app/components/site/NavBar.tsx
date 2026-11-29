@@ -127,7 +127,7 @@ export default function NavBar() {
             </button>
 
             <div id={menuId} data-open={servicesOpen} className="nav-dropdown absolute left-0 top-full pt-2">
-              <ul className="w-[22rem] rounded-lg border border-gray-200 bg-white p-1.5 shadow-[0_12px_32px_-12px_rgba(23, 23, 23,0.22)]">
+              <ul className="w-[22rem] rounded-lg border border-gray-200 bg-white p-1.5 shadow-[0_12px_32px_-12px_rgba(23,23,23,0.22)]">
                 {DROPDOWN_ITEMS.map((item, i) => (
                   <li key={item.href} className={i === SERVICES.length ? 'mt-1.5 border-t border-gray-100 pt-1.5' : ''}>
                     <Link

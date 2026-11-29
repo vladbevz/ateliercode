@@ -121,8 +121,13 @@ export default function FormContact({ variant }: { variant: Variant }) {
     <form
       onSubmit={handleSubmit}
       aria-busy={sending}
-      className="rounded-lg border border-gray-200 bg-white p-6 sm:p-8"
+      className="relative rounded-lg border border-gray-200 bg-white p-6 sm:p-8"
     >
+      {/* Champ piège anti-spam : invisible et hors tabulation pour les humains. */}
+      <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+        <label htmlFor={id('hp')}>Ne pas remplir</label>
+        <input id={id('hp')} type="text" name="entreprise_web" tabIndex={-1} autoComplete="off" />
+      </div>
       <div className="grid gap-5">
         <Field id={id('nom')} name="nom" label="Prénom / Nom" required autoComplete="name" placeholder="Jean Dupont" disabled={sending} />
         <div className="grid gap-5 sm:grid-cols-2">

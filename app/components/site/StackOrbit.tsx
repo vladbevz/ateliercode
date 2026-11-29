@@ -82,7 +82,7 @@ export default function StackOrbit() {
               <span
                 key={icon.slug}
                 title={icon.title}
-                className="orbit-logo absolute flex h-10 w-10 items-center justify-center rounded-full border border-gray-200 bg-white text-gray-900 shadow-[0_6px_18px_-10px_rgba(23, 23, 23,0.35)] md:h-12 md:w-12"
+                className="orbit-logo absolute flex h-10 w-10 items-center justify-center rounded-full border border-gray-200 bg-white text-gray-900 shadow-[0_6px_18px_-10px_rgba(23,23,23,0.35)] md:h-12 md:w-12"
                 style={{
                   left: `${50 + 50 * Math.cos(a)}%`,
                   top: `${50 + 50 * Math.sin(a)}%`,

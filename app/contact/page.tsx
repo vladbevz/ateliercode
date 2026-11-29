@@ -1,5 +1,6 @@
 import { Mail, Phone, MapPin } from 'lucide-react';
 import FormContact from '../components/site/FormContact';
+import ContactMap from '../components/site/ContactMap';
 import { Container, JsonLd } from '../components/site/ui';
 import { CONTACT, breadcrumbSchema, pageMetadata } from '../lib/site';
 
@@ -9,9 +10,6 @@ export const metadata = pageMetadata({
     'Parlons de votre projet : site web, application métier ou automatisation. AtelierCode, 19 rue Ménard à Nîmes. Réponse sous 24 heures, audit gratuit sous 48 heures.',
   path: '/contact',
 });
-
-const MAP_SRC =
-  'https://www.google.com/maps?q=19+rue+M%C3%A9nard,+30000+N%C3%AEmes&z=16&hl=fr&output=embed';
 
 export default function ContactPage() {
   const methods = [
@@ -59,13 +57,7 @@ export default function ContactPage() {
               </ul>
 
               <div className="mt-10 overflow-hidden rounded-lg border border-gray-200">
-                <iframe
-                  src={MAP_SRC}
-                  title="Carte : AtelierCode, 19 rue Ménard à Nîmes"
-                  className="contact-map block h-64 w-full"
-                  loading="lazy"
-                  referrerPolicy="no-referrer-when-downgrade"
-                />
+                <ContactMap />
               </div>
             </div>
 

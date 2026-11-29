@@ -46,6 +46,21 @@ function shell(title: string, body: string) {
     </div>`
 }
 
+// Limite simple par IP : 5 envois / 10 minutes par instance. Ne remplace pas
+// un vrai rate-limit partagé, mais coupe les boucles d'envoi automatisées.
+const RATE_WINDOW_MS = 10 * 60 * 1000
+const RATE_MAX = 5
+const hits = new Map<string, number[]>()
+
+function rateLimited(ip: string): boolean {
+  const now = Date.now()
+  const recent = (hits.get(ip) ?? []).filter((t) => now - t < RATE_WINDOW_MS)
+  recent.push(now)
+  hits.set(ip, recent)
+  if (hits.size > 5000) hits.clear()
+  return recent.length > RATE_MAX
+}
+
 export async function POST(request: NextRequest) {
   const resend = getResend()
   if (!resend) {
@@ -53,8 +68,20 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: 'L’envoi est momentanément indisponible.' }, { status: 503 })
   }
 
+  const ip = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'inconnue'
+  if (rateLimited(ip)) {
+    return NextResponse.json({ error: 'Trop d’envois en peu de temps. Réessayez dans quelques minutes.' }, { status: 429 })
+  }
+
   try {
     const raw = await request.json()
+
+    // Champ piège invisible pour les humains : rempli = robot. On répond
+    // « succès » sans rien envoyer pour ne pas renseigner le robot.
+    if (clean(raw?.entreprise_web, 200)) {
+      return NextResponse.json({ success: true }, { status: 200 })
+    }
+
     const type: 'audit' | 'contact' = raw?.type === 'audit' ? 'audit' : 'contact'
     const nom = clean(raw?.nom, 120)
     const email = clean(raw?.email, 200)
@@ -93,16 +120,18 @@ export async function POST(request: NextRequest) {
         <a href="mailto:${esc(email)}" style="display: inline-block; padding: 12px 28px; background: #171717; color: #ffffff; text-decoration: none; border-radius: 8px; font-size: 14px; font-weight: 600;">Répondre à ${esc(nom)}</a>
       </p>`
 
-    await resend.emails.send({
+    // Resend signale ses erreurs dans { error } sans lever d'exception.
+    const internal = await resend.emails.send({
       from: 'AtelierCode <contact@ateliercode.fr>',
       to: ['contact@ateliercode.fr'],
       replyTo: email,
       subject: isAudit ? `Demande d’audit — ${nom}` : `Nouveau message — ${nom} : ${sujet}`,
       html: shell(isAudit ? 'Nouvelle demande d’audit' : 'Nouveau message de contact', internalBody),
     })
+    if (internal.error) throw new Error(`Resend (notification interne) : ${internal.error.message}`)
 
     const clientBody = `
-      <p style="font-size: 15px; color: #404040; line-height: 1.7; margin: 0 0 20px 0;">Bonjour ${esc(nom)},</p>
+      <p style="font-size: 15px; color: #404040; line-height: 1.7; margin: 0 0 20px 0;">Bonjour,</p>
       <p style="font-size: 15px; color: #404040; line-height: 1.7; margin: 0 0 20px 0;">
         ${isAudit
           ? 'Nous avons bien reçu votre demande d’audit. Vous recevrez un rapport structuré sous 48 heures, avec les points prioritaires et des recommandations concrètes.'
@@ -116,12 +145,14 @@ export async function POST(request: NextRequest) {
       </p>
       <p style="margin-top: 32px; color: #A3A3A3; font-size: 12px;">AtelierCode · 19 rue Ménard, 30000 Nîmes · contact@ateliercode.fr</p>`
 
-    await resend.emails.send({
+    const confirmation = await resend.emails.send({
       from: 'AtelierCode <contact@ateliercode.fr>',
       to: [email],
       subject: isAudit ? 'Demande d’audit reçue — AtelierCode' : 'Message reçu — AtelierCode',
       html: shell(isAudit ? 'Demande d’audit bien reçue' : 'Message bien reçu', clientBody),
     })
+    // La demande est bien arrivée : un échec de la confirmation est seulement journalisé.
+    if (confirmation.error) console.error('Resend (confirmation client) :', confirmation.error)
 
     return NextResponse.json({ success: true }, { status: 200 })
   } catch (error) {

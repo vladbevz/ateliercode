@@ -62,7 +62,7 @@ export default function RevealImage({
             fill
             sizes={sizes}
             priority={priority}
-            placeholder="blur"
+            placeholder={typeof photo.src === 'string' ? 'empty' : 'blur'}
             className="object-cover"
             style={photo.position ? { objectPosition: photo.position } : undefined}
           />

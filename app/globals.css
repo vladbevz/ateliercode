@@ -172,6 +172,7 @@ input, textarea, select {
 .cap-overlay { display: none; }
 .cap-photo { transition: transform 800ms var(--ease-out); }
 .cap-plus { transition: transform 350ms var(--ease-out), color 300ms ease; }
+.cap-head { transition: opacity 250ms ease; }
 @media (hover: hover) and (pointer: fine) {
   .cap-detail {
     position: absolute;
@@ -201,6 +202,8 @@ input, textarea, select {
     transition-delay: 140ms;
   }
   .cap-card:hover .cap-photo { transform: scale(1.05); }
+  .cap-card:hover .cap-head,
+  .cap-card:focus-visible .cap-head { opacity: 0; }
   .cap-card:hover .cap-plus { transform: rotate(45deg); color: var(--ink); }
 }
 

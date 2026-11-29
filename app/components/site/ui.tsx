@@ -189,7 +189,7 @@ export function ServiceCard({ href, title, children, photo }: ServiceCardProps) 
           alt=""
           fill
           sizes="(min-width: 768px) 360px, 90vw"
-          placeholder="blur"
+          placeholder={typeof photo.src === 'string' ? 'empty' : 'blur'}
           className="service-tile-photo -z-10 object-cover"
           style={photo.position ? { objectPosition: photo.position } : undefined}
         />

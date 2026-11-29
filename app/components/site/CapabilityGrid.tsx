@@ -49,7 +49,7 @@ export default function CapabilityGrid({ items }: { items: Capability[] }) {
               />
             </div>
 
-            <div className="flex items-center justify-between gap-4 px-6 pt-5 pb-5 md:px-7">
+            <div className="cap-head flex items-center justify-between gap-4 px-6 pt-5 pb-5 md:px-7">
               <h3 className="text-lg md:text-xl font-semibold tracking-[-0.015em] text-gray-900 text-balance">{title}</h3>
               <Plus className="cap-plus h-5 w-5 shrink-0 text-gray-400" aria-hidden="true" />
             </div>
@@ -66,7 +66,7 @@ export default function CapabilityGrid({ items }: { items: Capability[] }) {
             </div>
 
             {/* Panneau de survol (souris uniquement) */}
-            <div className="cap-overlay absolute inset-0 flex-col bg-gray-900 p-6 text-white md:p-7" aria-hidden="true">
+            <div className="cap-overlay absolute inset-0 flex-col bg-black/72 p-6 text-white md:p-7" aria-hidden="true">
               <span className="cap-overlay-in flex h-11 w-11 items-center justify-center rounded-md border border-white/20 bg-white/5">
                 <Icon className="h-5 w-5" strokeWidth={1.75} />
               </span>
