@@ -6,6 +6,7 @@ import analysisLaptop from '../../public/images/site/analysis-laptop.webp';
 import analyticsCloseup from '../../public/images/site/analytics-closeup.webp';
 import dashboardLaptop from '../../public/images/site/dashboard-laptop.webp';
 import devWorkspace from '../../public/images/site/dev-workspace.webp';
+import nimesArenes from '../../public/images/site/nimes-arenes.webp';
 import mobileApp from '../../public/images/site/mobile-app.webp';
 import phoneLaptop from '../../public/images/site/phone-laptop.webp';
 import searchConsole from '../../public/images/site/search-console.webp';
@@ -28,6 +29,7 @@ export const PHOTOS = {
   analyticsCloseup: { src: analyticsCloseup, alt: 'Gros plan sur un tableau de bord d’audience en temps réel' },
   dashboardLaptop: { src: dashboardLaptop, alt: 'Ordinateur portable affichant un tableau de bord avec graphiques', position: '30% 50%' },
   devWorkspace: { src: devWorkspace, alt: 'Poste de travail avec code source, site web, tablette et smartphone', position: '50% 0%' },
+  nimesArenes: { src: nimesArenes, alt: 'Façade des Arènes de Nîmes, amphithéâtre romain' },
   mobileApp: { src: mobileApp, alt: 'Smartphone sur un socle affichant une application de données en direct' },
   phoneLaptop: { src: phoneLaptop, alt: 'Personne consultant une application mobile devant un ordinateur portable', position: '55% 50%' },
   searchConsole: { src: searchConsole, alt: 'Courbes de clics et d’impressions dans Google Search Console', position: '20% 50%' },

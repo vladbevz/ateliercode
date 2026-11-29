@@ -30,7 +30,7 @@ export default function Image() {
             width: 400,
             height: 400,
             borderRadius: '50%',
-            background: '#f3f4f6',
+            background: '#f5f5f5',
             filter: 'blur(80px)',
           }}
         />
@@ -43,7 +43,7 @@ export default function Image() {
             width: 400,
             height: 400,
             borderRadius: '50%',
-            background: '#f3f4f6',
+            background: '#f5f5f5',
             filter: 'blur(80px)',
           }}
         />
@@ -71,7 +71,7 @@ export default function Image() {
               style={{
                 fontSize: 80,
                 fontWeight: 900,
-                color: '#111827',
+                color: '#171717',
                 letterSpacing: '-3px',
               }}
             >
@@ -81,7 +81,7 @@ export default function Image() {
               style={{
                 fontSize: 80,
                 fontWeight: 900,
-                color: '#9ca3af',
+                color: '#a3a3a3',
                 letterSpacing: '-3px',
               }}
             >
@@ -94,7 +94,7 @@ export default function Image() {
             style={{
               width: 60,
               height: 3,
-              background: '#e5e7eb',
+              background: '#e5e5e5',
               borderRadius: 99,
               marginBottom: 28,
             }}
@@ -105,7 +105,7 @@ export default function Image() {
             style={{
               fontSize: 28,
               fontWeight: 500,
-              color: '#6b7280',
+              color: '#737373',
               letterSpacing: '-0.5px',
               marginBottom: 40,
             }}
@@ -120,12 +120,12 @@ export default function Image() {
                 key={label}
                 style={{
                   padding: '10px 24px',
-                  background: '#f9fafb',
-                  border: '1.5px solid #e5e7eb',
+                  background: '#fafafa',
+                  border: '1.5px solid #e5e5e5',
                   borderRadius: 99,
                   fontSize: 20,
                   fontWeight: 600,
-                  color: '#374151',
+                  color: '#404040',
                 }}
               >
                 {label}
@@ -141,7 +141,7 @@ export default function Image() {
             bottom: 40,
             right: 60,
             fontSize: 18,
-            color: '#d1d5db',
+            color: '#d4d4d4',
             fontWeight: 500,
             letterSpacing: '0.5px',
           }}

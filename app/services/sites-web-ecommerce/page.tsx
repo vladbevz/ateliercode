@@ -1,5 +1,19 @@
-import { Gauge, Languages, LayoutGrid, RefreshCw, ShoppingBag, Store } from 'lucide-react';
+import {
+  BarChart3,
+  CalendarCheck,
+  Gauge,
+  Hammer,
+  Languages,
+  LayoutGrid,
+  MapPin,
+  Megaphone,
+  PenLine,
+  RefreshCw,
+  ShieldCheck,
+  ShoppingBag,
+} from 'lucide-react';
 import ServicePage from '../../components/site/ServicePage';
+import type { Capability } from '../../components/site/CapabilityGrid';
 import { pageMetadata } from '../../lib/site';
 
 const description =
@@ -10,6 +24,93 @@ export const metadata = pageMetadata({
   description,
   path: '/services/sites-web-ecommerce',
 });
+
+const CAPABILITIES: Capability[] = [
+  {
+    icon: Hammer,
+    title: 'Sites vitrines pour artisans et prestataires',
+    text: 'Présenter votre activité, vos réalisations et vos zones d’intervention, avec un formulaire de contact qui arrive directement dans votre boîte mail.',
+    tags: ['Pages services', 'Galerie de réalisations', 'Formulaire de contact'],
+    photo: '/images/caps/web-showcase.webp',
+  },
+  {
+    icon: Megaphone,
+    title: 'Landing pages de campagne',
+    text: 'Une page pensée pour une seule action (devis, inscription, appel), rapide à charger et mesurable, pour vos campagnes Google Ads ou réseaux sociaux.',
+    tags: ['Un objectif par page', 'Suivi des conversions', 'Chargement rapide'],
+    photo: '/images/caps/web-landing.webp',
+  },
+  {
+    icon: LayoutGrid,
+    title: 'Catalogues produits et sites institutionnels',
+    text: 'Des catalogues faciles à parcourir et à mettre à jour, avec filtres, recherche et fiches détaillées pour chaque produit ou service.',
+    tags: ['Filtres', 'Fiches produits', 'Recherche'],
+    photo: '/images/caps/web-catalogue.webp',
+  },
+  {
+    icon: ShoppingBag,
+    title: 'Boutiques e-commerce',
+    text: 'Paiement sécurisé, gestion des commandes, des stocks et des livraisons, dans une boutique rapide qui vous appartient, sans commission de plateforme sur vos ventes.',
+    tags: ['Paiement Stripe', 'Commandes', 'Livraisons'],
+    photo: '/images/caps/web-shop.webp',
+  },
+  {
+    icon: Languages,
+    title: 'Sites multilingues',
+    text: 'Des versions traduites avec des adresses dédiées et les balises qui permettent à Google de servir la bonne langue au bon visiteur.',
+    tags: ['hreflang', 'Traductions', 'SEO international'],
+    photo: '/images/caps/web-multilingual.webp',
+  },
+  {
+    icon: RefreshCw,
+    title: 'Refontes de sites existants',
+    text: 'On reprend votre site actuel, on garde ce qui fonctionne et le référencement déjà acquis, avec des redirections propres pour ne rien perdre.',
+    tags: ['Redirections 301', 'Migration du contenu', 'Audit préalable'],
+    photo: '/images/caps/web-redesign.webp',
+  },
+  {
+    icon: Gauge,
+    title: 'SEO technique et performances',
+    text: 'Vitesse de chargement, Core Web Vitals, balisage, données structurées : un site rapide et lisible par Google, sur mobile comme sur ordinateur.',
+    tags: ['Core Web Vitals', 'Schema.org', 'Sitemap'],
+    photo: '/images/caps/web-performance.webp',
+  },
+  {
+    icon: MapPin,
+    title: 'SEO local et Google Business Profile',
+    text: 'Être trouvé quand on cherche votre métier près de chez vous : fiche Google optimisée, pages par ville, cohérence de vos informations sur les annuaires.',
+    tags: ['Google Business Profile', 'Pages locales', 'Avis clients'],
+    photo: '/images/caps/web-local-seo.webp',
+  },
+  {
+    icon: PenLine,
+    title: 'Blog et contenus modifiables',
+    text: 'Un espace d’administration simple pour publier vos actualités, articles et réalisations vous-même, sans toucher au code.',
+    tags: ['CMS Sanity', 'Articles', 'Autonomie'],
+    photo: '/images/caps/web-blog.webp',
+  },
+  {
+    icon: CalendarCheck,
+    title: 'Prise de rendez-vous en ligne',
+    text: 'Vos clients réservent un créneau directement depuis votre site, reçoivent une confirmation et un rappel, et le rendez-vous arrive dans votre agenda.',
+    tags: ['Réservation', 'Rappels', 'Synchronisation agenda'],
+    photo: '/images/caps/web-booking.webp',
+  },
+  {
+    icon: ShieldCheck,
+    title: 'Hébergement, maintenance et sécurité',
+    text: 'Hébergement rapide, certificat HTTPS, mises à jour, sauvegardes et petites modifications : votre site reste en ligne et à jour sans que vous ayez à y penser.',
+    tags: ['HTTPS', 'Mises à jour', 'Sauvegardes'],
+    photo: '/images/caps/web-maintenance.webp',
+  },
+  {
+    icon: BarChart3,
+    title: 'Mesure d’audience et des conversions',
+    text: 'Google Analytics et Search Console configurés, demandes de contact et appels suivis : vous savez d’où viennent vos clients et ce qui fonctionne.',
+    tags: ['Google Analytics', 'Search Console', 'Suivi des demandes'],
+    photo: '/images/caps/web-analytics.webp',
+  },
+];
 
 export default function SitesWebEcommercePage() {
   return (
@@ -24,44 +125,7 @@ export default function SitesWebEcommercePage() {
       }
       listTitle="Ce qu’on propose"
       listIntro="Du site vitrine à la boutique en ligne, chaque projet est développé sur mesure en Next.js, avec le référencement pensé dès le départ."
-      capabilities={[
-        {
-          icon: Store,
-          title: 'Sites vitrines pour artisans et prestataires',
-          text: 'Présenter votre activité, vos réalisations et vos zones d’intervention, avec un formulaire de contact qui arrive directement dans votre boîte mail.',
-          tags: ['Pages services', 'Formulaire de contact', 'Google Business Profile'],
-        },
-        {
-          icon: LayoutGrid,
-          title: 'Catalogues produits et sites institutionnels',
-          text: 'Des catalogues faciles à parcourir et à mettre à jour, avec filtres, recherche et fiches détaillées pour chaque produit ou service.',
-          tags: ['Filtres', 'Fiches produits', 'Recherche'],
-        },
-        {
-          icon: ShoppingBag,
-          title: 'Boutiques e-commerce',
-          text: 'Paiement sécurisé, gestion des commandes, des stocks et des livraisons, dans une boutique rapide qui vous appartient.',
-          tags: ['Paiement Stripe', 'Commandes', 'Livraisons'],
-        },
-        {
-          icon: Languages,
-          title: 'Sites multilingues',
-          text: 'Des versions traduites avec des adresses dédiées et les balises qui permettent à Google de servir la bonne langue au bon visiteur.',
-          tags: ['hreflang', 'Traductions', 'SEO international'],
-        },
-        {
-          icon: RefreshCw,
-          title: 'Refontes de sites existants',
-          text: 'On reprend votre site actuel, on garde ce qui fonctionne et le référencement déjà acquis, avec des redirections propres pour ne rien perdre.',
-          tags: ['Redirections 301', 'Migration du contenu', 'Audit préalable'],
-        },
-        {
-          icon: Gauge,
-          title: 'Optimisation SEO et performances',
-          text: 'Vitesse de chargement, balisage, données structurées, SEO local : un site rapide, lisible par Google et visible sur les recherches près de chez vous.',
-          tags: ['Core Web Vitals', 'Schema.org', 'SEO local'],
-        },
-      ]}
+      capabilities={CAPABILITIES}
       approachTitle="Notre approche"
       approach={
         <p>

@@ -1,12 +1,29 @@
 @import 'tailwindcss';
 
+/* Palette : gris neutres (sans teinte bleue), alignés sur le logo.
+   La gamme gray-* de Tailwind est redéfinie avec les valeurs neutral-*,
+   ce qui s'applique à toutes les pages sans toucher aux classes. */
+@theme {
+  --color-gray-50: oklch(98.5% 0 0);
+  --color-gray-100: oklch(97% 0 0);
+  --color-gray-200: oklch(92.2% 0 0);
+  --color-gray-300: oklch(87% 0 0);
+  --color-gray-400: oklch(70.8% 0 0);
+  --color-gray-500: oklch(55.6% 0 0);
+  --color-gray-600: oklch(43.9% 0 0);
+  --color-gray-700: oklch(37.1% 0 0);
+  --color-gray-800: oklch(26.9% 0 0);
+  --color-gray-900: oklch(20.5% 0 0);
+  --color-gray-950: oklch(14.5% 0 0);
+}
+
 /* ─── Design tokens (refonte 2026 — palette monochrome conservée) ─── */
 :root {
-  --ink: #111827;          /* gray-900, couleur primaire */
-  --ink-soft: #4b5563;     /* gray-600, texte secondaire */
-  --line: #e5e7eb;         /* gray-200, séparateurs */
+  --ink: #171717;          /* gray-900, couleur primaire */
+  --ink-soft: #525252;     /* gray-600, texte secondaire */
+  --line: #e5e5e5;         /* gray-200, séparateurs */
   --paper: #ffffff;
-  --paper-muted: #f9fafb;  /* gray-50 */
+  --paper-muted: #fafafa;  /* gray-50 */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
@@ -14,7 +31,7 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: 88px; /* le header sticky ne masque pas les ancres ni le focus */
   touch-action: manipulation;
-  -webkit-tap-highlight-color: rgba(17, 24, 39, 0.08);
+  -webkit-tap-highlight-color: rgba(23, 23, 23, 0.08);
   -webkit-text-size-adjust: 100%;
   text-rendering: optimizeLegibility;
 }
@@ -110,7 +127,7 @@ input, textarea, select {
 @media (hover: hover) and (pointer: fine) {
   .service-card:hover {
     transform: translateY(-4px);
-    border-color: #d1d5db;
+    border-color: #d4d4d4;
   }
   .service-card:hover .service-card-arrow {
     transform: translate(2px, -2px);
@@ -148,30 +165,43 @@ input, textarea, select {
   }
 }
 
-/* ─── Cartes de capacités (pages services) ───
-   Tactile : détail visible, carte claire. Souris : le fond sombre monte
-   au survol / focus et le détail se déplie. */
-.cap-card { color: var(--ink); transition: color 300ms ease; }
-.cap-icon { border-color: var(--line); background: #fff; transition: border-color 300ms ease, background-color 300ms ease; }
-.cap-plus { color: #9ca3af; transition: transform 350ms var(--ease-out), color 300ms ease; }
-.cap-text { color: var(--ink-soft); transition: color 300ms ease; }
-.cap-tag { border-color: var(--line); color: #374151; transition: color 300ms ease, border-color 300ms ease; }
-.cap-fill { clip-path: inset(100% 0 0 0); transition: clip-path 550ms var(--ease-out); }
-.cap-body { display: grid; grid-template-rows: 1fr; }
-.cap-card:focus-visible { outline-offset: 4px; }
+/* ─── Cartes de capacités illustrées (pages services) ───
+   Tactile : détail visible sous la photo. Souris : détail masqué
+   visuellement (reste lu par les lecteurs d'écran) ; un panneau sombre
+   monte au survol / focus. */
+.cap-overlay { display: none; }
+.cap-photo { transition: transform 800ms var(--ease-out); }
+.cap-plus { transition: transform 350ms var(--ease-out), color 300ms ease; }
 @media (hover: hover) and (pointer: fine) {
-  .cap-body {
-    grid-template-rows: 0fr;
-    opacity: 0;
-    transition: grid-template-rows 450ms var(--ease-out), opacity 300ms ease 60ms;
+  .cap-detail {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
-  .cap-card:hover, .cap-card:focus-visible { color: #fff; }
-  .cap-card:hover .cap-fill, .cap-card:focus-visible .cap-fill { clip-path: inset(0 0 0 0); }
-  .cap-card:hover .cap-body, .cap-card:focus-visible .cap-body { grid-template-rows: 1fr; opacity: 1; }
-  .cap-card:hover .cap-icon, .cap-card:focus-visible .cap-icon { border-color: rgba(255,255,255,.2); background: rgba(255,255,255,.06); }
-  .cap-card:hover .cap-plus, .cap-card:focus-visible .cap-plus { transform: rotate(45deg); color: #fff; }
-  .cap-card:hover .cap-text, .cap-card:focus-visible .cap-text { color: #d1d5db; }
-  .cap-card:hover .cap-tag, .cap-card:focus-visible .cap-tag { border-color: rgba(255,255,255,.25); color: #fff; }
+  .cap-overlay {
+    display: flex;
+    clip-path: inset(100% 0 0 0);
+    transition: clip-path 550ms var(--ease-out);
+  }
+  .cap-overlay-in {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 300ms ease, transform 450ms var(--ease-out);
+  }
+  .cap-card:hover .cap-overlay,
+  .cap-card:focus-visible .cap-overlay { clip-path: inset(0 0 0 0); }
+  .cap-card:hover .cap-overlay-in,
+  .cap-card:focus-visible .cap-overlay-in {
+    opacity: 1;
+    transform: none;
+    transition-delay: 140ms;
+  }
+  .cap-card:hover .cap-photo { transform: scale(1.05); }
+  .cap-card:hover .cap-plus { transform: rotate(45deg); color: var(--ink); }
 }
 
 /* ─── Orbite des technologies (à propos) ─── */
@@ -475,7 +505,7 @@ input, textarea, select {
 }
 .city-card:active {
   transform: scale(0.95);
-  box-shadow: 0 0 0 6px rgba(17, 24, 39, 0.12);
+  box-shadow: 0 0 0 6px rgba(23, 23, 23, 0.12);
 }
 
 /* ─── Process accordion (Du projet à la réussite) ───
@@ -488,7 +518,7 @@ input, textarea, select {
 .process-panel:hover,
 .process-panel:focus-visible {
   flex-grow: 2.6;
-  background: #f9fafb;
+  background: #fafafa;
 }
 .process-panel .process-body {
   opacity: 0;

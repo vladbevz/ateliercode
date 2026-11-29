@@ -1,5 +1,19 @@
-import { BellRing, Bot, FileText, FileStack, Plug, Workflow } from 'lucide-react';
+import {
+  BellRing,
+  Bot,
+  BookOpen,
+  ChartLine,
+  FileStack,
+  FileText,
+  Mail,
+  MessagesSquare,
+  Plug,
+  RefreshCcw,
+  ShoppingCart,
+  Workflow,
+} from 'lucide-react';
 import ServicePage from '../../components/site/ServicePage';
+import type { Capability } from '../../components/site/CapabilityGrid';
 import { pageMetadata } from '../../lib/site';
 
 const description =
@@ -10,6 +24,93 @@ export const metadata = pageMetadata({
   description,
   path: '/services/automatisation-ia',
 });
+
+const CAPABILITIES: Capability[] = [
+  {
+    icon: Workflow,
+    title: 'Automatisation de workflows',
+    text: 'On cartographie les tâches qui reviennent chaque semaine et on les enchaîne automatiquement entre vos outils : n8n ou Zapier quand c’est suffisant, du développement sur mesure quand ça ne l’est pas.',
+    tags: ['n8n', 'Zapier', 'Scripts sur mesure'],
+    photo: '/images/caps/auto-workflows.webp',
+  },
+  {
+    icon: Bot,
+    title: 'Agents IA : qualification et routage',
+    text: 'Un agent lit les demandes entrantes (formulaire, email), les qualifie, répond aux questions simples et transmet le reste à la bonne personne, avec le contexte.',
+    tags: ['Tri des demandes', 'Réponses types', 'Relais vers un humain'],
+    photo: '/images/caps/auto-agents.webp',
+  },
+  {
+    icon: MessagesSquare,
+    title: 'Assistant conversationnel pour votre site',
+    text: 'Un assistant qui répond aux visiteurs à partir de vos propres contenus (services, tarifs, horaires), propose un rendez-vous et vous transmet les demandes qualifiées.',
+    tags: ['Basé sur vos contenus', 'Prise de rendez-vous', 'Disponible 24 h/24'],
+    photo: '/images/caps/auto-chatbot.webp',
+  },
+  {
+    icon: FileText,
+    title: 'Traitement de documents',
+    text: 'Factures, bons de livraison, devis, CV : les informations utiles sont extraites automatiquement, vérifiées et rangées au bon endroit dans vos outils.',
+    tags: ['Lecture de PDF et scans', 'Extraction de données', 'Classement'],
+    photo: '/images/caps/auto-documents.webp',
+  },
+  {
+    icon: Plug,
+    title: 'Intégrations entre logiciels',
+    text: 'Votre CRM, votre outil de facturation et votre site parlent enfin entre eux : les données circulent sans copier-coller ni double saisie.',
+    tags: ['API', 'Webhooks', 'Synchronisation'],
+    photo: '/images/caps/auto-integrations.webp',
+  },
+  {
+    icon: BellRing,
+    title: 'Notifications et alertes',
+    text: 'Un devis signé, un stock bas, un paiement en retard : la bonne personne est prévenue au bon moment, sur le bon canal.',
+    tags: ['Email', 'SMS', 'Slack ou Teams'],
+    photo: '/images/caps/auto-notifications.webp',
+  },
+  {
+    icon: FileStack,
+    title: 'Génération de documents',
+    text: 'Devis, contrats, attestations, rapports : générés à partir de vos données, au bon format, prêts à envoyer ou à signer.',
+    tags: ['PDF', 'Modèles personnalisés', 'Envoi automatique'],
+    photo: '/images/caps/auto-generation.webp',
+  },
+  {
+    icon: RefreshCcw,
+    title: 'Relances automatiques',
+    text: 'Devis sans réponse, factures impayées, demandes d’avis après une intervention : les relances partent seules, au bon rythme, et s’arrêtent dès que le client répond.',
+    tags: ['Devis', 'Impayés', 'Avis clients'],
+    photo: '/images/caps/auto-reminders.webp',
+  },
+  {
+    icon: ShoppingCart,
+    title: 'Synchronisation boutique, stocks et compta',
+    text: 'Commandes en ligne, niveaux de stock, factures et comptabilité restent alignés automatiquement, sans ressaisie entre la boutique et le back-office.',
+    tags: ['Commandes', 'Stocks', 'Export comptable'],
+    photo: '/images/caps/auto-ecommerce-sync.webp',
+  },
+  {
+    icon: ChartLine,
+    title: 'Rapports automatiques',
+    text: 'Chaque lundi, un récapitulatif clair (ventes, interventions, demandes reçues) arrive dans votre boîte mail, sans que personne ait à le préparer.',
+    tags: ['Rapport hebdomadaire', 'Indicateurs', 'Envoi programmé'],
+    photo: '/images/caps/auto-reporting.webp',
+  },
+  {
+    icon: BookOpen,
+    title: 'Assistant IA interne',
+    text: 'Vos procédures, fiches techniques et documents deviennent interrogeables en langage naturel : l’équipe trouve la réponse sans fouiller dix dossiers.',
+    tags: ['Recherche dans vos documents', 'FAQ interne', 'Accès contrôlé'],
+    photo: '/images/caps/auto-knowledge.webp',
+  },
+  {
+    icon: Mail,
+    title: 'Emails et suivi commercial automatisés',
+    text: 'Séquences de bienvenue, suivi des prospects, segmentation de vos contacts : les bons messages partent au bon moment, depuis votre CRM.',
+    tags: ['Séquences email', 'Segmentation', 'CRM'],
+    photo: '/images/caps/auto-email.webp',
+  },
+];
 
 export default function AutomatisationIaPage() {
   return (
@@ -24,44 +125,7 @@ export default function AutomatisationIaPage() {
       }
       listTitle="Ce qu’on fait"
       listIntro="On part des tâches qui reviennent chaque semaine dans votre activité, puis on choisit l’outil le plus simple qui les fait tourner seules."
-      capabilities={[
-        {
-          icon: Workflow,
-          title: 'Automatisation de workflows',
-          text: 'On cartographie les tâches répétitives et on les enchaîne automatiquement entre vos outils : n8n ou Zapier quand c’est suffisant, du développement sur mesure quand ça ne l’est pas.',
-          tags: ['n8n', 'Zapier', 'Scripts sur mesure'],
-        },
-        {
-          icon: Bot,
-          title: 'Agents IA : qualification, réponse, routage',
-          text: 'Un agent lit les demandes entrantes (formulaire, email), les qualifie, répond aux questions simples et transmet le reste à la bonne personne, avec le contexte.',
-          tags: ['Tri des demandes', 'Réponses types', 'Relais vers un humain'],
-        },
-        {
-          icon: FileText,
-          title: 'Traitement de documents',
-          text: 'Factures, bons de livraison, devis, CV : les informations utiles sont extraites automatiquement et rangées au bon endroit dans vos outils.',
-          tags: ['Lecture de PDF', 'Extraction de données', 'Classement'],
-        },
-        {
-          icon: Plug,
-          title: 'Intégrations entre logiciels',
-          text: 'Votre CRM, votre outil de facturation et votre site parlent enfin entre eux : les données circulent sans copier-coller ni double saisie.',
-          tags: ['API', 'Synchronisation', 'Webhooks'],
-        },
-        {
-          icon: BellRing,
-          title: 'Notifications et alertes automatisées',
-          text: 'Un devis signé, un stock bas, un paiement en retard : la bonne personne est prévenue au bon moment, sur le bon canal.',
-          tags: ['Email', 'SMS', 'Slack ou Teams'],
-        },
-        {
-          icon: FileStack,
-          title: 'Génération de documents',
-          text: 'Devis, contrats, rapports : générés à partir de vos données, au bon format, prêts à envoyer ou à signer.',
-          tags: ['PDF', 'Modèles', 'Envoi automatique'],
-        },
-      ]}
+      capabilities={CAPABILITIES}
       approachTitle="Ce que ça change"
       approach={
         <p>

@@ -1,7 +1,7 @@
 'use client';
 
-import { motion, useInView, useScroll, useSpring } from 'framer-motion';
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { motion, useMotionValueEvent, useScroll, useSpring } from 'framer-motion';
+import { useRef, useState, type ReactNode } from 'react';
 
 export type ProcessStep = { title: string; body: ReactNode };
 
@@ -28,6 +28,13 @@ export default function ProcessScroll({
   const stepsRef = useRef<HTMLOListElement>(null);
   const { scrollYProgress } = useScroll({ target: stepsRef, offset: ['start 55%', 'end 55%'] });
   const fill = useSpring(scrollYProgress, { stiffness: 160, damping: 30, mass: 0.4 });
+
+  // L'étape active se déduit directement de la progression du scroll : même
+  // résultat en descendant et en remontant (pas d'événements d'entrée/sortie).
+  useMotionValueEvent(scrollYProgress, 'change', (v) => {
+    const i = Math.min(steps.length - 1, Math.max(0, Math.floor(v * steps.length)));
+    setActive((cur) => (cur === i ? cur : i));
+  });
 
   return (
     <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
@@ -67,25 +74,16 @@ export default function ProcessScroll({
 
       <ol ref={stepsRef} className="lg:col-span-7">
         {steps.map((s, i) => (
-          <Step key={s.title} step={s} isActive={i === active} onEnter={() => setActive(i)} />
+          <Step key={s.title} step={s} isActive={i === active} />
         ))}
       </ol>
     </div>
   );
 }
 
-function Step({ step, isActive, onEnter }: { step: ProcessStep; isActive: boolean; onEnter: () => void }) {
-  const ref = useRef<HTMLLIElement>(null);
-  // L'étape devient active quand elle franchit la ligne médiane de l'écran.
-  const inView = useInView(ref, { margin: '-45% 0px -45% 0px' });
-
-  useEffect(() => {
-    if (inView) onEnter();
-  }, [inView, onEnter]);
-
+function Step({ step, isActive }: { step: ProcessStep; isActive: boolean }) {
   return (
     <li
-      ref={ref}
       data-active={isActive}
       className="border-t border-gray-300 py-10 first:border-t-0 first:pt-0 lg:flex lg:min-h-[52vh] lg:flex-col lg:justify-center lg:border-t-0 lg:py-0 lg:transition-opacity lg:duration-500 lg:data-[active=false]:opacity-25"
     >

@@ -72,7 +72,7 @@ export function HeroPhotos({ className = '' }: { className?: string }) {
   const current = slides[index];
 
   return (
-    <div className={`relative overflow-hidden rounded-lg bg-gray-800 ${className}`}>
+    <div className={`relative overflow-hidden rounded-lg bg-gray-100 ${className}`}>
       {slides.map((s, i) => {
         const isCur = i === index;
         const isPrev = i === prev;

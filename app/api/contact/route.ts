@@ -28,19 +28,19 @@ function clean(value: unknown, max: number): string {
 function row(label: string, value: string) {
   return `
     <tr>
-      <td style="padding: 12px 16px; border: 1px solid #E5E7EB; width: 34%; font-size: 12px; color: #6B7280;">${label}</td>
-      <td style="padding: 12px 16px; border: 1px solid #E5E7EB; font-size: 15px; color: #111827; font-weight: 600;">${value}</td>
+      <td style="padding: 12px 16px; border: 1px solid #E5E5E5; width: 34%; font-size: 12px; color: #737373;">${label}</td>
+      <td style="padding: 12px 16px; border: 1px solid #E5E5E5; font-size: 15px; color: #171717; font-weight: 600;">${value}</td>
     </tr>`
 }
 
 function shell(title: string, body: string) {
   return `
     <div style="font-family: 'Helvetica Neue', Arial, sans-serif; max-width: 600px; margin: 0 auto; background: #ffffff;">
-      <div style="background: #111827; padding: 32px 40px; border-radius: 12px 12px 0 0;">
-        <p style="color: #9CA3AF; font-size: 13px; margin: 0 0 6px 0;">AtelierCode</p>
+      <div style="background: #171717; padding: 32px 40px; border-radius: 12px 12px 0 0;">
+        <p style="color: #A3A3A3; font-size: 13px; margin: 0 0 6px 0;">AtelierCode</p>
         <h1 style="color: #ffffff; font-size: 22px; font-weight: 700; margin: 0;">${title}</h1>
       </div>
-      <div style="border: 1px solid #E5E7EB; border-top: none; border-radius: 0 0 12px 12px; padding: 32px 40px;">
+      <div style="border: 1px solid #E5E5E5; border-top: none; border-radius: 0 0 12px 12px; padding: 32px 40px;">
         ${body}
       </div>
     </div>`
@@ -87,10 +87,10 @@ export async function POST(request: NextRequest) {
 
     const internalBody = `
       <table style="width: 100%; border-collapse: collapse; margin-bottom: 24px;">${rows}</table>
-      <p style="font-size: 12px; color: #6B7280; margin: 0 0 8px 0;">Message</p>
-      <div style="background: #F9FAFB; border: 1px solid #E5E7EB; border-radius: 8px; padding: 20px; color: #374151; font-size: 15px; line-height: 1.7; white-space: pre-wrap;">${esc(message) || '—'}</div>
+      <p style="font-size: 12px; color: #737373; margin: 0 0 8px 0;">Message</p>
+      <div style="background: #FAFAFA; border: 1px solid #E5E5E5; border-radius: 8px; padding: 20px; color: #404040; font-size: 15px; line-height: 1.7; white-space: pre-wrap;">${esc(message) || '—'}</div>
       <p style="text-align: center; margin: 32px 0 0 0;">
-        <a href="mailto:${esc(email)}" style="display: inline-block; padding: 12px 28px; background: #111827; color: #ffffff; text-decoration: none; border-radius: 8px; font-size: 14px; font-weight: 600;">Répondre à ${esc(nom)}</a>
+        <a href="mailto:${esc(email)}" style="display: inline-block; padding: 12px 28px; background: #171717; color: #ffffff; text-decoration: none; border-radius: 8px; font-size: 14px; font-weight: 600;">Répondre à ${esc(nom)}</a>
       </p>`
 
     await resend.emails.send({
@@ -102,19 +102,19 @@ export async function POST(request: NextRequest) {
     })
 
     const clientBody = `
-      <p style="font-size: 15px; color: #374151; line-height: 1.7; margin: 0 0 20px 0;">Bonjour ${esc(nom)},</p>
-      <p style="font-size: 15px; color: #374151; line-height: 1.7; margin: 0 0 20px 0;">
+      <p style="font-size: 15px; color: #404040; line-height: 1.7; margin: 0 0 20px 0;">Bonjour ${esc(nom)},</p>
+      <p style="font-size: 15px; color: #404040; line-height: 1.7; margin: 0 0 20px 0;">
         ${isAudit
           ? 'Nous avons bien reçu votre demande d’audit. Vous recevrez un rapport structuré sous 48 heures, avec les points prioritaires et des recommandations concrètes.'
           : 'Nous avons bien reçu votre message. Nous vous répondons sous 24 heures.'}
       </p>
-      <p style="font-size: 15px; color: #374151; line-height: 1.7; margin: 0 0 28px 0;">
-        Besoin d’une réponse plus rapide ? Appelez le <a href="tel:+33767772915" style="color: #111827; font-weight: 600;">07 67 77 29 15</a>.
+      <p style="font-size: 15px; color: #404040; line-height: 1.7; margin: 0 0 28px 0;">
+        Besoin d’une réponse plus rapide ? Appelez le <a href="tel:+33767772915" style="color: #171717; font-weight: 600;">07 67 77 29 15</a>.
       </p>
       <p style="margin: 0 0 8px 0;">
-        <a href="https://www.ateliercode.fr/realisations" style="display: inline-block; padding: 12px 24px; background: #111827; color: #ffffff; text-decoration: none; border-radius: 8px; font-size: 14px; font-weight: 600;">Voir nos réalisations</a>
+        <a href="https://www.ateliercode.fr/realisations" style="display: inline-block; padding: 12px 24px; background: #171717; color: #ffffff; text-decoration: none; border-radius: 8px; font-size: 14px; font-weight: 600;">Voir nos réalisations</a>
       </p>
-      <p style="margin-top: 32px; color: #9CA3AF; font-size: 12px;">AtelierCode · 19 rue Ménard, 30000 Nîmes · contact@ateliercode.fr</p>`
+      <p style="margin-top: 32px; color: #A3A3A3; font-size: 12px;">AtelierCode · 19 rue Ménard, 30000 Nîmes · contact@ateliercode.fr</p>`
 
     await resend.emails.send({
       from: 'AtelierCode <contact@ateliercode.fr>',

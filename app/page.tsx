@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import Image from 'next/image';
 import {
   ButtonLink,
   CTABanner,
@@ -9,10 +8,10 @@ import {
   ServiceCard,
   ServiceGrid,
   SplitHeading,
-  unsplash,
 } from './components/site/ui';
 import { HeroPhotos, HeroRotation, HeroWord, type HeroSlide } from './components/site/hero';
 import ProcessScroll from './components/site/ProcessScroll';
+import RevealImage from './components/site/RevealImage';
 import { PHOTOS } from './lib/images';
 import { pageMetadata } from './lib/site';
 import { villes } from './lib/villes-data';
@@ -66,7 +65,7 @@ export default function Home() {
   return (
     <>
       {/* Hero — tient dans un écran : texte à gauche, photo synchronisée avec le mot rotatif à droite */}
-      <section aria-labelledby="hero-title" className="bg-gray-900 text-white">
+      <section aria-labelledby="hero-title" className="border-b border-gray-200 bg-white text-gray-900">
         <HeroRotation slides={HERO_SLIDES}>
           <Container className="py-12 md:py-16 lg:flex lg:min-h-[calc(100svh-72px)] lg:max-h-[58rem] lg:items-center">
             <div className="grid w-full items-center gap-10 lg:grid-cols-12 lg:gap-14">
@@ -77,21 +76,21 @@ export default function Home() {
                   className="text-[2.35rem] leading-[1.04] sm:text-5xl lg:text-[3.5rem] xl:text-[4rem] font-semibold tracking-[-0.04em] text-balance"
                 />
 
-                <p className="mt-6 text-xl sm:text-2xl md:text-3xl font-semibold tracking-[-0.03em] text-gray-500">
+                <p className="mt-6 text-xl sm:text-2xl md:text-3xl font-semibold tracking-[-0.03em] text-gray-400">
                   <span className="sr-only">On construit vos sites web, applications et automatisations.</span>
                   <span aria-hidden="true">
                     On construit vos{' '}
-                    <HeroWord className="text-white underline decoration-white/30 decoration-2 underline-offset-[0.18em]" />
+                    <HeroWord className="text-gray-900 underline decoration-gray-300 decoration-2 underline-offset-[0.18em]" />
                   </span>
                 </p>
 
-                <p className="mt-6 max-w-[52ch] text-lg leading-relaxed text-gray-300 text-pretty">
+                <p className="mt-6 max-w-[52ch] text-lg leading-relaxed text-gray-600 text-pretty">
                   Sites web, applications métier, automatisation. On conçoit et développe les outils numériques dont votre activité a besoin.
                 </p>
 
                 <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-                  <ButtonLink href="/audit" variant="inverse">Demander un audit gratuit</ButtonLink>
-                  <ButtonLink href="/realisations" variant="inverse-secondary">Voir nos réalisations</ButtonLink>
+                  <ButtonLink href="/audit">Demander un audit gratuit</ButtonLink>
+                  <ButtonLink href="/realisations" variant="secondary">Voir nos réalisations</ButtonLink>
                 </div>
               </div>
 
@@ -141,53 +140,46 @@ export default function Home() {
         />
       </Section>
 
-      {/* Ancrage local — photo des Arènes de Nîmes, voile sombre pour la lisibilité */}
-      <section aria-labelledby="local-title" className="relative isolate overflow-hidden bg-gray-900 py-24 text-white md:py-36">
-        <Image
-          src={unsplash('1753469202827-656b6e6a3764')}
-          alt="Façade des Arènes de Nîmes, amphithéâtre romain"
-          fill
-          sizes="100vw"
-          className="-z-10 object-cover grayscale"
-        />
-        <div className="absolute inset-0 -z-10 bg-gray-900/70" aria-hidden="true" />
-        <Container>
-          <div className="grid gap-8 lg:grid-cols-12 lg:gap-12">
-            <h2 id="local-title" className="lg:col-span-4 text-3xl md:text-5xl font-semibold tracking-[-0.03em] text-balance">
+      {/* Ancrage local — fond clair, photo des Arènes à côté du texte */}
+      <Section labelledBy="local-title">
+        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-6">
+            <h2 id="local-title" className="text-3xl md:text-5xl font-semibold tracking-[-0.03em] text-gray-900 text-balance">
               Basés à Nîmes
             </h2>
-            <div className="lg:col-span-8">
-              <p className="max-w-[60ch] text-lg md:text-xl leading-relaxed text-gray-200 text-pretty">
-                On travaille pour des entreprises du Gard et de l’Occitanie. Artisans, commerçants, PME, transporteurs : on connaît le tissu économique local et on intervient directement chez vous si besoin.
-              </p>
-              <p className="mt-10 text-sm text-gray-300">Zones d’intervention</p>
-              <ul className="mt-3 flex flex-wrap gap-2">
-                {zones.map((z) => (
-                  <li key={z.slug}>
-                    <Link
-                      href={`/agence-web/${z.slug}`}
-                      className="inline-flex h-10 items-center rounded-full border border-white/30 bg-gray-900/40 px-4 text-[15px] text-white transition-colors duration-150 hover:border-white hover:bg-white hover:text-gray-900"
-                    >
-                      {z.nom}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-              <p className="mt-10 text-xs text-gray-400">
-                Photo : Krzysztof,{' '}
-                <a
-                  href="https://unsplash.com/photos/an-ancient-roman-amphitheater-Gj6xH5v5UPU"
-                  className="underline underline-offset-2 hover:text-white"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Unsplash
-                </a>
-              </p>
-            </div>
+            <p className="mt-6 max-w-[56ch] text-lg md:text-xl leading-relaxed text-gray-600 text-pretty">
+              On travaille pour des entreprises du Gard et de l’Occitanie. Artisans, commerçants, PME, transporteurs : on connaît le tissu économique local et on intervient directement chez vous si besoin.
+            </p>
+            <p className="mt-10 text-sm text-gray-500">Zones d’intervention</p>
+            <ul className="mt-3 flex flex-wrap gap-2">
+              {zones.map((z) => (
+                <li key={z.slug}>
+                  <Link
+                    href={`/agence-web/${z.slug}`}
+                    className="inline-flex h-10 items-center rounded-full border border-gray-200 bg-white px-4 text-[15px] text-gray-700 transition-colors duration-150 hover:border-gray-900 hover:text-gray-900"
+                  >
+                    {z.nom}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
-        </Container>
-      </section>
+          <figure className="lg:col-span-6">
+            <RevealImage photo={PHOTOS.nimesArenes} parallax sizes="(min-width: 1024px) 540px, 90vw" className="aspect-4/3" />
+            <figcaption className="mt-3 text-xs text-gray-500">
+              Les Arènes de Nîmes. Photo : Krzysztof,{' '}
+              <a
+                href="https://unsplash.com/photos/an-ancient-roman-amphitheater-Gj6xH5v5UPU"
+                className="underline underline-offset-2 hover:text-gray-900"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Unsplash
+              </a>
+            </figcaption>
+          </figure>
+        </div>
+      </Section>
 
       <CTABanner
         title="Un projet ? Une question ?"

@@ -83,7 +83,7 @@ export default function CustomCursor() {
       <motion.div
         animate={{
           scale: isLink ? [1, 1.2, 1] : 1,
-          borderColor: isLink ? ['#111', '#666', '#111'] : '#d1d5db',
+          borderColor: isLink ? ['#111', '#666', '#111'] : '#d4d4d4',
         }}
         transition={{ duration: 1, repeat: isLink ? Infinity : 0 }}
         className="w-16 h-16 rounded-full border-2"

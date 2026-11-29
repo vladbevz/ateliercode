@@ -1,5 +1,19 @@
-import { BarChart3, CalendarCheck, ClipboardList, MapPin, Package, UserRound } from 'lucide-react';
+import {
+  BarChart3,
+  CalendarCheck,
+  CalendarClock,
+  ClipboardList,
+  FileSpreadsheet,
+  FolderOpen,
+  MapPin,
+  Package,
+  Receipt,
+  Smartphone,
+  UserRound,
+  Users,
+} from 'lucide-react';
 import ServicePage from '../../components/site/ServicePage';
+import type { Capability } from '../../components/site/CapabilityGrid';
 import { pageMetadata } from '../../lib/site';
 
 const description =
@@ -10,6 +24,93 @@ export const metadata = pageMetadata({
   description,
   path: '/services/applications-metier',
 });
+
+const CAPABILITIES: Capability[] = [
+  {
+    icon: BarChart3,
+    title: 'Tableaux de bord et reporting en temps réel',
+    text: 'On rassemble vos chiffres (ventes, production, interventions, trésorerie) dans un tableau de bord unique, mis à jour automatiquement. Fini les exports Excel recollés à la main chaque lundi.',
+    tags: ['Indicateurs clés', 'Exports PDF et Excel', 'Accès par rôle'],
+    photo: '/images/caps/app-dashboards.webp',
+  },
+  {
+    icon: MapPin,
+    title: 'Suivi de flotte et d’équipes terrain',
+    text: 'Tournées, positions, temps passé, comptes rendus d’intervention : vos équipes saisissent depuis leur téléphone, vous suivez en direct depuis le bureau.',
+    tags: ['Géolocalisation', 'Rapports d’intervention', 'Photos et signatures'],
+    photo: '/images/caps/app-fleet.webp',
+  },
+  {
+    icon: CalendarCheck,
+    title: 'Réservation et disponibilités',
+    text: 'Agenda partagé, créneaux réservables en ligne, rappels automatiques et gestion des annulations, sans double réservation.',
+    tags: ['Calendrier partagé', 'Rappels email et SMS', 'Acompte en ligne'],
+    photo: '/images/caps/app-booking.webp',
+  },
+  {
+    icon: UserRound,
+    title: 'Portails clients',
+    text: 'Un espace sécurisé où vos clients retrouvent devis, factures, documents et avancement de leur dossier, sans avoir à vous appeler.',
+    tags: ['Connexion sécurisée', 'Documents partagés', 'Suivi de dossier'],
+    photo: '/images/caps/app-portal.webp',
+  },
+  {
+    icon: Package,
+    title: 'Gestion de commandes et de stocks',
+    text: 'Entrées, sorties, inventaires, seuils d’alerte, bons de commande : un outil qui suit votre logistique réelle, avec lecture de codes-barres si besoin.',
+    tags: ['Alertes de stock', 'Codes-barres', 'Bons de commande'],
+    photo: '/images/caps/app-stock.webp',
+  },
+  {
+    icon: ClipboardList,
+    title: 'Formulaires et contrôles terrain',
+    text: 'Check-lists, fiches de contrôle, états des lieux, demandes internes : chaque formulaire alimente directement votre base de données, même hors connexion.',
+    tags: ['Mode hors ligne', 'Signature', 'PDF automatique'],
+    photo: '/images/caps/app-forms.webp',
+  },
+  {
+    icon: Users,
+    title: 'CRM sur mesure',
+    text: 'Prospects, clients, historique des échanges, relances : un CRM qui suit votre cycle de vente à vous, sans les cinquante menus inutiles d’un logiciel généraliste.',
+    tags: ['Pipeline de vente', 'Relances', 'Historique client'],
+    photo: '/images/caps/app-crm.webp',
+  },
+  {
+    icon: Receipt,
+    title: 'Devis et facturation',
+    text: 'Création de devis en quelques clics à partir de votre catalogue, transformation en facture, suivi des paiements et des impayés.',
+    tags: ['Devis PDF', 'Suivi des paiements', 'Export comptable'],
+    photo: '/images/caps/app-invoicing.webp',
+  },
+  {
+    icon: CalendarClock,
+    title: 'Planning et gestion d’équipes',
+    text: 'Plannings, affectations, congés, heures travaillées : chacun voit son planning à jour, vous gardez la vue d’ensemble.',
+    tags: ['Planning partagé', 'Congés', 'Feuilles de temps'],
+    photo: '/images/caps/app-planning.webp',
+  },
+  {
+    icon: Smartphone,
+    title: 'Applications mobiles installables',
+    text: 'Des applications web qui s’installent sur le téléphone comme une app classique, sans passer par les stores, et fonctionnent sur iPhone comme sur Android.',
+    tags: ['iPhone et Android', 'Installation directe', 'Notifications'],
+    photo: '/images/site/mobile-app.webp',
+  },
+  {
+    icon: FolderOpen,
+    title: 'Intranet et gestion documentaire',
+    text: 'Procédures, documents, annonces internes : un espace unique où l’équipe trouve la bonne version du bon fichier, avec des droits d’accès par rôle.',
+    tags: ['Recherche', 'Droits d’accès', 'Versions'],
+    photo: '/images/caps/app-intranet.webp',
+  },
+  {
+    icon: FileSpreadsheet,
+    title: 'Remplacement de vos fichiers Excel',
+    text: 'Vos tableurs partagés deviennent une vraie application : données reprises sans perte, saisies contrôlées, plusieurs personnes en même temps sans écraser le travail des autres.',
+    tags: ['Reprise des données', 'Multi-utilisateur', 'Historique'],
+    photo: '/images/caps/app-spreadsheet.webp',
+  },
+];
 
 export default function ApplicationsMetierPage() {
   return (
@@ -23,45 +124,8 @@ export default function ApplicationsMetierPage() {
         </p>
       }
       listTitle="Ce qu’on peut construire"
-      listIntro="Six types d’outils qu’on développe le plus souvent. Chacun est construit autour de vos données et de vos habitudes de travail."
-      capabilities={[
-        {
-          icon: BarChart3,
-          title: 'Tableaux de bord et reporting en temps réel',
-          text: 'On rassemble vos chiffres (ventes, production, interventions, trésorerie) dans un tableau de bord unique, mis à jour automatiquement. Fini les exports Excel recollés à la main chaque lundi.',
-          tags: ['Indicateurs clés', 'Exports PDF et Excel', 'Accès par rôle'],
-        },
-        {
-          icon: MapPin,
-          title: 'Suivi de flotte et d’équipes terrain',
-          text: 'Tournées, positions, temps passé, comptes rendus d’intervention : vos équipes saisissent depuis leur téléphone, vous suivez en direct depuis le bureau.',
-          tags: ['Application mobile', 'Géolocalisation', 'Rapports d’intervention'],
-        },
-        {
-          icon: CalendarCheck,
-          title: 'Réservation et disponibilités',
-          text: 'Agenda partagé, créneaux réservables en ligne, rappels automatiques et gestion des annulations, sans double réservation.',
-          tags: ['Calendrier', 'Rappels email et SMS', 'Paiement en ligne'],
-        },
-        {
-          icon: UserRound,
-          title: 'Portails clients',
-          text: 'Un espace sécurisé où vos clients retrouvent devis, factures, documents et avancement de leur dossier, sans avoir à vous appeler.',
-          tags: ['Connexion sécurisée', 'Documents partagés', 'Suivi de dossier'],
-        },
-        {
-          icon: Package,
-          title: 'Gestion de commandes et de stocks',
-          text: 'Entrées, sorties, seuils d’alerte, bons de commande : un outil qui suit votre logistique réelle au lieu de vous imposer celle d’un logiciel standard.',
-          tags: ['Alertes de stock', 'Bons de commande', 'Historique complet'],
-        },
-        {
-          icon: ClipboardList,
-          title: 'Formulaires métier connectés',
-          text: 'Check-lists, fiches de contrôle, demandes internes : chaque formulaire alimente directement votre base de données, sans ressaisie ni papier perdu.',
-          tags: ['Validation des saisies', 'Signature', 'Base PostgreSQL'],
-        },
-      ]}
+      listIntro="Les outils qu’on développe pour les entreprises du Gard et d’Occitanie. Chacun est construit autour de vos données et de vos habitudes de travail."
+      capabilities={CAPABILITIES}
       approachTitle="Comment ça se passe"
       approach={
         <p>
