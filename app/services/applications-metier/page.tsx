@@ -1,3 +1,4 @@
+import { BarChart3, CalendarCheck, ClipboardList, MapPin, Package, UserRound } from 'lucide-react';
 import ServicePage from '../../components/site/ServicePage';
 import { pageMetadata } from '../../lib/site';
 
@@ -22,13 +23,44 @@ export default function ApplicationsMetierPage() {
         </p>
       }
       listTitle="Ce qu’on peut construire"
-      items={[
-        'Tableaux de bord et reporting en temps réel',
-        'Applications de suivi de flotte ou d’équipes terrain',
-        'Systèmes de réservation avec gestion des disponibilités',
-        'Portails clients avec espace personnalisé',
-        'Outils de gestion de commandes ou de stocks',
-        'Formulaires métier connectés à votre base de données',
+      listIntro="Six types d’outils qu’on développe le plus souvent. Chacun est construit autour de vos données et de vos habitudes de travail."
+      capabilities={[
+        {
+          icon: BarChart3,
+          title: 'Tableaux de bord et reporting en temps réel',
+          text: 'On rassemble vos chiffres (ventes, production, interventions, trésorerie) dans un tableau de bord unique, mis à jour automatiquement. Fini les exports Excel recollés à la main chaque lundi.',
+          tags: ['Indicateurs clés', 'Exports PDF et Excel', 'Accès par rôle'],
+        },
+        {
+          icon: MapPin,
+          title: 'Suivi de flotte et d’équipes terrain',
+          text: 'Tournées, positions, temps passé, comptes rendus d’intervention : vos équipes saisissent depuis leur téléphone, vous suivez en direct depuis le bureau.',
+          tags: ['Application mobile', 'Géolocalisation', 'Rapports d’intervention'],
+        },
+        {
+          icon: CalendarCheck,
+          title: 'Réservation et disponibilités',
+          text: 'Agenda partagé, créneaux réservables en ligne, rappels automatiques et gestion des annulations, sans double réservation.',
+          tags: ['Calendrier', 'Rappels email et SMS', 'Paiement en ligne'],
+        },
+        {
+          icon: UserRound,
+          title: 'Portails clients',
+          text: 'Un espace sécurisé où vos clients retrouvent devis, factures, documents et avancement de leur dossier, sans avoir à vous appeler.',
+          tags: ['Connexion sécurisée', 'Documents partagés', 'Suivi de dossier'],
+        },
+        {
+          icon: Package,
+          title: 'Gestion de commandes et de stocks',
+          text: 'Entrées, sorties, seuils d’alerte, bons de commande : un outil qui suit votre logistique réelle au lieu de vous imposer celle d’un logiciel standard.',
+          tags: ['Alertes de stock', 'Bons de commande', 'Historique complet'],
+        },
+        {
+          icon: ClipboardList,
+          title: 'Formulaires métier connectés',
+          text: 'Check-lists, fiches de contrôle, demandes internes : chaque formulaire alimente directement votre base de données, sans ressaisie ni papier perdu.',
+          tags: ['Validation des saisies', 'Signature', 'Base PostgreSQL'],
+        },
       ]}
       approachTitle="Comment ça se passe"
       approach={

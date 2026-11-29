@@ -1,3 +1,4 @@
+import { Gauge, Languages, LayoutGrid, RefreshCw, ShoppingBag, Store } from 'lucide-react';
 import ServicePage from '../../components/site/ServicePage';
 import { pageMetadata } from '../../lib/site';
 
@@ -22,13 +23,44 @@ export default function SitesWebEcommercePage() {
         </p>
       }
       listTitle="Ce qu’on propose"
-      items={[
-        'Sites vitrines pour artisans et prestataires de services',
-        'Catalogues produits et sites institutionnels',
-        'Boutiques e-commerce',
-        'Sites multilingues',
-        'Refontes de sites existants',
-        'Optimisation SEO et performances',
+      listIntro="Du site vitrine à la boutique en ligne, chaque projet est développé sur mesure en Next.js, avec le référencement pensé dès le départ."
+      capabilities={[
+        {
+          icon: Store,
+          title: 'Sites vitrines pour artisans et prestataires',
+          text: 'Présenter votre activité, vos réalisations et vos zones d’intervention, avec un formulaire de contact qui arrive directement dans votre boîte mail.',
+          tags: ['Pages services', 'Formulaire de contact', 'Google Business Profile'],
+        },
+        {
+          icon: LayoutGrid,
+          title: 'Catalogues produits et sites institutionnels',
+          text: 'Des catalogues faciles à parcourir et à mettre à jour, avec filtres, recherche et fiches détaillées pour chaque produit ou service.',
+          tags: ['Filtres', 'Fiches produits', 'Recherche'],
+        },
+        {
+          icon: ShoppingBag,
+          title: 'Boutiques e-commerce',
+          text: 'Paiement sécurisé, gestion des commandes, des stocks et des livraisons, dans une boutique rapide qui vous appartient.',
+          tags: ['Paiement Stripe', 'Commandes', 'Livraisons'],
+        },
+        {
+          icon: Languages,
+          title: 'Sites multilingues',
+          text: 'Des versions traduites avec des adresses dédiées et les balises qui permettent à Google de servir la bonne langue au bon visiteur.',
+          tags: ['hreflang', 'Traductions', 'SEO international'],
+        },
+        {
+          icon: RefreshCw,
+          title: 'Refontes de sites existants',
+          text: 'On reprend votre site actuel, on garde ce qui fonctionne et le référencement déjà acquis, avec des redirections propres pour ne rien perdre.',
+          tags: ['Redirections 301', 'Migration du contenu', 'Audit préalable'],
+        },
+        {
+          icon: Gauge,
+          title: 'Optimisation SEO et performances',
+          text: 'Vitesse de chargement, balisage, données structurées, SEO local : un site rapide, lisible par Google et visible sur les recherches près de chez vous.',
+          tags: ['Core Web Vitals', 'Schema.org', 'SEO local'],
+        },
       ]}
       approachTitle="Notre approche"
       approach={

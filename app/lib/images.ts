@@ -1,5 +1,6 @@
 import type { StaticImageData } from 'next/image';
 
+import founder from '../../public/images/image.webp';
 import aiKey from '../../public/images/site/ai-key.webp';
 import analysisLaptop from '../../public/images/site/analysis-laptop.webp';
 import analyticsCloseup from '../../public/images/site/analytics-closeup.webp';
@@ -21,6 +22,7 @@ export type SitePhoto = {
 
 /** Photos Unsplash (licence Unsplash), redimensionnées par scripts/optimize-images.mjs. */
 export const PHOTOS = {
+  founder: { src: founder, alt: 'Vladyslav Bevz, fondateur d’AtelierCode', position: '50% 25%' },
   aiKey: { src: aiKey, alt: 'Touche « AI » rétroéclairée sur un clavier sombre', position: '45% 55%' },
   analysisLaptop: { src: analysisLaptop, alt: 'Personne analysant des statistiques de trafic sur un ordinateur portable', position: '60% 50%' },
   analyticsCloseup: { src: analyticsCloseup, alt: 'Gros plan sur un tableau de bord d’audience en temps réel' },

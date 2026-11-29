@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { LayoutDashboard, Workflow, Globe } from 'lucide-react';
 import {
   ButtonLink,
   CTABanner,
@@ -10,13 +9,12 @@ import {
   ServiceCard,
   ServiceGrid,
   SplitHeading,
-  StepList,
   unsplash,
 } from './components/site/ui';
-import { RotatingWord } from './components/site/motion';
-import RevealImage from './components/site/RevealImage';
+import { HeroPhotos, HeroRotation, HeroWord, type HeroSlide } from './components/site/hero';
+import ProcessScroll from './components/site/ProcessScroll';
 import { PHOTOS } from './lib/images';
-import { CONTACT, pageMetadata } from './lib/site';
+import { pageMetadata } from './lib/site';
 import { villes } from './lib/villes-data';
 
 export const metadata = pageMetadata({
@@ -25,6 +23,12 @@ export const metadata = pageMetadata({
     'AtelierCode, agence web à Nîmes : sites web, applications métier et automatisation sur mesure pour les entreprises du Gard et d’Occitanie. Audit gratuit et sans engagement.',
   path: '/',
 });
+
+const HERO_SLIDES: HeroSlide[] = [
+  { word: 'sites web', photo: PHOTOS.websiteLaptop, label: 'Sites web & e-commerce', href: '/services/sites-web-ecommerce' },
+  { word: 'applications', photo: PHOTOS.dashboardLaptop, label: 'Applications & outils métier', href: '/services/applications-metier' },
+  { word: 'automatisations', photo: PHOTOS.aiKey, label: 'Automatisation & IA', href: '/services/automatisation-ia' },
+];
 
 const STEPS = [
   {
@@ -61,58 +65,49 @@ export default function Home() {
 
   return (
     <>
-      {/* Hero — typographie seule, fond sombre, aucune animation d'entrée */}
+      {/* Hero — tient dans un écran : texte à gauche, photo synchronisée avec le mot rotatif à droite */}
       <section aria-labelledby="hero-title" className="bg-gray-900 text-white">
-        <Container className="pt-20 pb-14 md:pt-32 md:pb-20">
-          <SplitHeading
-            id="hero-title"
-            text={'Agence web à Nîmes — développement sur mesure pour les entreprises'}
-            className="max-w-5xl text-[2.6rem] leading-[1.02] sm:text-6xl lg:text-[5.25rem] font-semibold tracking-[-0.04em] text-balance"
-          />
+        <HeroRotation slides={HERO_SLIDES}>
+          <Container className="py-12 md:py-16 lg:flex lg:min-h-[calc(100svh-72px)] lg:max-h-[58rem] lg:items-center">
+            <div className="grid w-full items-center gap-10 lg:grid-cols-12 lg:gap-14">
+              <div className="lg:col-span-7">
+                <SplitHeading
+                  id="hero-title"
+                  text={'Agence web à Nîmes — développement sur mesure pour les entreprises'}
+                  className="text-[2.35rem] leading-[1.04] sm:text-5xl lg:text-[3.5rem] xl:text-[4rem] font-semibold tracking-[-0.04em] text-balance"
+                />
 
-          <p className="mt-8 text-2xl sm:text-3xl md:text-4xl font-semibold tracking-[-0.03em] text-gray-500">
-            <span className="sr-only">On construit vos sites web, applications et automatisations.</span>
-            <span aria-hidden="true">
-              On construit vos{' '}
-              <RotatingWord
-                words={['sites web', 'applications', 'automatisations']}
-                className="text-white underline decoration-white/30 decoration-2 underline-offset-[0.18em]"
-              />
-            </span>
-          </p>
+                <p className="mt-6 text-xl sm:text-2xl md:text-3xl font-semibold tracking-[-0.03em] text-gray-500">
+                  <span className="sr-only">On construit vos sites web, applications et automatisations.</span>
+                  <span aria-hidden="true">
+                    On construit vos{' '}
+                    <HeroWord className="text-white underline decoration-white/30 decoration-2 underline-offset-[0.18em]" />
+                  </span>
+                </p>
 
-          <div className="mt-12 grid gap-10 md:mt-16 md:grid-cols-12 md:items-end">
-            <p className="md:col-span-7 max-w-[54ch] text-lg md:text-xl leading-relaxed text-gray-300 text-pretty">
-              Sites web, applications métier, automatisation. On conçoit et développe les outils numériques dont votre activité a besoin.
-            </p>
-            <div className="md:col-span-5 flex flex-col gap-3 sm:flex-row md:justify-end">
-              <ButtonLink href="/audit" variant="inverse">Demander un audit gratuit</ButtonLink>
-              <ButtonLink href="/realisations" variant="inverse-secondary">Voir nos réalisations</ButtonLink>
-            </div>
-          </div>
+                <p className="mt-6 max-w-[52ch] text-lg leading-relaxed text-gray-300 text-pretty">
+                  Sites web, applications métier, automatisation. On conçoit et développe les outils numériques dont votre activité a besoin.
+                </p>
 
-          <dl className="mt-20 grid gap-6 border-t border-white/15 pt-8 text-[15px] sm:grid-cols-3 md:mt-28">
-            <div>
-              <dt className="text-gray-400">Adresse</dt>
-              <dd className="mt-1 text-white">{CONTACT.street}, {CONTACT.city}</dd>
+                <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+                  <ButtonLink href="/audit" variant="inverse">Demander un audit gratuit</ButtonLink>
+                  <ButtonLink href="/realisations" variant="inverse-secondary">Voir nos réalisations</ButtonLink>
+                </div>
+              </div>
+
+              <div className="lg:col-span-5">
+                <HeroPhotos className="aspect-4/3 w-full sm:aspect-16/10 lg:aspect-4/5 lg:max-h-[68svh]" />
+              </div>
             </div>
-            <div>
-              <dt className="text-gray-400">Délai de réponse</dt>
-              <dd className="mt-1 text-white">Sous 24 heures</dd>
-            </div>
-            <div>
-              <dt className="text-gray-400">Premier rendez-vous</dt>
-              <dd className="mt-1 text-white">Audit gratuit, sans engagement</dd>
-            </div>
-          </dl>
-        </Container>
+          </Container>
+        </HeroRotation>
       </section>
 
       <Marquee items={['Applications', 'Automatisation', 'Sites web', 'Nîmes', 'Développement sur mesure', 'Audit gratuit']} />
 
-      {/* Services */}
+      {/* Services — tuiles photo + titre, description au survol */}
       <Section divider={false} labelledBy="services-title">
-        <div className="mb-12 flex flex-col gap-4 md:mb-16 md:flex-row md:items-end md:justify-between">
+        <div className="mb-10 flex flex-col gap-4 md:mb-12 md:flex-row md:items-end md:justify-between">
           <h2 id="services-title" className="text-3xl md:text-5xl font-semibold tracking-[-0.03em] text-gray-900">
             Ce qu’on fait
           </h2>
@@ -121,41 +116,29 @@ export default function Home() {
           </p>
         </div>
         <ServiceGrid>
-          <ServiceCard href="/services/applications-metier" title="Applications & outils métier" icon={LayoutDashboard} photo={PHOTOS.dashboardLaptop}>
+          <ServiceCard href="/services/applications-metier" title="Applications & outils métier" photo={PHOTOS.mobileApp}>
             <p>Tableaux de bord, suivi de flotte, gestion d’équipes, portails clients.</p>
             <p>Du logiciel construit pour votre façon de travailler, pas l’inverse.</p>
           </ServiceCard>
-          <ServiceCard href="/services/automatisation-ia" title="Automatisation & IA" icon={Workflow} photo={PHOTOS.aiKey}>
+          <ServiceCard href="/services/automatisation-ia" title="Automatisation & IA" photo={PHOTOS.phoneLaptop}>
             <p>Notifications automatiques, traitement de documents, agents IA.</p>
             <p>Les tâches répétitives gérées sans intervention humaine.</p>
           </ServiceCard>
-          <ServiceCard href="/services/sites-web-ecommerce" title="Sites web & e-commerce" icon={Globe} photo={PHOTOS.devWorkspace}>
+          <ServiceCard href="/services/sites-web-ecommerce" title="Sites web & e-commerce" photo={PHOTOS.devWorkspace}>
             <p>Vitrine, catalogue, boutique en ligne.</p>
             <p>Rapide, sécurisé, optimisé pour le référencement local.</p>
           </ServiceCard>
         </ServiceGrid>
       </Section>
 
-      {/* Méthode */}
-      <Section id="methode" tone="muted" labelledBy="methode-title">
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-5">
-            <div className="lg:sticky lg:top-28">
-              <h2 id="methode-title" className="text-3xl md:text-5xl font-semibold tracking-[-0.03em] text-gray-900">
-                Comment on travaille
-              </h2>
-              <RevealImage
-                photo={PHOTOS.uxWall}
-                parallax
-                sizes="(min-width: 1024px) 440px, 90vw"
-                className="mt-10 aspect-4/3 lg:aspect-4/5"
-              />
-            </div>
-          </div>
-          <div className="lg:col-span-7 lg:pt-2">
-            <StepList steps={STEPS} layout="stack" />
-          </div>
-        </div>
+      {/* Méthode — progression pilotée par le scroll */}
+      <Section id="methode" tone="muted">
+        <ProcessScroll
+          titleId="methode-title"
+          title="Comment on travaille"
+          intro={<p>Trois étapes, toujours dans cet ordre. Rien n’est construit avant que le périmètre soit clair.</p>}
+          steps={STEPS}
+        />
       </Section>
 
       {/* Ancrage local — photo des Arènes de Nîmes, voile sombre pour la lisibilité */}

@@ -1,18 +1,16 @@
 import type { ReactNode } from 'react';
-import { LayoutDashboard, Workflow, Globe, type LucideIcon } from 'lucide-react';
 import {
   ButtonLink,
   CTABanner,
   JsonLd,
   PageHeader,
   Prose,
-  RuledList,
   Section,
   ServiceCard,
   ServiceGrid,
-  Split,
 } from './ui';
 import { Collage } from './RevealImage';
+import CapabilityGrid, { type Capability } from './CapabilityGrid';
 import { PHOTOS, type SitePhoto } from '../../lib/images';
 import { SERVICES, breadcrumbSchema, serviceSchema } from '../../lib/site';
 
@@ -22,13 +20,13 @@ const VISUALS: Record<string, { header: SitePhoto; main: SitePhoto; detail: Site
     header: PHOTOS.dashboardLaptop,
     main: PHOTOS.phoneLaptop,
     detail: PHOTOS.analyticsCloseup,
-    card: PHOTOS.dashboardLaptop,
+    card: PHOTOS.mobileApp,
   },
   'automatisation-ia': {
     header: PHOTOS.aiKey,
     main: PHOTOS.analyticsCloseup,
     detail: PHOTOS.mobileApp,
-    card: PHOTOS.aiKey,
+    card: PHOTOS.phoneLaptop,
   },
   'sites-web-ecommerce': {
     header: PHOTOS.websiteLaptop,
@@ -38,18 +36,13 @@ const VISUALS: Record<string, { header: SitePhoto; main: SitePhoto; detail: Site
   },
 };
 
-const ICONS: Record<string, LucideIcon> = {
-  'applications-metier': LayoutDashboard,
-  'automatisation-ia': Workflow,
-  'sites-web-ecommerce': Globe,
-};
-
 export type ServicePageProps = {
   slug: string;
   h1: string;
   intro: ReactNode;
   listTitle: string;
-  items: string[];
+  listIntro?: string;
+  capabilities: Capability[];
   approachTitle: string;
   approach: ReactNode;
   cta: { label: string; href: string };
@@ -64,7 +57,8 @@ export default function ServicePage({
   h1,
   intro,
   listTitle,
-  items,
+  listIntro,
+  capabilities,
   approachTitle,
   approach,
   cta,
@@ -100,9 +94,13 @@ export default function ServicePage({
       </PageHeader>
 
       <Section labelledBy="liste-title">
-        <Split title={listTitle} id="liste-title">
-          <RuledList items={items} />
-        </Split>
+        <div className="mb-10 flex flex-col gap-4 md:mb-12 md:flex-row md:items-end md:justify-between">
+          <h2 id="liste-title" className="text-3xl md:text-5xl font-semibold tracking-[-0.03em] text-gray-900">
+            {listTitle}
+          </h2>
+          {listIntro && <p className="max-w-md text-gray-600">{listIntro}</p>}
+        </div>
+        <CapabilityGrid items={capabilities} />
       </Section>
 
       <Section tone="muted" labelledBy="approche-title">
@@ -126,7 +124,7 @@ export default function ServicePage({
         </h2>
         <ServiceGrid cols={2}>
           {others.map((s) => (
-            <ServiceCard key={s.slug} href={s.href} title={s.title} icon={ICONS[s.slug]} photo={VISUALS[s.slug].card}>
+            <ServiceCard key={s.slug} href={s.href} title={s.title} photo={VISUALS[s.slug].card}>
               <p>{s.short}.</p>
             </ServiceCard>
           ))}

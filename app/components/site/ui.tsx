@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import type { LucideIcon } from 'lucide-react';
 import { ArrowUpRight } from 'lucide-react';
 import Image from 'next/image';
 import { MotionItem, MotionList } from './motion';
@@ -42,21 +41,6 @@ export function Section({
     >
       <Container>{children}</Container>
     </section>
-  );
-}
-
-/** Grille éditoriale : titre dans la colonne de gauche, contenu à droite. */
-export function Split({ title, id, children, aside }: { title: ReactNode; id?: string; children: ReactNode; aside?: ReactNode }) {
-  return (
-    <div className="grid gap-8 lg:grid-cols-12 lg:gap-12">
-      <div className="lg:col-span-4">
-        <h2 id={id} className="text-3xl md:text-4xl font-semibold tracking-[-0.025em] text-gray-900 text-balance leading-[1.1]">
-          {title}
-        </h2>
-        {aside && <div className="mt-4 text-gray-500">{aside}</div>}
-      </div>
-      <div className="lg:col-span-8">{children}</div>
-    </div>
   );
 }
 
@@ -112,6 +96,7 @@ export function PageHeader({
   crumbs,
   children,
   image,
+  imageCaption,
 }: {
   title: string;
   intro?: ReactNode;
@@ -119,6 +104,7 @@ export function PageHeader({
   children?: ReactNode;
   /** Photo affichée à droite du titre (colonne haute) sur grand écran. */
   image?: SitePhoto;
+  imageCaption?: ReactNode;
 }) {
   const text = (
     <>
@@ -154,14 +140,15 @@ export function PageHeader({
         {image ? (
           <div className="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
             <div className="lg:col-span-7">{text}</div>
-            <div className="lg:col-span-5">
+            <figure className="lg:col-span-5">
               <RevealImage
                 photo={image}
                 priority
                 sizes="(min-width: 1024px) 440px, 90vw"
                 className="aspect-4/3 lg:aspect-4/5"
               />
-            </div>
+              {imageCaption && <figcaption className="mt-4 text-[15px] text-gray-600">{imageCaption}</figcaption>}
+            </figure>
           </div>
         ) : (
           text
@@ -171,14 +158,15 @@ export function PageHeader({
   );
 }
 
-/* ─── ServiceCard : cartes simples, entrée staggerée, léger soulèvement ─ */
+/* ─── ServiceCard : tuile photo + titre ; la description se dévoile au survol ───
+   Le texte reste dans le DOM (indexé normalement). Sur écran tactile, il est
+   toujours visible ; avec une souris, il apparaît au survol ou au focus. */
 
 export type ServiceCardProps = {
   href: string;
   title: string;
-  icon: LucideIcon;
+  photo: SitePhoto;
   children: ReactNode;
-  photo?: SitePhoto;
 };
 
 export function ServiceGrid({ children, cols = 3 }: { children: ReactNode; cols?: 2 | 3 }) {
@@ -189,87 +177,37 @@ export function ServiceGrid({ children, cols = 3 }: { children: ReactNode; cols?
   );
 }
 
-export function ServiceCard({ href, title, icon: Icon, children, photo }: ServiceCardProps) {
+export function ServiceCard({ href, title, children, photo }: ServiceCardProps) {
   return (
     <MotionItem className="flex">
       <Link
         href={href}
-        className="service-card group relative flex w-full flex-col overflow-hidden rounded-lg border border-gray-200 bg-white"
+        className="service-tile group relative isolate flex aspect-4/3 w-full flex-col justify-end overflow-hidden rounded-lg bg-gray-900 text-white"
       >
-        {photo && (
-          <div className="relative aspect-4/3 overflow-hidden bg-gray-100">
-            <Image
-              src={photo.src}
-              alt=""
-              fill
-              sizes="(min-width: 768px) 360px, 90vw"
-              placeholder="blur"
-              className="service-card-photo object-cover"
-              style={photo.position ? { objectPosition: photo.position } : undefined}
-            />
+        <Image
+          src={photo.src}
+          alt=""
+          fill
+          sizes="(min-width: 768px) 360px, 90vw"
+          placeholder="blur"
+          className="service-tile-photo -z-10 object-cover"
+          style={photo.position ? { objectPosition: photo.position } : undefined}
+        />
+        <span className="service-tile-shade absolute inset-0 -z-10 bg-linear-to-t from-black/85 via-black/35 to-black/0" aria-hidden="true" />
+        <span className="service-tile-dim absolute inset-0 -z-10 bg-black/50" aria-hidden="true" />
+        <div className="p-6 md:p-7">
+          <div className="flex items-end justify-between gap-4">
+            <h3 className="text-xl md:text-2xl font-semibold tracking-[-0.02em] text-balance">{title}</h3>
+            <ArrowUpRight className="service-card-arrow mb-1 h-5 w-5 shrink-0" aria-hidden="true" />
           </div>
-        )}
-        <div className="flex flex-1 flex-col p-7 md:p-8">
-        <div className="flex items-start justify-between">
-          <span className="flex h-11 w-11 items-center justify-center rounded-md border border-gray-200 bg-white text-gray-900">
-            <Icon className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
-          </span>
-          <ArrowUpRight className="service-card-arrow h-5 w-5 text-gray-400" aria-hidden="true" />
-        </div>
-        <h3 className={`${photo ? 'mt-6' : 'mt-10'} text-xl font-semibold tracking-[-0.015em] text-gray-900`}>{title}</h3>
-        <div className="mt-3 space-y-2 text-[15px] leading-relaxed text-gray-600">{children}</div>
-        <span className="mt-8 pt-6 text-sm font-medium text-gray-900 underline decoration-gray-300 underline-offset-4 group-hover:decoration-gray-900 md:mt-auto">
-          En savoir plus<span className="sr-only"> sur {title}</span>
-        </span>
+          <div className="service-tile-desc">
+            <div className="overflow-hidden">
+              <div className="space-y-1.5 pt-3 text-[15px] leading-relaxed text-gray-200">{children}</div>
+            </div>
+          </div>
         </div>
       </Link>
     </MotionItem>
-  );
-}
-
-/* ─── StepList : 01 / 02 / 03 — une vraie séquence ──────────────────── */
-
-export function StepList({
-  steps,
-  layout = 'row',
-}: {
-  steps: { title: string; body: ReactNode }[];
-  layout?: 'row' | 'stack';
-}) {
-  if (layout === 'stack') {
-    return (
-      <MotionList as="ol" stagger={0.15} className="border-b border-gray-300">
-        {steps.map((step, i) => (
-          <MotionItem
-            key={step.title}
-            direction="left"
-            className="grid grid-cols-[3.5rem_1fr] gap-x-4 border-t border-gray-300 py-8 md:grid-cols-[6rem_1fr] md:py-10"
-          >
-            <span className="text-4xl md:text-6xl font-semibold leading-none tracking-[-0.04em] tabular-nums text-gray-300" aria-hidden="true">
-              {String(i + 1).padStart(2, '0')}
-            </span>
-            <div>
-              <h3 className="text-2xl md:text-3xl font-semibold tracking-[-0.02em] text-gray-900">{step.title}</h3>
-              <div className="mt-3 max-w-[52ch] space-y-2 text-[17px] leading-relaxed text-gray-600">{step.body}</div>
-            </div>
-          </MotionItem>
-        ))}
-      </MotionList>
-    );
-  }
-
-  return (
-    <MotionList as="ol" stagger={0.15} className="grid gap-10 md:grid-cols-3 md:gap-8">
-      {steps.map((step, i) => (
-        <MotionItem key={step.title} direction="left" className="border-t border-gray-900 pt-6">
-          <span className="block text-sm font-medium tabular-nums text-gray-500" aria-hidden="true">
-            {String(i + 1).padStart(2, '0')}
-          </span>
-          <h3 className="mt-6 text-2xl font-semibold tracking-[-0.02em] text-gray-900">{step.title}</h3>
-          <div className="mt-3 space-y-2 text-[15px] leading-relaxed text-gray-600">{step.body}</div>
-        </MotionItem>
-      ))}
-    </MotionList>
   );
 }
 
@@ -316,21 +254,6 @@ export function Marquee({ items }: { items: string[] }) {
         <Track />
       </div>
     </div>
-  );
-}
-
-/* ─── Liste à puces sobre (lignes séparées) ─────────────────────────── */
-
-export function RuledList({ items }: { items: string[] }) {
-  return (
-    <ul className="border-t border-gray-200">
-      {items.map((item) => (
-        <li key={item} className="flex gap-4 border-b border-gray-200 py-4 text-lg text-gray-900">
-          <span aria-hidden="true" className="mt-[0.6em] h-1.5 w-1.5 shrink-0 rounded-full bg-gray-900" />
-          <span className="leading-snug">{item}</span>
-        </li>
-      ))}
-    </ul>
   );
 }
 

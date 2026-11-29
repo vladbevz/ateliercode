@@ -1,3 +1,4 @@
+import { BellRing, Bot, FileText, FileStack, Plug, Workflow } from 'lucide-react';
 import ServicePage from '../../components/site/ServicePage';
 import { pageMetadata } from '../../lib/site';
 
@@ -22,12 +23,44 @@ export default function AutomatisationIaPage() {
         </p>
       }
       listTitle="Ce qu’on fait"
-      items={[
-        'Automatisation de workflows (n8n, Zapier, développement sur mesure)',
-        'Agents IA pour qualification, réponse et routage automatique',
-        'Traitement automatique de documents et extraction de données',
-        'Intégrations entre logiciels existants',
-        'Notifications et alertes automatisées',
+      listIntro="On part des tâches qui reviennent chaque semaine dans votre activité, puis on choisit l’outil le plus simple qui les fait tourner seules."
+      capabilities={[
+        {
+          icon: Workflow,
+          title: 'Automatisation de workflows',
+          text: 'On cartographie les tâches répétitives et on les enchaîne automatiquement entre vos outils : n8n ou Zapier quand c’est suffisant, du développement sur mesure quand ça ne l’est pas.',
+          tags: ['n8n', 'Zapier', 'Scripts sur mesure'],
+        },
+        {
+          icon: Bot,
+          title: 'Agents IA : qualification, réponse, routage',
+          text: 'Un agent lit les demandes entrantes (formulaire, email), les qualifie, répond aux questions simples et transmet le reste à la bonne personne, avec le contexte.',
+          tags: ['Tri des demandes', 'Réponses types', 'Relais vers un humain'],
+        },
+        {
+          icon: FileText,
+          title: 'Traitement de documents',
+          text: 'Factures, bons de livraison, devis, CV : les informations utiles sont extraites automatiquement et rangées au bon endroit dans vos outils.',
+          tags: ['Lecture de PDF', 'Extraction de données', 'Classement'],
+        },
+        {
+          icon: Plug,
+          title: 'Intégrations entre logiciels',
+          text: 'Votre CRM, votre outil de facturation et votre site parlent enfin entre eux : les données circulent sans copier-coller ni double saisie.',
+          tags: ['API', 'Synchronisation', 'Webhooks'],
+        },
+        {
+          icon: BellRing,
+          title: 'Notifications et alertes automatisées',
+          text: 'Un devis signé, un stock bas, un paiement en retard : la bonne personne est prévenue au bon moment, sur le bon canal.',
+          tags: ['Email', 'SMS', 'Slack ou Teams'],
+        },
+        {
+          icon: FileStack,
+          title: 'Génération de documents',
+          text: 'Devis, contrats, rapports : générés à partir de vos données, au bon format, prêts à envoyer ou à signer.',
+          tags: ['PDF', 'Modèles', 'Envoi automatique'],
+        },
       ]}
       approachTitle="Ce que ça change"
       approach={

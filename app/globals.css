@@ -121,6 +121,88 @@ input, textarea, select {
   }
 }
 
+/* ─── Tuile service : photo + titre, description au survol ─── */
+.service-tile-photo {
+  transition: transform 800ms var(--ease-out);
+}
+.service-tile-desc {
+  display: grid;
+  grid-template-rows: 1fr;
+}
+@media (hover: hover) and (pointer: fine) {
+  .service-tile-desc {
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition: grid-template-rows 450ms var(--ease-out), opacity 300ms ease;
+  }
+  .service-tile:hover .service-tile-desc,
+  .service-tile:focus-visible .service-tile-desc {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+  .service-tile:hover .service-tile-photo {
+    transform: scale(1.05);
+  }
+  .service-tile:hover .service-card-arrow {
+    transform: translate(2px, -2px);
+  }
+}
+
+/* ─── Cartes de capacités (pages services) ───
+   Tactile : détail visible, carte claire. Souris : le fond sombre monte
+   au survol / focus et le détail se déplie. */
+.cap-card { color: var(--ink); transition: color 300ms ease; }
+.cap-icon { border-color: var(--line); background: #fff; transition: border-color 300ms ease, background-color 300ms ease; }
+.cap-plus { color: #9ca3af; transition: transform 350ms var(--ease-out), color 300ms ease; }
+.cap-text { color: var(--ink-soft); transition: color 300ms ease; }
+.cap-tag { border-color: var(--line); color: #374151; transition: color 300ms ease, border-color 300ms ease; }
+.cap-fill { clip-path: inset(100% 0 0 0); transition: clip-path 550ms var(--ease-out); }
+.cap-body { display: grid; grid-template-rows: 1fr; }
+.cap-card:focus-visible { outline-offset: 4px; }
+@media (hover: hover) and (pointer: fine) {
+  .cap-body {
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition: grid-template-rows 450ms var(--ease-out), opacity 300ms ease 60ms;
+  }
+  .cap-card:hover, .cap-card:focus-visible { color: #fff; }
+  .cap-card:hover .cap-fill, .cap-card:focus-visible .cap-fill { clip-path: inset(0 0 0 0); }
+  .cap-card:hover .cap-body, .cap-card:focus-visible .cap-body { grid-template-rows: 1fr; opacity: 1; }
+  .cap-card:hover .cap-icon, .cap-card:focus-visible .cap-icon { border-color: rgba(255,255,255,.2); background: rgba(255,255,255,.06); }
+  .cap-card:hover .cap-plus, .cap-card:focus-visible .cap-plus { transform: rotate(45deg); color: #fff; }
+  .cap-card:hover .cap-text, .cap-card:focus-visible .cap-text { color: #d1d5db; }
+  .cap-card:hover .cap-tag, .cap-card:focus-visible .cap-tag { border-color: rgba(255,255,255,.25); color: #fff; }
+}
+
+/* ─── Orbite des technologies (à propos) ─── */
+@keyframes orbit-spin {
+  to { rotate: 360deg; }
+}
+.orbit-ring,
+.orbit-logo {
+  animation: orbit-spin var(--orbit-duration, 60s) linear infinite;
+}
+.orbit-ring {
+  pointer-events: none;
+}
+.orbit-logo {
+  pointer-events: auto;
+  transition: color 250ms ease, scale 250ms var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .orbit-ring:has(.orbit-logo:hover),
+  .orbit-ring:has(.orbit-logo:hover) .orbit-logo {
+    animation-play-state: paused;
+  }
+  .orbit-logo:hover {
+    color: var(--brand);
+    scale: 1.12;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .orbit-ring, .orbit-logo { animation: none; }
+}
+
 /* ─── Hero : mots du H1 qui glissent de bas en haut ───
    Le masque garde un peu de place pour les jambages (ç, p, g). */
 .split-word-mask {
@@ -462,3 +544,4 @@ input, textarea, select {
 .contact-method:focus-visible .contact-icon {
   animation: icon-wiggle 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
+.faq-item summary::-webkit-details-marker { display: none; }
