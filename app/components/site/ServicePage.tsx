@@ -16,24 +16,9 @@ import { SERVICES, breadcrumbSchema, serviceSchema } from '../../lib/site';
 
 /** Photos par service : en-tête, collage (grande + détail), carte. */
 const VISUALS: Record<string, { header: SitePhoto; main: SitePhoto; detail: SitePhoto; card: SitePhoto }> = {
-  'applications-metier': {
-    header: PHOTOS.dashboardLaptop,
-    main: PHOTOS.phoneLaptop,
-    detail: PHOTOS.analyticsCloseup,
-    card: PHOTOS.mobileApp,
-  },
-  'automatisation-ia': {
-    header: PHOTOS.aiKey,
-    main: PHOTOS.analyticsCloseup,
-    detail: PHOTOS.mobileApp,
-    card: PHOTOS.phoneLaptop,
-  },
-  'sites-web-ecommerce': {
-    header: PHOTOS.websiteLaptop,
-    main: PHOTOS.devWorkspace,
-    detail: PHOTOS.searchConsole,
-    card: PHOTOS.devWorkspace,
-  },
+  'applications-metier': { header: PHOTOS.appsHeader, main: PHOTOS.appsMain, detail: PHOTOS.appsDetail, card: PHOTOS.tileApps },
+  'automatisation-ia': { header: PHOTOS.autoHeader, main: PHOTOS.autoMain, detail: PHOTOS.autoDetail, card: PHOTOS.tileAuto },
+  'sites-web-ecommerce': { header: PHOTOS.sitesHeader, main: PHOTOS.sitesMain, detail: PHOTOS.sitesDetail, card: PHOTOS.tileSites },
 };
 
 export type ServicePageProps = {

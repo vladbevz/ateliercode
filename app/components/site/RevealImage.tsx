@@ -32,6 +32,8 @@ export default function RevealImage({
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
   const animate = !reduce && !priority;
+  // Maquettes d'interface : affichées en entier, sans parallax (qui les décentrerait).
+  const move = parallax && !reduce && !photo.ui;
 
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
   const y = useTransform(scrollYProgress, [0, 1], ['-7%', '7%']);
@@ -46,8 +48,8 @@ export default function RevealImage({
       transition={{ duration: 1.1, ease: EASE_OUT }}
     >
       <motion.div
-        className={`absolute inset-x-0 ${parallax && !reduce ? '-inset-y-[8%]' : 'inset-y-0'}`}
-        style={parallax && !reduce ? { y } : undefined}
+        className={`absolute inset-x-0 ${move ? '-inset-y-[8%]' : 'inset-y-0'}`}
+        style={move ? { y } : undefined}
       >
         <motion.div
           className="absolute inset-0"
@@ -63,7 +65,7 @@ export default function RevealImage({
             sizes={sizes}
             priority={priority}
             placeholder={typeof photo.src === 'string' ? 'empty' : 'blur'}
-            className="object-cover"
+            className={photo.ui ? 'object-contain' : 'object-cover'}
             style={photo.position ? { objectPosition: photo.position } : undefined}
           />
         </motion.div>

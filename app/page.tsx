@@ -24,9 +24,9 @@ export const metadata = pageMetadata({
 });
 
 const HERO_SLIDES: HeroSlide[] = [
-  { word: 'sites web', photo: PHOTOS.websiteLaptop, label: 'Sites web & e-commerce', href: '/services/sites-web-ecommerce' },
-  { word: 'applications', photo: PHOTOS.dashboardLaptop, label: 'Applications & outils métier', href: '/services/applications-metier' },
-  { word: 'automatisations', photo: PHOTOS.aiKey, label: 'Automatisation & IA', href: '/services/automatisation-ia' },
+  { word: 'sites web', photo: PHOTOS.heroSites, label: 'Sites web & e-commerce', href: '/services/sites-web-ecommerce' },
+  { word: 'applications', photo: PHOTOS.heroApps, label: 'Applications & outils métier', href: '/services/applications-metier' },
+  { word: 'automatisations', photo: PHOTOS.heroAuto, label: 'Automatisation & IA', href: '/services/automatisation-ia' },
 ];
 
 const STEPS = [
@@ -115,15 +115,15 @@ export default function Home() {
           </p>
         </div>
         <ServiceGrid>
-          <ServiceCard href="/services/applications-metier" title="Applications & outils métier" photo={PHOTOS.mobileApp}>
+          <ServiceCard href="/services/applications-metier" title="Applications & outils métier" photo={PHOTOS.tileApps}>
             <p>Tableaux de bord, suivi de flotte, gestion d’équipes, portails clients.</p>
             <p>Du logiciel construit pour votre façon de travailler, pas l’inverse.</p>
           </ServiceCard>
-          <ServiceCard href="/services/automatisation-ia" title="Automatisation & IA" photo={PHOTOS.phoneLaptop}>
+          <ServiceCard href="/services/automatisation-ia" title="Automatisation & IA" photo={PHOTOS.tileAuto}>
             <p>Notifications automatiques, traitement de documents, agents IA.</p>
             <p>Les tâches répétitives gérées sans intervention humaine.</p>
           </ServiceCard>
-          <ServiceCard href="/services/sites-web-ecommerce" title="Sites web & e-commerce" photo={PHOTOS.devWorkspace}>
+          <ServiceCard href="/services/sites-web-ecommerce" title="Sites web & e-commerce" photo={PHOTOS.tileSites}>
             <p>Vitrine, catalogue, boutique en ligne.</p>
             <p>Rapide, sécurisé, optimisé pour le référencement local.</p>
           </ServiceCard>

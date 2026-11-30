@@ -177,7 +177,7 @@ export default function AuditPage() {
             </Prose>
           </div>
           <div className="lg:col-span-5">
-            <RevealImage photo={PHOTOS.analysisLaptop} parallax sizes="(min-width: 1024px) 440px, 90vw" className="aspect-4/3 lg:aspect-4/5" />
+            <RevealImage photo={PHOTOS.auditReport} parallax sizes="(min-width: 1024px) 440px, 90vw" className="aspect-4/3 lg:aspect-4/5" />
           </div>
         </div>
       </Section>
@@ -265,7 +265,7 @@ export default function AuditPage() {
               </p>
               <p className="font-medium text-gray-900">Gratuit. Sans engagement.</p>
             </Prose>
-            <RevealImage photo={PHOTOS.searchConsole} parallax sizes="(min-width: 1024px) 440px, 90vw" className="mt-10 aspect-4/3" />
+            <RevealImage photo={PHOTOS.auditPrint} parallax sizes="(min-width: 1024px) 440px, 90vw" className="mt-10 aspect-4/3" />
           </div>
           <div className="lg:col-span-7">
             <h3 className="mb-6 text-2xl font-semibold tracking-[-0.02em] text-gray-900">Demander mon audit complet</h3>

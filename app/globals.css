@@ -111,57 +111,14 @@ input, textarea, select {
   }
 }
 
-/* ─── ServiceCard : soulèvement de 4px + flèche ↗ (souris uniquement) ─── */
-.service-card {
-  transition: transform 200ms var(--ease-out), border-color 200ms ease, background-color 200ms ease;
-}
+/* ─── Flèche ↗ des cartes : suit le pointeur (souris uniquement) ─── */
 .service-card-arrow {
   transition: transform 200ms var(--ease-out), color 150ms ease;
 }
-.service-card-photo {
-  transition: transform 700ms var(--ease-out);
-}
-.service-card:focus-visible {
-  border-color: var(--ink);
-}
 @media (hover: hover) and (pointer: fine) {
-  .service-card:hover {
-    transform: translateY(-4px);
-    border-color: #d4d4d4;
-  }
-  .service-card:hover .service-card-arrow {
+  .cap-card:hover .service-card-arrow {
     transform: translate(2px, -2px);
     color: var(--ink);
-  }
-  .service-card:hover .service-card-photo {
-    transform: scale(1.04);
-  }
-}
-
-/* ─── Tuile service : photo + titre, description au survol ─── */
-.service-tile-photo {
-  transition: transform 800ms var(--ease-out);
-}
-.service-tile-desc {
-  display: grid;
-  grid-template-rows: 1fr;
-}
-@media (hover: hover) and (pointer: fine) {
-  .service-tile-desc {
-    grid-template-rows: 0fr;
-    opacity: 0;
-    transition: grid-template-rows 450ms var(--ease-out), opacity 300ms ease;
-  }
-  .service-tile:hover .service-tile-desc,
-  .service-tile:focus-visible .service-tile-desc {
-    grid-template-rows: 1fr;
-    opacity: 1;
-  }
-  .service-tile:hover .service-tile-photo {
-    transform: scale(1.05);
-  }
-  .service-tile:hover .service-card-arrow {
-    transform: translate(2px, -2px);
   }
 }
 
@@ -276,7 +233,6 @@ input, textarea, select {
 @media (prefers-reduced-motion: reduce) {
   .split-word { animation-name: split-word-fade; }
   .marquee-inner { animation: none; }
-  .service-card:hover,
   .cta-scale:hover { transform: none; }
 }
 @keyframes split-word-fade {

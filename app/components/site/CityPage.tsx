@@ -121,13 +121,13 @@ export default function CityPage({ city }: { city: CityContent }) {
           <p className="max-w-md text-gray-600">Sites web, outils métier et automatisation pour les entreprises {city.avecDe}.</p>
         </div>
         <ServiceGrid>
-          <ServiceCard href="/services/sites-web-ecommerce" title="Sites web & e-commerce" photo={PHOTOS.devWorkspace}>
+          <ServiceCard href="/services/sites-web-ecommerce" title="Sites web & e-commerce" photo={PHOTOS.tileSites}>
             <p>Vitrine, catalogue, boutique en ligne. Rapide, sécurisé, optimisé pour le référencement local.</p>
           </ServiceCard>
-          <ServiceCard href="/services/applications-metier" title="Applications & outils métier" photo={PHOTOS.mobileApp}>
+          <ServiceCard href="/services/applications-metier" title="Applications & outils métier" photo={PHOTOS.tileApps}>
             <p>Tableaux de bord, suivi d’équipes, portails clients : du logiciel construit pour votre façon de travailler.</p>
           </ServiceCard>
-          <ServiceCard href="/services/automatisation-ia" title="Automatisation & IA" photo={PHOTOS.phoneLaptop}>
+          <ServiceCard href="/services/automatisation-ia" title="Automatisation & IA" photo={PHOTOS.tileAuto}>
             <p>Notifications, traitement de documents, agents IA : les tâches répétitives tournent seules.</p>
           </ServiceCard>
         </ServiceGrid>

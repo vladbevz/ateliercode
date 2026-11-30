@@ -112,7 +112,7 @@ export function HeroPhotos({ className = '' }: { className?: string }) {
                 priority={i === 0}
                 sizes="(min-width: 1024px) 460px, 90vw"
                 placeholder={typeof s.photo.src === 'string' ? 'empty' : 'blur'}
-                className="object-cover"
+                className={s.photo.ui ? 'object-contain' : 'object-cover'}
                 style={s.photo.position ? { objectPosition: s.photo.position } : undefined}
               />
             </motion.div>
@@ -120,16 +120,16 @@ export function HeroPhotos({ className = '' }: { className?: string }) {
         );
       })}
 
-      <div className="absolute inset-x-0 bottom-0 z-10 h-1/2 bg-linear-to-t from-black/70 to-transparent" aria-hidden="true" />
+      {/* Légende en pastille claire : lisible sur les visuels clairs comme sur les mockups. */}
       <Link
         href={current.href}
-        className="group absolute inset-x-0 bottom-0 z-20 flex items-center justify-between gap-4 p-5 text-white md:p-6"
+        className="group absolute bottom-4 left-4 right-4 z-20 flex items-center justify-between gap-4 rounded-md border border-gray-200 bg-white px-4 py-3 text-gray-900 shadow-[0_8px_24px_-14px_rgba(23,23,23,0.35)] transition-colors duration-150 hover:border-gray-900 md:bottom-5 md:left-5 md:right-auto md:min-w-72"
       >
         <span className="text-[15px] font-medium">
           <span className="sr-only">Découvrir : </span>
           {current.label}
         </span>
-        <ArrowUpRight className="h-5 w-5 shrink-0 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+        <ArrowUpRight className="h-4 w-4 shrink-0 text-gray-500 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-gray-900" aria-hidden="true" />
       </Link>
     </div>
   );

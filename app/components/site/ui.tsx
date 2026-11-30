@@ -180,30 +180,40 @@ export function ServiceGrid({ children, cols = 3 }: { children: ReactNode; cols?
 export function ServiceCard({ href, title, children, photo }: ServiceCardProps) {
   return (
     <MotionItem className="flex">
+      {/* Même construction que les cartes de capacités : visuel entier, titre
+          dessous ; au survol, un panneau semi-transparent monte avec le détail. */}
       <Link
         href={href}
-        className="service-tile group relative isolate flex aspect-4/3 w-full flex-col justify-end overflow-hidden rounded-lg bg-gray-900 text-white"
+        className="cap-card group relative isolate flex w-full flex-col overflow-hidden rounded-lg border border-gray-200 bg-white"
       >
-        <Image
-          src={photo.src}
-          alt=""
-          fill
-          sizes="(min-width: 768px) 360px, 90vw"
-          placeholder={typeof photo.src === 'string' ? 'empty' : 'blur'}
-          className="service-tile-photo -z-10 object-cover"
-          style={photo.position ? { objectPosition: photo.position } : undefined}
-        />
-        <span className="service-tile-shade absolute inset-0 -z-10 bg-linear-to-t from-black/85 via-black/35 to-black/0" aria-hidden="true" />
-        <span className="service-tile-dim absolute inset-0 -z-10 bg-black/50" aria-hidden="true" />
-        <div className="p-6 md:p-7">
-          <div className="flex items-end justify-between gap-4">
-            <h3 className="text-xl md:text-2xl font-semibold tracking-[-0.02em] text-balance">{title}</h3>
-            <ArrowUpRight className="service-card-arrow mb-1 h-5 w-5 shrink-0" aria-hidden="true" />
-          </div>
-          <div className="service-tile-desc">
-            <div className="overflow-hidden">
-              <div className="space-y-1.5 pt-3 text-[15px] leading-relaxed text-gray-200">{children}</div>
-            </div>
+        <div
+          className={`relative aspect-4/3 overflow-hidden ${
+            typeof photo.src === 'string' && photo.src.startsWith('/images/mockups/') ? 'bg-white' : 'bg-gray-100'
+          }`}
+        >
+          <Image
+            src={photo.src}
+            alt=""
+            fill
+            sizes="(min-width: 768px) 380px, 90vw"
+            placeholder={typeof photo.src === 'string' ? 'empty' : 'blur'}
+            className={`cap-photo ${photo.ui || typeof photo.src === 'string' ? 'object-contain' : 'object-cover'}`}
+            style={photo.position ? { objectPosition: photo.position } : undefined}
+          />
+        </div>
+        <div className="cap-head flex items-center justify-between gap-4 px-6 py-5 md:px-7">
+          <h3 className="text-xl font-semibold tracking-[-0.015em] text-gray-900 text-balance">{title}</h3>
+          <ArrowUpRight className="service-card-arrow h-5 w-5 shrink-0 text-gray-400" aria-hidden="true" />
+        </div>
+        <div className="cap-detail space-y-1.5 px-6 pb-6 text-[15px] leading-relaxed text-gray-600 md:px-7">{children}</div>
+
+        <div className="cap-overlay absolute inset-0 flex-col bg-black/72 p-6 text-white md:p-7" aria-hidden="true">
+          <div className="cap-overlay-in mt-auto">
+            <p className="text-xl font-semibold tracking-[-0.02em] text-balance">{title}</p>
+            <div className="mt-2.5 space-y-1.5 text-[15px] leading-relaxed text-gray-200">{children}</div>
+            <p className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium">
+              En savoir plus <ArrowUpRight className="h-4 w-4" />
+            </p>
           </div>
         </div>
       </Link>
