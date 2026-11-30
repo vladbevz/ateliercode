@@ -39,13 +39,15 @@ export default function CapabilityGrid({ items }: { items: Capability[] }) {
             tabIndex={0}
             className="cap-card relative isolate flex w-full flex-col overflow-hidden rounded-lg border border-gray-200 bg-white md:h-[26rem]"
           >
-            <div className="relative h-48 shrink-0 overflow-hidden bg-gray-100 md:h-auto md:flex-1">
+            {/* Visuels d'interface : affichés en entier (contain) sur un fond identique au leur
+                — #F5F5F5 pour les maquettes UI, blanc pour les mockups de réalisations. */}
+            <div className={`relative h-48 shrink-0 overflow-hidden md:h-auto md:flex-1 ${photo.startsWith('/images/mockups/') ? 'bg-white' : 'bg-gray-100'}`}>
               <Image
                 src={photo}
                 alt=""
                 fill
                 sizes="(min-width: 1024px) 720px, (min-width: 768px) 50vw, 100vw"
-                className="cap-photo object-cover"
+                className="cap-photo object-contain"
               />
             </div>
 

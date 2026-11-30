@@ -59,7 +59,7 @@ const CAPABILITIES: Capability[] = [
     title: 'Sites multilingues',
     text: 'Des versions traduites avec des adresses dédiées et les balises qui permettent à Google de servir la bonne langue au bon visiteur.',
     tags: ['hreflang', 'Traductions', 'SEO international'],
-    photo: '/images/caps/web-multilingual.webp',
+    photo: '/images/caps/web-multilingue.png',
   },
   {
     icon: RefreshCw,
@@ -73,7 +73,7 @@ const CAPABILITIES: Capability[] = [
     title: 'SEO technique et performances',
     text: 'Vitesse de chargement, Core Web Vitals, balisage, données structurées : un site rapide et lisible par Google, sur mobile comme sur ordinateur.',
     tags: ['Core Web Vitals', 'Schema.org', 'Sitemap'],
-    photo: '/images/caps/web-performance.webp',
+    photo: '/images/caps/web-seo-technique.png',
   },
   {
     icon: MapPin,
@@ -87,7 +87,7 @@ const CAPABILITIES: Capability[] = [
     title: 'Blog et contenus modifiables',
     text: 'Un espace d’administration simple pour publier vos actualités, articles et réalisations vous-même, sans toucher au code.',
     tags: ['CMS Sanity', 'Articles', 'Autonomie'],
-    photo: '/images/caps/web-blog.webp',
+    photo: '/images/caps/web-blog-cms.png',
   },
   {
     icon: CalendarCheck,
@@ -101,14 +101,14 @@ const CAPABILITIES: Capability[] = [
     title: 'Hébergement, maintenance et sécurité',
     text: 'Hébergement rapide, certificat HTTPS, mises à jour, sauvegardes et petites modifications : votre site reste en ligne et à jour sans que vous ayez à y penser.',
     tags: ['HTTPS', 'Mises à jour', 'Sauvegardes'],
-    photo: '/images/caps/web-maintenance.webp',
+    photo: '/images/caps/web-maintenance.png',
   },
   {
     icon: BarChart3,
     title: 'Mesure d’audience et des conversions',
     text: 'Google Analytics et Search Console configurés, demandes de contact et appels suivis : vous savez d’où viennent vos clients et ce qui fonctionne.',
     tags: ['Google Analytics', 'Search Console', 'Suivi des demandes'],
-    photo: '/images/caps/web-analytics.webp',
+    photo: '/images/caps/web-mesure-audience.png',
   },
 ];
 
