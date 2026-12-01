@@ -38,7 +38,7 @@ const CAPABILITIES: Capability[] = [
     title: 'Suivi de flotte et d’équipes terrain',
     text: 'Tournées, positions, temps passé, comptes rendus d’intervention : vos équipes saisissent depuis leur téléphone, vous suivez en direct depuis le bureau.',
     tags: ['Géolocalisation', 'Rapports d’intervention', 'Photos et signatures'],
-    photo: '/images/mockups/kfm-mockup.png',
+    photo: '/images/vague-2/app-suivi-flotte.png',
   },
   {
     icon: CalendarCheck,
@@ -94,7 +94,7 @@ const CAPABILITIES: Capability[] = [
     title: 'Applications mobiles installables',
     text: 'Des applications web qui s’installent sur le téléphone comme une app classique, sans passer par les stores, et fonctionnent sur iPhone comme sur Android.',
     tags: ['iPhone et Android', 'Installation directe', 'Notifications'],
-    photo: '/images/mockups/water-mockup.webp',
+    photo: '/images/vague-2/app-applications-mobiles.png',
   },
   {
     icon: FolderOpen,

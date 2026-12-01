@@ -72,12 +72,12 @@ const PLANS = [
   },
 ];
 
-const HERO_SLIDES: HeroSlide[] = projects.slice(0, 5).map((p) => ({
-  word: p.name,
-  photo: { src: p.image, alt: `${p.name} : ${p.description}` },
-  label: `${p.name} · ${p.category}`,
-  href: '/realisations',
-}));
+/* Mêmes visuels produit que l'accueil (les réalisations ont leur propre section plus bas). */
+const HERO_SLIDES: HeroSlide[] = [
+  { word: 'sites web', photo: PHOTOS.heroSites, label: 'Sites web & e-commerce', href: '/services/sites-web-ecommerce' },
+  { word: 'applications', photo: PHOTOS.heroApps, label: 'Applications & outils métier', href: '/services/applications-metier' },
+  { word: 'automatisations', photo: PHOTOS.heroAuto, label: 'Automatisation & IA', href: '/services/automatisation-ia' },
+];
 
 export default function CityPage({ city }: { city: CityContent }) {
   return (
@@ -87,7 +87,7 @@ export default function CityPage({ city }: { city: CityContent }) {
         <HeroRotation slides={HERO_SLIDES} interval={3200}>
           <Container className="py-12 md:py-16 lg:flex lg:min-h-[calc(100svh-72px)] lg:max-h-[56rem] lg:items-center">
             <div className="grid w-full items-center gap-10 lg:grid-cols-12 lg:gap-14">
-              <div className="lg:col-span-5">
+              <div className="lg:col-span-7">
                 <SplitHeading
                   id="city-title"
                   text={`Agence web ${city.avecA} — qualité pro, prix accessible.`}
@@ -104,8 +104,8 @@ export default function CityPage({ city }: { city: CityContent }) {
                   <ButtonLink href="/audit" variant="secondary">Demander un audit gratuit</ButtonLink>
                 </div>
               </div>
-              <div className="lg:col-span-7">
-                <HeroPhotos className="aspect-4/3 w-full border border-gray-200 lg:max-h-[70svh]" />
+              <div className="lg:col-span-5">
+                <HeroPhotos className="aspect-4/3 w-full sm:aspect-16/10 lg:aspect-4/5 lg:max-h-[68svh]" />
               </div>
             </div>
           </Container>
