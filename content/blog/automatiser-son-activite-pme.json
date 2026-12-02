@@ -1,0 +1,63 @@
+{
+  "slug": "automatiser-son-activite-pme",
+  "title": "Ce qu'une petite entreprise peut automatiser dès maintenant — sans budget conséquent",
+  "seoTitle": "Automatisation PME : quoi automatiser sans gros budget",
+  "date": "2026-12-02",
+  "excerpt": "Rapports quotidiens, relances de devis, prise de rendez-vous, documents récurrents : ce qui se fait encore à la main dans beaucoup d'entreprises, ce que ça coûte vraiment de l'outiller, et par où commencer.",
+  "category": "Automatisation & outils métier",
+  "sections": [
+    {
+      "paragraphs": [
+        "Une société de transport sous-traitante pour plusieurs entreprises logistiques à Nîmes. Une vingtaine de chauffeurs répartis sur trois entrepôts. Et pour gérer tout ça : un téléphone qui sonne en continu.",
+        "Panne de véhicule, demande de congé, date d'échéance de carte grise, renouvellement d'assurance — chaque information transitait par un appel ou un message. Le patron jonglait entre les urgences, sans vue centralisée sur quoi que ce soit.",
+        "Aujourd'hui, tout passe par une application. Un chauffeur constate une panne : il prend une photo, l'envoie en deux clics, et une notification arrive immédiatement au responsable. Les demandes de congé se font depuis l'app. Les dates de renouvellement — assurance, carte grise — sont suivies automatiquement, avec alerte avant échéance. Tout ce qui se passait par téléphone se passe maintenant dans un seul outil, avec une trace.",
+        "Ce que ça a coûté : quelques semaines de développement. Ce que ça a changé : moins d'appels, moins d'oublis, et une visibilité permanente sur l'état de la flotte.",
+        "Ce n'est pas une exception. C'est ce qui devient possible dès qu'on remplace un processus manuel par un outil simple."
+      ]
+    },
+    {
+      "heading": "Ce qu'on entend par automatisation",
+      "paragraphs": [
+        "Le mot fait peur. Il évoque des robots, de l'intelligence artificielle, des budgets de grands groupes.",
+        "La réalité pour une PME ou un artisan, c'est beaucoup plus simple : remplacer une tâche qui se répète à la main par quelque chose qui tourne tout seul. Un formulaire à la place d'un appel. Un tableau de bord à la place d'un cahier. Une notification automatique à la place d'un email écrit à chaque fois.",
+        "Pas de magie. Juste moins de friction dans ce qu'on fait déjà."
+      ]
+    },
+    {
+      "heading": "Ce qui se fait encore à la main dans beaucoup d'entreprises",
+      "paragraphs": [
+        "Quelques exemples qu'on voit régulièrement :",
+        "**Le rapport quotidien.** Chaque soir, le gérant appelle ou envoie un message à chaque membre de l'équipe pour savoir où en sont les choses. L'information arrive en ordre dispersé, souvent incomplète, et doit ensuite être compilée quelque part. Ce processus peut être remplacé par un formulaire envoyé une fois par jour — les données arrivent centralisées, dans le même format, sans relance.",
+        "**Le suivi des devis.** Un devis part. Pas de retour. On ne sait plus si le client l'a reçu, s'il a des questions, s'il est encore intéressé. Un système simple peut envoyer un rappel automatique au bout de quelques jours, sans intervention manuelle.",
+        "**La prise de rendez-vous.** Le téléphone sonne, on prend un créneau, on le note sur le calendrier, on envoie une confirmation. Chaque étape se fait manuellement. Un système de réservation en ligne peut gérer l'ensemble — disponibilités, confirmation, rappel la veille.",
+        "**Les données éparpillées.** Les informations clients sont dans les emails, les devis dans un dossier, les paiements dans un autre logiciel. Pour avoir une vue d'ensemble sur un client ou sur l'activité du mois, il faut ouvrir trois ou quatre endroits différents. Une base de données simple, même basique, change ça.",
+        "**Les documents récurrents.** Devis, bons de commande, rapports d'intervention — souvent écrits à la main ou copiés-collés depuis un modèle. Des outils permettent de les générer automatiquement à partir de quelques informations saisies."
+      ]
+    },
+    {
+      "heading": "Ce que ça change concrètement",
+      "paragraphs": [
+        "L'objectif n'est pas d'automatiser pour automatiser. C'est de récupérer du temps sur des tâches qui ne créent pas de valeur — compiler des informations, relancer, réécrire les mêmes choses — pour le réinvestir ailleurs.",
+        "Dans le cas des transports, le responsable a récupéré ses soirées. Dans une entreprise avec une équipe terrain, l'automatisation des rapports quotidiens peut représenter une à deux heures par personne et par semaine. Dans un cabinet ou une agence, automatiser les relances devis peut augmenter le taux de conversion sans effort supplémentaire.",
+        "Ce ne sont pas des gains théoriques. Ce sont des tâches précises, mesurables, que chaque responsable connaît — parce qu'il les fait lui-même ou les délègue à quelqu'un dont le temps coûte quelque chose."
+      ]
+    },
+    {
+      "heading": "Ce que ça coûte",
+      "paragraphs": [
+        "C'est là que la plupart des gens s'arrêtent avant de commencer : l'idée que l'automatisation est réservée aux grandes structures avec des budgets IT.",
+        "La réalité, c'est qu'un outil sur mesure simple — un formulaire relié à une base de données, un tableau de bord qui centralise les données d'une équipe, un système de rappel automatique — peut être développé pour quelques milliers d'euros. Pas des dizaines.",
+        "Et contrairement à un abonnement SaaS qui ne correspond jamais exactement à ce qu'on fait, un outil conçu pour votre activité fait exactement ce dont vous avez besoin — ni plus, ni moins. Il ne se modifie pas sans votre accord, ne disparaît pas si l'éditeur change de politique, et peut évoluer avec vous."
+      ]
+    },
+    {
+      "heading": "Par où commencer",
+      "paragraphs": [
+        "La question la plus utile n'est pas « qu'est-ce que je pourrais automatiser » — c'est « quelle tâche me prend le plus de temps sans créer de valeur directe ».",
+        "La réponse varie selon l'activité. Dans le transport, c'est souvent le suivi de flotte. Dans l'artisanat du bâtiment, c'est le suivi de chantier et la gestion des devis. Dans les services, c'est la prise de rendez-vous et les relances clients.",
+        "Dans la plupart des cas, un audit d'une heure suffit à identifier les deux ou trois processus qui gagneraient le plus à être outillés — et à estimer ce que ça représente en temps récupéré.",
+        "Vous voulez savoir ce que vous pourriez automatiser dans votre activité ? [Demandez un audit gratuit sur ateliercode.fr/audit](/audit) — on analyse vos processus actuels et on vous indique ce qui peut être simplifié."
+      ]
+    }
+  ]
+}
