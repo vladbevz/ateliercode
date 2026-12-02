@@ -33,7 +33,7 @@ export default function RevealImage({
   const reduce = useReducedMotion();
   const animate = !reduce && !priority;
   // Maquettes d'interface : affichées en entier, sans parallax (qui les décentrerait).
-  const move = parallax && !reduce && !photo.ui;
+  const move = parallax && !reduce && !photo.ui && !photo.framed;
 
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
   const y = useTransform(scrollYProgress, [0, 1], ['-7%', '7%']);
@@ -52,7 +52,11 @@ export default function RevealImage({
         style={move ? { y } : undefined}
       >
         <motion.div
-          className="absolute inset-0"
+          className={
+            photo.framed
+              ? 'absolute inset-x-[17%] inset-y-[12%] overflow-hidden rounded-md shadow-[0_24px_48px_-20px_rgba(23,23,23,0.35)]'
+              : 'absolute inset-0'
+          }
           initial={animate ? { scale: 1.12 } : false}
           whileInView={animate ? { scale: 1 } : undefined}
           viewport={{ once: true, margin: '0px 0px -12% 0px' }}

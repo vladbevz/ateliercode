@@ -34,11 +34,16 @@ export type SitePhoto = {
    * (object-contain) sur un fond identique, jamais recadrée.
    */
   ui?: boolean;
+  /**
+   * Photo présentée comme les visuels produit : carte centrée, plus petite,
+   * sur le même fond #F5F5F5 (au lieu de remplir tout le cadre).
+   */
+  framed?: boolean;
 };
 
 export const PHOTOS = {
   // Photos réelles
-  founder: { src: founder, alt: 'Vladyslav Bevz, fondateur d’AtelierCode', position: '50% 25%' },
+  founder: { src: founder, alt: 'Vladyslav Bevz, fondateur d’AtelierCode', position: '50% 25%', framed: true },
   nimesArenes: { src: nimesArenes, alt: 'Façade des Arènes de Nîmes, amphithéâtre romain' },
   teamMeeting: { src: teamMeeting, alt: 'Deux personnes échangeant autour d’ordinateurs portables', position: '60% 50%' },
 

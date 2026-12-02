@@ -27,6 +27,7 @@ export default function BlogPage() {
     <div className="bg-white">
       <PageHeader
         title="Conseils pour votre présence en ligne"
+        align="center"
         intro={
           <p>
             Articles pratiques sur la création de sites web, le SEO local et le digital pour les professionnels du Gard et d&apos;Occitanie.
@@ -40,7 +41,7 @@ export default function BlogPage() {
         {posts.length === 0 ? (
           <p className="text-center text-gray-400 py-20">Aucun article pour le moment.</p>
         ) : (
-          <div className="max-w-3xl space-y-6">
+          <div className="mx-auto max-w-3xl space-y-6">
             {posts.map((post) => (
               <Link key={post.slug} href={`/blog/${post.slug}`} className="group block">
                 <article className="bg-white border border-gray-200 rounded-2xl shadow-sm hover:shadow-md transition-all overflow-hidden">

@@ -96,6 +96,7 @@ export function PageHeader({
   children,
   image,
   imageCaption,
+  align = 'left',
 }: {
   title: string;
   intro?: ReactNode;
@@ -103,13 +104,20 @@ export function PageHeader({
   /** Photo affichée à droite du titre (colonne haute) sur grand écran. */
   image?: SitePhoto;
   imageCaption?: ReactNode;
+  /** « center » pour les pages sans visuel dont le contenu est centré (blog). */
+  align?: 'left' | 'center';
 }) {
+  const centered = align === 'center' && !image;
   const text = (
     <>
-      <h1 className="max-w-4xl text-[2.5rem] leading-[1.05] sm:text-5xl lg:text-6xl font-semibold tracking-[-0.035em] text-gray-900 text-balance">
+      <h1
+        className={`max-w-4xl text-[2.5rem] leading-[1.05] sm:text-5xl lg:text-6xl font-semibold tracking-[-0.035em] text-gray-900 text-balance ${
+          centered ? 'mx-auto text-center' : ''
+        }`}
+      >
         {title}
       </h1>
-      {intro && <Prose className="mt-8 md:text-xl">{intro}</Prose>}
+      {intro && <Prose className={`mt-8 md:text-xl ${centered ? 'mx-auto text-center' : ''}`}>{intro}</Prose>}
       {children}
     </>
   );
