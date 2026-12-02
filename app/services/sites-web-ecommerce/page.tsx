@@ -136,7 +136,7 @@ export default function SitesWebEcommercePage() {
         <dl className="mt-12 grid overflow-hidden rounded-lg border border-gray-200 bg-white sm:grid-cols-2 divide-y divide-gray-200 sm:divide-y-0 sm:divide-x">
           <div className="p-6">
             <dt className="text-[15px] text-gray-600">Site vitrine</dt>
-            <dd className="mt-2 text-3xl font-semibold tracking-[-0.02em] text-gray-900">dès 799 €</dd>
+            <dd className="mt-2 text-3xl font-semibold tracking-[-0.02em] text-gray-900">dès 790 €</dd>
           </div>
           <div className="p-6">
             <dt className="text-[15px] text-gray-600">Boutique e-commerce</dt>

@@ -15,7 +15,7 @@ export const NIMES_CONTENT: CityContent = {
   avecA: 'à Nîmes',
   avecDe: 'de Nîmes',
   heroIntro:
-    'La création de site internet à Nîmes ne devrait pas être compliquée. Les petites entreprises méritent un site web aussi performant que les grandes. Dès 799 €, livré en une semaine, sans compromis sur la qualité.',
+    'La création de site internet à Nîmes ne devrait pas être compliquée. Les petites entreprises méritent un site web aussi performant que les grandes. Dès 790 €, livré en une semaine, sans compromis sur la qualité.',
   localPoints: [
     {
       icon: MapPin,
@@ -50,7 +50,7 @@ export function villeContent(ville: VilleData): CityContent {
     avecA: avecA(ville),
     avecDe: avecDe(ville),
     heroIntro:
-      'Les petites entreprises méritent un site web aussi performant que les grandes. Dès 799 €, livré en une semaine, sans compromis sur la qualité.',
+      'Les petites entreprises méritent un site web aussi performant que les grandes. Dès 790 €, livré en une semaine, sans compromis sur la qualité.',
     localPoints: [
       {
         icon: Navigation,

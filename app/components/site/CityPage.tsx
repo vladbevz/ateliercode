@@ -48,7 +48,7 @@ const SEGMENTS = [
 const PLANS = [
   {
     name: 'Site vitrine',
-    price: '799 €',
+    price: '790 €',
     from: true,
     pitch: 'Votre meilleur commercial, 24 h/24.',
     features: ['4 à 6 pages sur mesure', 'SEO local optimisé', '1 mois de suivi', 'Livré en 7 à 10 jours'],
@@ -95,7 +95,7 @@ export default function CityPage({ city }: { city: CityContent }) {
                 />
                 <p className="mt-6 max-w-[54ch] text-lg leading-relaxed text-gray-600 text-pretty">{city.heroIntro}</p>
                 <dl className="mt-8 grid max-w-md grid-cols-3 border-t border-gray-200 pt-5 text-[15px]">
-                  <div><dt className="text-gray-500">Site vitrine</dt><dd className="mt-1 font-medium text-gray-900">dès 799 €</dd></div>
+                  <div><dt className="text-gray-500">Site vitrine</dt><dd className="mt-1 font-medium text-gray-900">dès 790 €</dd></div>
                   <div><dt className="text-gray-500">Livraison</dt><dd className="mt-1 font-medium text-gray-900">7 à 15 jours</dd></div>
                   <div><dt className="text-gray-500">Maquette</dt><dd className="mt-1 font-medium text-gray-900">offerte</dd></div>
                 </dl>
