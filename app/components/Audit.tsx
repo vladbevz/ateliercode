@@ -480,19 +480,6 @@ export default function Audit() {
             {status === 'idle' && (
               <p className="mt-3 text-sm text-gray-500">Gratuit, sans inscription.</p>
             )}
-
-            {status === 'loading' && (
-              <div className="flex flex-col items-center gap-5 py-16">
-                <div className="w-12 h-12 border-4 border-gray-200 border-t-gray-900 rounded-full animate-spin" />
-                <div className="text-center">
-                  <p className="font-medium text-gray-900 mb-1">{displayUrl(submittedUrl)}</p>
-                  <p className="text-sm text-gray-500">{LOADING_MESSAGES[loadingStep]}</p>
-                </div>
-                <p className="text-xs text-gray-400 max-w-xs">
-                  Un premier passage peut prendre jusqu&apos;à une minute — Google analyse votre site en temps réel.
-                </p>
-              </div>
-            )}
           </div>
         )}
 
@@ -501,6 +488,46 @@ export default function Audit() {
         )}
 
       </div>
+
+      {/* Analyse en cours : centrée sur toute la largeur du bloc, étapes visibles. */}
+      {status === 'loading' && (
+        <div className="flex flex-col items-center py-12 text-center md:py-16" aria-busy="true">
+          <div className="h-12 w-12 animate-spin rounded-full border-4 border-gray-200 border-t-gray-900" aria-hidden="true" />
+          <p className="mt-6 text-sm text-gray-500">Analyse en cours</p>
+          <p className="mt-1 text-xl font-semibold tracking-[-0.015em] text-gray-900 break-all">{displayUrl(submittedUrl)}</p>
+
+          <ol className="mt-8 w-full max-w-sm space-y-2.5 text-left">
+            {LOADING_MESSAGES.map((m, i) => {
+              const done = i < loadingStep;
+              const current = i === loadingStep;
+              return (
+                <li
+                  key={m}
+                  className={`flex items-center gap-3 rounded-md border px-4 py-3 text-[15px] transition-colors duration-300 ${
+                    current ? 'border-gray-900 bg-white text-gray-900' : done ? 'border-gray-200 bg-white text-gray-600' : 'border-transparent text-gray-400'
+                  }`}
+                >
+                  <span className="flex h-5 w-5 shrink-0 items-center justify-center" aria-hidden="true">
+                    {done ? (
+                      <Check className="h-4 w-4 text-gray-900" />
+                    ) : current ? (
+                      <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-gray-900" />
+                    ) : (
+                      <span className="h-2 w-2 rounded-full bg-gray-300" />
+                    )}
+                  </span>
+                  {m.replace(/\.\.\.$/, '')}
+                </li>
+              );
+            })}
+          </ol>
+          <p className="sr-only" aria-live="polite">{LOADING_MESSAGES[loadingStep]}</p>
+
+          <p className="mt-8 max-w-sm text-sm text-gray-500">
+            Un premier passage peut prendre jusqu&apos;à une minute : Google analyse votre site en temps réel.
+          </p>
+        </div>
+      )}
     </div>
   );
 }
