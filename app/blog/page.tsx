@@ -3,6 +3,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRight, Calendar } from 'lucide-react';
 import { getAllPosts, formatDate } from '../lib/blog';
+import { PageHeader } from '../components/site/ui';
 
 export const metadata: Metadata = {
   title: 'Blog — Conseils web pour pros à Nîmes',
@@ -23,29 +24,23 @@ export default function BlogPage() {
   const posts = getAllPosts();
 
   return (
-    <div className="relative min-h-screen bg-white overflow-hidden">
-      <div className="absolute inset-0 bg-linear-to-b from-white via-gray-50/60 to-white pointer-events-none" />
-      <div className="absolute top-20 right-0 w-96 h-96 bg-gray-100 rounded-full blur-3xl opacity-30 pointer-events-none" />
-      <div className="absolute bottom-20 left-0 w-64 h-64 bg-gray-100 rounded-full blur-3xl opacity-20 pointer-events-none" />
-
-      <div className="container mx-auto px-4 pt-8 pb-16 md:pb-24 relative z-10">
-
-        {/* Header */}
-        <div className="max-w-3xl mx-auto mb-16">
-          <p className="text-sm font-bold uppercase tracking-widest text-gray-400 mb-4">Blog</p>
-          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4 leading-tight">
-            Conseils pour votre <span className="text-gray-400">présence en ligne.</span>
-          </h1>
-          <p className="text-xl text-gray-500 leading-relaxed">
+    <div className="bg-white">
+      <PageHeader
+        title="Conseils pour votre présence en ligne"
+        intro={
+          <p>
             Articles pratiques sur la création de sites web, le SEO local et le digital pour les professionnels du Gard et d&apos;Occitanie.
           </p>
-        </div>
+        }
+      />
+
+      <div className="mx-auto w-full max-w-6xl px-4 pb-16 sm:px-6 md:pb-24 lg:px-8">
 
         {/* Posts */}
         {posts.length === 0 ? (
           <p className="text-center text-gray-400 py-20">Aucun article pour le moment.</p>
         ) : (
-          <div className="max-w-3xl mx-auto space-y-6">
+          <div className="max-w-3xl space-y-6">
             {posts.map((post) => (
               <Link key={post.slug} href={`/blog/${post.slug}`} className="group block">
                 <article className="bg-white border border-gray-200 rounded-2xl shadow-sm hover:shadow-md transition-all overflow-hidden">

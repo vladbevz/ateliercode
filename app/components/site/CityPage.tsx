@@ -85,8 +85,8 @@ export default function CityPage({ city }: { city: CityContent }) {
       {/* Hero clair : texte à gauche, réalisations qui défilent à droite */}
       <section aria-labelledby="city-title" className="border-b border-gray-200 bg-white">
         <HeroRotation slides={HERO_SLIDES} interval={3200}>
-          <Container className="py-12 md:py-16 lg:flex lg:min-h-[calc(100svh-72px)] lg:max-h-[56rem] lg:items-center">
-            <div className="grid w-full items-center gap-10 lg:grid-cols-12 lg:gap-14">
+          <Container className="pt-8 pb-14 md:pt-12 md:pb-20">
+            <div className="grid w-full items-start gap-10 lg:grid-cols-12 lg:gap-14">
               <div className="lg:col-span-7">
                 <SplitHeading
                   id="city-title"

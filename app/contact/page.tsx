@@ -22,7 +22,7 @@ export default function ContactPage() {
     <>
       <JsonLd data={breadcrumbSchema([{ name: 'Accueil', path: '/' }, { name: 'Contact', path: '/contact' }])} />
 
-      <section aria-labelledby="contact-title" className="bg-white pt-14 pb-20 md:pt-20 md:pb-28">
+      <section aria-labelledby="contact-title" className="bg-white pt-8 pb-20 md:pt-12 md:pb-28">
         <Container>
           <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
             <div className="lg:col-span-5">

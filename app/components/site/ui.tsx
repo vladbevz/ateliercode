@@ -93,14 +93,12 @@ export function ButtonLink({
 export function PageHeader({
   title,
   intro,
-  crumbs,
   children,
   image,
   imageCaption,
 }: {
   title: string;
   intro?: ReactNode;
-  crumbs?: { label: string; href?: string }[];
   children?: ReactNode;
   /** Photo affichée à droite du titre (colonne haute) sur grand écran. */
   image?: SitePhoto;
@@ -117,28 +115,10 @@ export function PageHeader({
   );
 
   return (
-    <header className="bg-white pt-14 pb-16 md:pt-20 md:pb-24">
+    <header className="bg-white pt-8 pb-16 md:pt-12 md:pb-24">
       <Container>
-        {crumbs && (
-          <nav aria-label="Fil d’Ariane" className="mb-10">
-            <ol className="flex flex-wrap items-center gap-x-2 text-sm text-gray-500">
-              {crumbs.map((c, i) => (
-                <li key={c.label} className="flex items-center gap-2">
-                  {i > 0 && <span aria-hidden="true" className="text-gray-300">/</span>}
-                  {c.href ? (
-                    <Link href={c.href} className="hover:text-gray-900 underline-offset-4 hover:underline">
-                      {c.label}
-                    </Link>
-                  ) : (
-                    <span aria-current="page" className="text-gray-900">{c.label}</span>
-                  )}
-                </li>
-              ))}
-            </ol>
-          </nav>
-        )}
         {image ? (
-          <div className="grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
+          <div className="grid gap-12 lg:grid-cols-12 lg:items-start lg:gap-16">
             <div className="lg:col-span-7">{text}</div>
             <figure className="lg:col-span-5">
               <RevealImage

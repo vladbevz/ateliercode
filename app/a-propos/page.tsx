@@ -17,7 +17,6 @@ export default function AProposPage() {
 
       <PageHeader
         title="À propos d’AtelierCode"
-        crumbs={[{ label: 'Accueil', href: '/' }, { label: 'À propos' }]}
         image={PHOTOS.founder}
         imageCaption={
           <>

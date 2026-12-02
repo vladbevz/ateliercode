@@ -112,7 +112,7 @@ export default function AuditPage() {
       />
 
       {/* En-tête + audit express immédiatement */}
-      <section aria-labelledby="audit-title" className="bg-white pt-14 pb-16 md:pt-20 md:pb-24">
+      <section aria-labelledby="audit-title" className="bg-white pt-8 pb-16 md:pt-12 md:pb-24">
         <Container>
           <div className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-16">
             <div className="lg:col-span-7">

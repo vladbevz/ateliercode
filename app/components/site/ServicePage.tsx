@@ -69,7 +69,6 @@ export default function ServicePage({
       <PageHeader
         title={h1}
         intro={intro}
-        crumbs={[{ label: 'Accueil', href: '/' }, { label: 'Services' }, { label: current.title }]}
         image={VISUALS[slug].header}
       >
         <div className="mt-10 flex flex-col gap-3 sm:flex-row">

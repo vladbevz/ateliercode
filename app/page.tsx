@@ -67,8 +67,8 @@ export default function Home() {
       {/* Hero — tient dans un écran : texte à gauche, photo synchronisée avec le mot rotatif à droite */}
       <section aria-labelledby="hero-title" className="border-b border-gray-200 bg-white text-gray-900">
         <HeroRotation slides={HERO_SLIDES}>
-          <Container className="py-12 md:py-16 lg:flex lg:min-h-[calc(100svh-72px)] lg:max-h-[58rem] lg:items-center">
-            <div className="grid w-full items-center gap-10 lg:grid-cols-12 lg:gap-14">
+          <Container className="pt-8 pb-14 md:pt-12 md:pb-20">
+            <div className="grid w-full items-start gap-10 lg:grid-cols-12 lg:gap-14">
               <div className="lg:col-span-7">
                 <SplitHeading
                   id="hero-title"
