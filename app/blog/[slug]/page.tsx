@@ -13,16 +13,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!post) return {};
 
   const seoTitle = post.seoTitle || post.title;
+  const description = post.metaDescription || post.excerpt;
 
   return {
     title: seoTitle,
-    description: post.excerpt,
+    description,
+    ...(post.keywords && { keywords: post.keywords }),
     alternates: {
       canonical: `https://www.ateliercode.fr/blog/${post.slug}`,
     },
     openGraph: {
       title: seoTitle,
-      description: post.excerpt,
+      description,
       url: `https://www.ateliercode.fr/blog/${post.slug}`,
       type: 'article',
       publishedTime: post.date,
@@ -73,7 +75,7 @@ export default async function ArticlePage({ params }: Props) {
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: post.title,
-    description: post.excerpt,
+    description: post.metaDescription || post.excerpt,
     url: `https://www.ateliercode.fr/blog/${post.slug}`,
     datePublished: post.date,
     dateModified: post.date,

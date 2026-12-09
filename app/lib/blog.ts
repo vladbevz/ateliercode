@@ -15,6 +15,9 @@ export type BlogPost = {
   seoTitle?: string;
   date: string;
   excerpt: string;
+  /** Meta description for search results — falls back to `excerpt`. */
+  metaDescription?: string;
+  keywords?: string[];
   category?: string;
   image?: string;
   imageAlt?: string;

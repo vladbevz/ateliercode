@@ -1,0 +1,160 @@
+{
+  "slug": "vibe-coding-risques-entreprise",
+  "title": "Le vibe coding : créer une application en quelques heures, mais à quel prix ?",
+  "seoTitle": "Vibe coding : quels risques pour votre entreprise ?",
+  "metaDescription": "Le vibe coding permet de créer rapidement des applications avec l'IA. Découvrez ses limites et les risques pour votre entreprise.",
+  "keywords": [
+    "risques du vibe coding",
+    "développement IA",
+    "application générée par IA",
+    "sécurité application web",
+    "développement logiciel IA"
+  ],
+  "date": "2026-12-09",
+  "excerpt": "L'intelligence artificielle permet aujourd'hui de créer des sites web et des applications sans forcément savoir coder. C'est impressionnant, mais est-ce vraiment sans risque pour votre entreprise ?",
+  "category": "Choix technique",
+  "image": "/images/blog/vibecoding.png",
+  "imageAlt": "Deux personnes dictant des instructions à un ordinateur portable comme on joue d'un clavier, illustration du vibe coding",
+  "sections": [
+    {
+      "paragraphs": [
+        "Depuis quelque temps, une nouvelle expression revient souvent dans le monde du développement : le « vibe coding ».",
+        "Le principe est assez simple : vous expliquez à une intelligence artificielle ce que vous souhaitez créer, elle écrit le code à votre place et vous pouvez rapidement obtenir un site web ou une application qui semble fonctionner.",
+        "Plus besoin de passer des semaines à apprendre un langage de programmation. Avec quelques instructions, certains outils comme Claude, ChatGPT ou Cursor permettent déjà de créer des projets assez impressionnants.",
+        "Et il faut reconnaître que c'est une vraie avancée.",
+        "Mais il y a une question qu'on oublie parfois de poser : **est-ce qu'une application qui fonctionne en apparence est forcément une application fiable ?**"
+      ]
+    },
+    {
+      "heading": "Créer quelque chose rapidement, c'est devenu facile",
+      "paragraphs": [
+        "Imaginons que vous soyez artisan à Nîmes et que vous souhaitiez un petit outil pour gérer vos clients et vos devis.",
+        "Vous expliquez votre idée à une IA. Elle génère les pages, les formulaires, les boutons et même une base de données.",
+        "Quelques heures plus tard, vous avez quelque chose de présentable. Vous pouvez ajouter un client, créer un devis et naviguer dans votre application.",
+        "C'est plutôt impressionnant.",
+        "Le problème, c'est que vous voyez principalement ce qui se passe à l'écran. Vous ne savez pas forcément ce qui se passe derrière.",
+        "Comment les données sont-elles enregistrées ? Qui peut accéder aux informations ? Que se passe-t-il si deux personnes utilisent l'application en même temps ? Est-ce que les données sont protégées ?",
+        "Une application peut sembler parfaitement fonctionnelle tout en cachant des problèmes que vous ne découvrirez que plus tard."
+      ]
+    },
+    {
+      "heading": "Le premier risque : la sécurité des données",
+      "paragraphs": [
+        "C'est probablement l'un des points les plus importants.",
+        "Lorsqu'on développe une application, il ne suffit pas de créer une page de connexion avec un mot de passe.",
+        "Il faut aussi vérifier que chaque utilisateur a accès uniquement aux informations qui le concernent.",
+        "Prenons un exemple.",
+        "Vous avez une entreprise avec plusieurs salariés. Chacun possède un compte pour consulter ses informations et suivre son travail.",
+        "Si l'application est mal conçue, un salarié pourrait potentiellement accéder aux données d'un autre en modifiant simplement une adresse dans son navigateur.",
+        "Ce genre de problème ne se voit pas forcément pendant une démonstration.",
+        "Il faut également faire attention aux mots de passe, aux clés API, aux accès à la base de données et aux informations personnelles des clients.",
+        "Un outil développé rapidement par IA n'est pas automatiquement sécurisé."
+      ]
+    },
+    {
+      "heading": "Le deuxième risque : une application qui fonctionne aujourd'hui, mais qui devient difficile à modifier demain",
+      "paragraphs": [
+        "Au début, tout semble simple.",
+        "Vous demandez à l'IA d'ajouter une fonctionnalité, elle modifie quelques fichiers et le résultat apparaît.",
+        "Puis vous demandez une autre modification. Ensuite une troisième.",
+        "Petit à petit, le projet devient plus compliqué. Certaines fonctionnalités dépendent d'autres parties du code et une modification peut provoquer un problème ailleurs.",
+        "C'est un peu comme construire une maison sans vraiment réfléchir à sa structure. On peut ajouter des pièces rapidement, mais les choses deviennent compliquées lorsqu'on veut modifier l'ensemble.",
+        "Un projet informatique doit pouvoir évoluer.",
+        "Il faut donc penser à son organisation, à la qualité du code, aux tests et à la documentation.",
+        "L'IA peut aider à faire tout cela, mais encore faut-il savoir quoi lui demander et vérifier ce qu'elle produit."
+      ]
+    },
+    {
+      "heading": "Le troisième risque : croire que tout est terminé parce que tout fonctionne sur son ordinateur",
+      "paragraphs": [
+        "C'est une erreur assez fréquente.",
+        "Une application fonctionne parfaitement pendant son développement, mais rencontre des problèmes lorsqu'elle est utilisée par de vrais clients."
+      ]
+    },
+    {
+      "paragraphs": [
+        "Par exemple :",
+        "Il faut aussi tester les différentes situations, y compris celles auxquelles on ne pense pas immédiatement.",
+        "C'est justement le rôle des tests et de la vérification avant la mise en production.",
+        "Une application destinée à être utilisée quotidiennement doit être testée dans des conditions réelles, pas seulement sur l'ordinateur de son créateur."
+      ],
+      "list": [
+        "Plusieurs utilisateurs effectuent une action en même temps.",
+        "Un formulaire reçoit des informations inattendues.",
+        "Une connexion internet est interrompue pendant une opération.",
+        "Une mise à jour provoque un dysfonctionnement.",
+        "Une sauvegarde ne fonctionne pas comme prévu."
+      ]
+    },
+    {
+      "heading": "Le quatrième risque : dépendre entièrement de l'intelligence artificielle",
+      "paragraphs": [
+        "L'IA peut générer du code très rapidement. Mais elle peut aussi se tromper.",
+        "Elle peut proposer une solution qui semble correcte, utiliser une mauvaise méthode ou introduire une erreur sans que cela soit immédiatement visible.",
+        "Le problème arrive lorsque personne ne comprend réellement ce qui a été créé.",
+        "Imaginez que votre application de gestion soit utilisée tous les jours par votre équipe et qu'un problème apparaisse après une mise à jour.",
+        "Si personne ne comprend comment le projet est construit, les corrections peuvent devenir longues et coûteuses.",
+        "L'IA est un excellent assistant, mais elle ne remplace pas la compréhension technique du projet.",
+        "Il faut pouvoir relire, vérifier, corriger et faire évoluer le code."
+      ]
+    },
+    {
+      "heading": "Alors, faut-il éviter le vibe coding ?",
+      "paragraphs": [
+        "Pas du tout !",
+        "Ce serait dommage de passer à côté de ces outils."
+      ]
+    },
+    {
+      "paragraphs": [
+        "Le vibe coding peut être particulièrement intéressant pour :",
+        "C'est un excellent moyen de passer d'une idée à quelque chose de concret sans forcément investir beaucoup de temps au départ.",
+        "Mais il faut faire la différence entre un prototype et un produit destiné à être utilisé quotidiennement par une entreprise.",
+        "Dès qu'une application commence à gérer des clients, des paiements, des documents ou des données importantes, les exigences ne sont plus les mêmes.",
+        "Il faut penser à la sécurité, aux sauvegardes, aux tests, à la maintenance et à la fiabilité."
+      ],
+      "list": [
+        "Tester rapidement une idée.",
+        "Créer une première maquette.",
+        "Développer un prototype.",
+        "Automatiser une petite tâche personnelle.",
+        "Expérimenter de nouvelles fonctionnalités."
+      ]
+    },
+    {
+      "heading": "Comment profiter de l'IA sans prendre de risques inutiles ?",
+      "paragraphs": [
+        "Il n'est pas nécessaire de choisir entre le développement traditionnel et l'intelligence artificielle.",
+        "Les deux peuvent très bien fonctionner ensemble.",
+        "L'IA permet d'accélérer certaines étapes du développement, de tester des idées et de produire du code plus rapidement."
+      ]
+    },
+    {
+      "paragraphs": [
+        "Mais un projet sérieux nécessite toujours une réflexion technique :",
+        "L'objectif n'est pas de coder le plus vite possible. C'est de créer quelque chose qui continuera à fonctionner correctement dans six mois, un an ou plusieurs années."
+      ],
+      "list": [
+        "Définir correctement le fonctionnement de l'application.",
+        "Organiser le code et la base de données.",
+        "Vérifier les droits d'accès des utilisateurs.",
+        "Tester les fonctionnalités et les différents scénarios.",
+        "Protéger les données.",
+        "Prévoir les sauvegardes et la maintenance."
+      ]
+    },
+    {
+      "heading": "Le vrai problème n'est pas le vibe coding, mais ce qu'on en fait",
+      "paragraphs": [
+        "Aujourd'hui, presque tout le monde peut demander à une IA de créer un site ou une application.",
+        "Et c'est une très bonne chose pour faire émerger de nouvelles idées.",
+        "Mais il ne faut pas confondre la facilité de création avec la qualité du résultat.",
+        "Un prototype réalisé en une après-midi peut être une excellente base de travail. En revanche, le transformer en outil professionnel demande beaucoup plus d'attention.",
+        "Chez AtelierCode, à Nîmes, nous utilisons également les nouvelles technologies et l'intelligence artificielle dans notre travail de développement.",
+        "Mais notre priorité reste la même : comprendre le besoin, construire une solution adaptée et s'assurer qu'elle puisse être utilisée dans de bonnes conditions.",
+        "Parce qu'au final, une application ne doit pas seulement fonctionner le jour de sa présentation.",
+        "**Elle doit surtout être fiable le jour où votre entreprise en a vraiment besoin.**"
+      ]
+    }
+  ]
+}
