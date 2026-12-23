@@ -30,7 +30,7 @@ export default function FAQ() {
  const faqs = [
   {
     question: 'Combien de temps pour avoir mon site ?',
-    answer: 'Ça dépend du projet : 7 à 10 jours pour un site vitrine, 2 à 4 semaines pour une boutique e-commerce. Pour une application web, le délai est estimé ensemble selon la complexité du projet.',
+    answer: 'Ça dépend du projet : 7 à 15 jours pour un site vitrine, 2 à 4 semaines pour une boutique e-commerce. Pour une application web, le délai est estimé ensemble selon la complexité du projet.',
   },
   {
     question: 'Puis-je modifier mon site moi-même après la livraison ?',

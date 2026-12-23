@@ -41,6 +41,25 @@ export function getPostBySlug(slug: string): BlogPost | null {
   return JSON.parse(fs.readFileSync(file, 'utf-8')) as BlogPost;
 }
 
+/**
+ * Articles « À lire aussi » : d'abord la même catégorie, puis le suivant dans la
+ * liste (en boucle), pour que chaque article reçoive au moins un lien interne.
+ */
+export function getRelatedPosts(slug: string, count = 3): BlogPost[] {
+  const posts = getAllPosts();
+  const index = posts.findIndex((p) => p.slug === slug);
+  if (index === -1) return [];
+
+  const others = [...posts.slice(index + 1), ...posts.slice(0, index)];
+  const [next, ...rest] = others;
+  if (!next) return [];
+
+  const { category } = posts[index];
+  const sameCategory = rest.filter((p) => category && p.category === category);
+  const fallback = rest.filter((p) => !sameCategory.includes(p));
+  return [...sameCategory.slice(0, count - 1), next, ...fallback].slice(0, count);
+}
+
 export function formatDate(dateStr: string): string {
   return new Date(dateStr).toLocaleDateString('fr-FR', {
     year: 'numeric',

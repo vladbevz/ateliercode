@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { villes, getVilleBySlug } from '../../lib/villes-data';
 import CityPage from '../../components/site/CityPage';
 import { villeContent } from '../../lib/city-content';
+import { pageMetadata } from '../../lib/site';
 
 type Props = { params: Promise<{ ville: string }> };
 
@@ -20,8 +21,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     : `Agence web ${ville.nom} — Sites & Applications`;
 
   return {
-    title,
-    description: ville.metaDescription,
+    ...pageMetadata({
+      title: `${title} | AtelierCode`,
+      description: ville.metaDescription,
+      path: `/agence-web/${ville.slug}`,
+    }),
     keywords: [
       `création site web ${ville.nom}`,
       `développeur web ${ville.nom}`,
@@ -32,19 +36,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       `refonte site web ${ville.nom}`,
       `développeur React Next.js ${ville.nom}`,
     ],
-    alternates: {
-      canonical: `https://www.ateliercode.fr/agence-web/${ville.slug}`,
-    },
-    openGraph: {
-      title: `${title} | AtelierCode`,
-      description: ville.metaDescription,
-      url: `https://www.ateliercode.fr/agence-web/${ville.slug}`,
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: `${title} | AtelierCode`,
-      description: ville.metaDescription,
-    },
   };
 }
 

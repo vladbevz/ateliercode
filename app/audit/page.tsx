@@ -8,9 +8,9 @@ import { PHOTOS } from '../lib/images';
 import { breadcrumbSchema, pageMetadata } from '../lib/site';
 
 export const metadata = pageMetadata({
-  title: 'Audit digital gratuit — site web et processus — AtelierCode Nîmes',
+  title: 'Audit SEO gratuit à Nîmes et dans le Gard | AtelierCode',
   description:
-    'Audit gratuit de votre site web et de vos processus digitaux. Performances, SEO local, points d’amélioration. Résultats en 48h, sans engagement. AtelierCode, Nîmes.',
+    'Audit SEO gratuit de votre site à Nîmes et dans le Gard : performances, SEO local, contenu et processus internes. Rapport sous 48h, sans engagement.',
   path: '/audit',
 });
 
@@ -120,7 +120,7 @@ export default function AuditPage() {
                 id="audit-title"
                 className="text-[2.5rem] leading-[1.05] sm:text-5xl lg:text-6xl font-semibold tracking-[-0.035em] text-gray-900 text-balance"
               >
-                Audit digital gratuit
+                Audit SEO et digital gratuit, à Nîmes et dans le Gard
               </h1>
               <Prose className="mt-8 md:text-xl">
                 <p>

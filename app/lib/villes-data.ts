@@ -127,7 +127,7 @@ export const villes: VilleData[] = [
     distanceKm: 50,
     dureeTrajet: '45 minutes via l\'A9',
     contexteLocal: 'Préfecture de l\'Hérault et pôle French Tech, avec un tissu dense de startups, indépendants et professions libérales — un marché plus concurrentiel où un site rapide et bien référencé fait la différence.',
-    metaDescription: 'AtelierCode développe des boutiques e-commerce et sites vitrine sur mesure pour les indépendants et petites entreprises de Montpellier. Rapides, sécurisés, sans abonnement imposé.',
+    metaDescription: 'Boutiques e-commerce et sites vitrine sur mesure pour les indépendants et petites entreprises de Montpellier. Rapides, sécurisés, sans abonnement imposé.',
     titleFocus: 'e-commerce',
     contenuUnique: [
       'Montpellier est la huitième ville de France et l\'une des métropoles qui croît le plus vite en Europe. Son écosystème économique est dominé par le numérique, la santé, l\'enseignement supérieur et une scène startup active — un terrain favorable pour des projets web ambitieux.',

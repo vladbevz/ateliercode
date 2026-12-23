@@ -51,7 +51,7 @@ const PLANS = [
     price: '790 €',
     from: true,
     pitch: 'Votre meilleur commercial, 24 h/24.',
-    features: ['4 à 6 pages sur mesure', 'SEO local optimisé', '1 mois de suivi', 'Livré en 7 à 10 jours'],
+    features: ['4 à 6 pages sur mesure', 'SEO local optimisé', '1 mois de suivi', 'Livré en 7 à 15 jours'],
     dark: false,
   },
   {
@@ -298,7 +298,7 @@ export default function CityPage({ city }: { city: CityContent }) {
       </Section>
 
       <CTABanner
-        title={`Votre site ${city.avecA}, dès la semaine prochaine`}
+        title={`Votre site ${city.avecA}, en 7 à 15 jours`}
         text="Devis gratuit sous 24 heures. Aucun engagement avant que vous soyez convaincu."
         href="/contact"
         label="Obtenir mon devis gratuit"

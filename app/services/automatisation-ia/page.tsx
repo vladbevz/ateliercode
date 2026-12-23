@@ -17,10 +17,10 @@ import type { Capability } from '../../components/site/CapabilityGrid';
 import { pageMetadata } from '../../lib/site';
 
 const description =
-  'AtelierCode automatise vos processus métier et intègre des agents IA pour les entreprises en Occitanie. Qualification de leads, traitement de documents, intégrations. Audit gratuit.';
+  'Automatisation de vos processus et agents IA pour les entreprises d’Occitanie : qualification de leads, documents, intégrations. Audit gratuit.';
 
 export const metadata = pageMetadata({
-  title: 'Automatisation et agents IA pour entreprises — AtelierCode Nîmes',
+  title: 'Automatisation et agents IA pour PME | AtelierCode Nîmes',
   description,
   path: '/services/automatisation-ia',
 });

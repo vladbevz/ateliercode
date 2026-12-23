@@ -17,7 +17,7 @@ import type { Capability } from '../../components/site/CapabilityGrid';
 import { pageMetadata } from '../../lib/site';
 
 const description =
-  'AtelierCode développe des applications et outils de gestion sur mesure pour les entreprises à Nîmes et en Occitanie. Tableau de bord, suivi de flotte, portail client. Audit gratuit.';
+  'Applications et outils de gestion sur mesure pour les entreprises à Nîmes et en Occitanie : tableau de bord, suivi de flotte, portail client. Audit gratuit.';
 
 export const metadata = pageMetadata({
   title: 'Applications métier sur mesure — AtelierCode Nîmes',

@@ -17,9 +17,9 @@ import { pageMetadata } from './lib/site';
 import { villes } from './lib/villes-data';
 
 export const metadata = pageMetadata({
-  title: 'Agence web à Nîmes — sites, applications métier, automatisation | AtelierCode',
+  title: 'AtelierCode — Sites, applications et automatisation à Nîmes',
   description:
-    'AtelierCode, agence web à Nîmes : sites web, applications métier et automatisation sur mesure pour les entreprises du Gard et d’Occitanie. Audit gratuit et sans engagement.',
+    'Sites web, applications métier et automatisation sur mesure pour les entreprises de Nîmes, du Gard et d’Occitanie. Audit gratuit et sans engagement.',
   path: '/',
 });
 
@@ -72,7 +72,7 @@ export default function Home() {
               <div className="lg:col-span-7">
                 <SplitHeading
                   id="hero-title"
-                  text={'Agence web à Nîmes — développement sur mesure pour les entreprises'}
+                  text={'Développement web sur mesure pour les entreprises, à Nîmes'}
                   className="text-[2.35rem] leading-[1.04] sm:text-5xl lg:text-[3.5rem] xl:text-[4rem] font-semibold tracking-[-0.04em] text-balance"
                 />
 

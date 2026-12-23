@@ -1,11 +1,15 @@
 import type { Metadata } from 'next';
 import CityPage from '../../components/site/CityPage';
 import { NIMES_CONTENT } from '../../lib/city-content';
+import { pageMetadata } from '../../lib/site';
 
 export const metadata: Metadata = {
-  title: 'Agence web Nîmes — Sites React/Next.js sur mesure',
-  description:
-    'Développeur web à Nîmes spécialisé React & Next.js. Sites vitrine, e-commerce et applications rapides, visibles sur Google. Devis gratuit sous 24h.',
+  ...pageMetadata({
+    title: 'Agence web à Nîmes — site internet dès 790 € | AtelierCode',
+    description:
+      'Agence web à Nîmes : création de sites internet, e-commerce et applications sur mesure, rapides et visibles sur Google. Devis gratuit sous 24h.',
+    path: '/agence-web/nimes',
+  }),
   keywords: [
     'création site web Nîmes',
     'développeur web Nîmes',
@@ -17,21 +21,6 @@ export const metadata: Metadata = {
     'refonte site web Nîmes',
     'développeur React Next.js Nîmes',
   ],
-  alternates: {
-    canonical: 'https://www.ateliercode.fr/agence-web/nimes',
-  },
-  openGraph: {
-    title: 'Agence web Nîmes — Sites React/Next.js sur mesure | AtelierCode',
-    description:
-      'Développeur web à Nîmes spécialisé React & Next.js. Sites vitrine, e-commerce et applications rapides, visibles sur Google. Devis gratuit sous 24h.',
-    url: 'https://www.ateliercode.fr/agence-web/nimes',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Agence web Nîmes — Sites React/Next.js sur mesure | AtelierCode',
-    description:
-      'Développeur web à Nîmes spécialisé React & Next.js. Sites vitrine, e-commerce et applications rapides, visibles sur Google. Devis gratuit sous 24h.',
-  },
 };
 
 export default function AgenceWebNimesPage() {

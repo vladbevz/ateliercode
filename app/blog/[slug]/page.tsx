@@ -3,7 +3,8 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowLeft, ArrowRight, Calendar } from 'lucide-react';
-import { getPostBySlug, getAllPosts, formatDate } from '../../lib/blog';
+import { getPostBySlug, getAllPosts, getRelatedPosts, formatDate } from '../../lib/blog';
+import { OG_IMAGE, SITE_URL } from '../../lib/site';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -14,6 +15,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const seoTitle = post.seoTitle || post.title;
   const description = post.metaDescription || post.excerpt;
+  const image = post.image
+    ? { url: `${SITE_URL}${post.image}`, alt: post.imageAlt || post.title }
+    : OG_IMAGE;
 
   return {
     title: seoTitle,
@@ -28,10 +32,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       url: `https://www.ateliercode.fr/blog/${post.slug}`,
       type: 'article',
       publishedTime: post.date,
-      images: post.image
-        ? [{ url: `https://www.ateliercode.fr${post.image}`, width: 1024, height: 559, alt: post.imageAlt || post.title }]
-        : undefined,
+      siteName: 'AtelierCode',
+      locale: 'fr_FR',
+      images: [image],
     },
+    twitter: { card: 'summary_large_image', title: seoTitle, description, images: [image.url] },
   };
 }
 
@@ -70,6 +75,7 @@ export default async function ArticlePage({ params }: Props) {
   const { slug } = await params;
   const post = getPostBySlug(slug);
   if (!post) notFound();
+  const related = getRelatedPosts(slug);
 
   const articleSchema = {
     '@context': 'https://schema.org',
@@ -95,7 +101,7 @@ export default async function ArticlePage({ params }: Props) {
       url: 'https://www.ateliercode.fr',
       logo: {
         '@type': 'ImageObject',
-        url: 'https://www.ateliercode.fr/favicon.ico',
+        url: 'https://www.ateliercode.fr/images/logo.png',
       },
     },
   };
@@ -192,6 +198,27 @@ export default async function ArticlePage({ params }: Props) {
             </div>
           ))}
         </div>
+
+        {/* Articles liés */}
+        {related.length > 0 && (
+          <nav aria-labelledby="related-title" className="mt-16 border-t border-gray-200 pt-10">
+            <h2 id="related-title" className="text-2xl font-bold text-gray-900 mb-6">
+              À lire aussi
+            </h2>
+            <ul className="space-y-4">
+              {related.map((p) => (
+                <li key={p.slug}>
+                  <Link
+                    href={`/blog/${p.slug}`}
+                    className="text-lg text-gray-900 font-semibold underline decoration-gray-300 hover:decoration-gray-900 underline-offset-2 transition-colors"
+                  >
+                    {p.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
 
         {/* CTA */}
         <div className="mt-16 p-8 md:p-10 bg-gray-900 rounded-2xl text-center relative overflow-hidden">

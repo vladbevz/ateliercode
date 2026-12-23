@@ -17,10 +17,10 @@ import type { Capability } from '../../components/site/CapabilityGrid';
 import { pageMetadata } from '../../lib/site';
 
 const description =
-  'Agence web à Nîmes. Création de sites vitrines, catalogues et boutiques en ligne en Next.js, optimisés pour le référencement local. Artisans, commerçants, PME du Gard.';
+  'Création de sites vitrines, catalogues et boutiques en ligne sur mesure, optimisés pour le référencement local. Artisans, commerçants et PME du Gard.';
 
 export const metadata = pageMetadata({
-  title: 'Création de sites web à Nîmes — vitrine, e-commerce, sur mesure',
+  title: 'Création de site vitrine et e-commerce | AtelierCode Nîmes',
   description,
   path: '/services/sites-web-ecommerce',
 });
@@ -116,7 +116,7 @@ export default function SitesWebEcommercePage() {
   return (
     <ServicePage
       slug="sites-web-ecommerce"
-      h1="Création de sites web à Nîmes et dans le Gard"
+      h1="Création de sites vitrines et e-commerce dans le Gard"
       schemaDescription={description}
       intro={
         <p>

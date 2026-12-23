@@ -1,9 +1,10 @@
 {
   "slug": "automatiser-taches-repetitives-ia-petite-entreprise",
   "title": "Et si vous arrêtiez de perdre du temps avec des tâches que vous pourriez automatiser ?",
-  "seoTitle": "Automatisation et IA pour petite entreprise à Nîmes et dans le Gard",
+  "seoTitle": "Automatisation et IA pour TPE à Nîmes",
   "date": "2026-12-09",
   "excerpt": "Intelligence artificielle, automatisation et outils numériques : des solutions concrètes pour simplifier le quotidien des petites entreprises à Nîmes, dans le Gard et en Occitanie.",
+  "metaDescription": "IA, automatisation et outils numériques : des solutions concrètes pour simplifier le quotidien des petites entreprises à Nîmes et dans le Gard.",
   "category": "Automatisation & outils métier",
   "sections": [
     {
@@ -90,7 +91,7 @@
         "Surtout pas !",
         "C'est même une erreur assez fréquente. On découvre un nouvel outil, puis un autre, puis encore un autre… Et finalement, on se retrouve avec plus de comptes à gérer qu'avant.",
         "Il existe pourtant plusieurs façons de simplifier les choses.",
-        "**Connecter les outils que vous utilisez déjà.** Des solutions comme n8n ou Zapier permettent de faire communiquer différents logiciels entre eux. Par exemple, lorsqu'un client remplit un formulaire, ses informations peuvent être envoyées automatiquement vers votre outil de gestion.",
+        "**Connecter les outils que vous utilisez déjà.** Des solutions comme n8n ou Zapier permettent de [faire communiquer différents logiciels entre eux](/services/automatisation-ia). Par exemple, lorsqu'un client remplit un formulaire, ses informations peuvent être envoyées automatiquement vers votre outil de gestion.",
         "**Ajouter un peu d'intelligence artificielle.** On peut intégrer des modèles comme ChatGPT ou Claude dans certains processus pour analyser des messages, lire des documents ou aider les équipes.",
         "**Créer un outil adapté à votre activité.** Parfois, les logiciels disponibles ne correspondent tout simplement pas à votre façon de travailler. Dans ce cas, une [application métier développée sur mesure](/blog/site-vitrine-ou-application-web-lequel-choisir) peut être une meilleure solution.",
         "Le plus important n'est pas d'utiliser la technologie la plus récente. C'est de trouver quelque chose qui vous simplifie réellement la vie."

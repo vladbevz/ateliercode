@@ -4,6 +4,7 @@
   "seoTitle": "Faille PHP d'octobre : ce qu'il faut savoir",
   "date": "2026-11-02",
   "excerpt": "Le 21 octobre, la CNIL, Météo-France et plusieurs préfectures ont coupé leur site par précaution face à deux failles critiques dans PHP. Voici ce que ça change pour n'importe quel site, y compris le vôtre.",
+  "metaDescription": "Le 21 octobre, la CNIL et Météo-France ont coupé leur site face à deux failles critiques dans PHP. Ce que ça change pour votre site.",
   "category": "Sécurité & maintenance",
   "image": "/images/blog/procedure-depannage-wordpress.jpg.webp",
   "imageAlt": "Trousse de premiers secours à côté du logo WordPress, symbole de l'urgence à sécuriser son site après une faille critique",

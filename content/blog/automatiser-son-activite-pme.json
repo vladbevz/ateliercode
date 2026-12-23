@@ -4,6 +4,7 @@
   "seoTitle": "Automatisation PME : quoi automatiser sans gros budget",
   "date": "2026-12-02",
   "excerpt": "Rapports quotidiens, relances de devis, prise de rendez-vous, documents récurrents : ce qui se fait encore à la main dans beaucoup d'entreprises, ce que ça coûte vraiment de l'outiller, et par où commencer.",
+  "metaDescription": "Rapports quotidiens, relances de devis, rendez-vous, documents : ce qu'une PME peut automatiser, ce que ça coûte vraiment et par où commencer.",
   "category": "Automatisation & outils métier",
   "sections": [
     {
@@ -19,7 +20,7 @@
       "heading": "Ce qu'on entend par automatisation",
       "paragraphs": [
         "Le mot fait peur. Il évoque des robots, de l'intelligence artificielle, des budgets de grands groupes.",
-        "La réalité pour une PME ou un artisan, c'est beaucoup plus simple : remplacer une tâche qui se répète à la main par quelque chose qui tourne tout seul. Un formulaire à la place d'un appel. Un tableau de bord à la place d'un cahier. Une notification automatique à la place d'un email écrit à chaque fois.",
+        "La réalité pour une PME ou un artisan, c'est beaucoup plus simple : [remplacer une tâche qui se répète à la main](/services/automatisation-ia) par quelque chose qui tourne tout seul. Un formulaire à la place d'un appel. Un tableau de bord à la place d'un cahier. Une notification automatique à la place d'un email écrit à chaque fois.",
         "Pas de magie. Juste moins de friction dans ce qu'on fait déjà."
       ]
     },
@@ -46,7 +47,7 @@
       "heading": "Ce que ça coûte",
       "paragraphs": [
         "C'est là que la plupart des gens s'arrêtent avant de commencer : l'idée que l'automatisation est réservée aux grandes structures avec des budgets IT.",
-        "La réalité, c'est qu'un outil sur mesure simple — un formulaire relié à une base de données, un tableau de bord qui centralise les données d'une équipe, un système de rappel automatique — peut être développé pour quelques milliers d'euros. Pas des dizaines.",
+        "La réalité, c'est qu'un [outil sur mesure simple](/services/applications-metier) — un formulaire relié à une base de données, un tableau de bord qui centralise les données d'une équipe, un système de rappel automatique — peut être développé pour quelques milliers d'euros. Pas des dizaines.",
         "Et contrairement à un abonnement SaaS qui ne correspond jamais exactement à ce qu'on fait, un outil conçu pour votre activité fait exactement ce dont vous avez besoin — ni plus, ni moins. Il ne se modifie pas sans votre accord, ne disparaît pas si l'éditeur change de politique, et peut évoluer avec vous."
       ]
     },

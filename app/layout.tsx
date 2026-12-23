@@ -9,12 +9,12 @@ import WhatsAppButton from './components/WhatsAppButton';
 import ScrollRevealProvider from './components/ScrollRevealProvider';
 import { JsonLd } from './components/site/ui';
 import SmoothScroll from './components/site/SmoothScroll';
-import { SITE_URL, localBusinessSchema } from './lib/site';
+import { OG_IMAGE, SITE_URL, localBusinessSchema } from './lib/site';
 import 'html5-device-mockups/dist/device-mockups.min.css';
 
 const inter = Inter({ subsets: ['latin'], display: 'swap' });
 
-const DEFAULT_TITLE = 'Agence web à Nîmes — sites, applications métier, automatisation | AtelierCode';
+const DEFAULT_TITLE = 'AtelierCode — Sites, applications et automatisation à Nîmes';
 const DEFAULT_DESCRIPTION =
   'AtelierCode, agence web à Nîmes : sites web, applications métier et automatisation sur mesure pour les entreprises du Gard et d’Occitanie. Audit gratuit.';
 
@@ -30,13 +30,13 @@ export const metadata: Metadata = {
     title: DEFAULT_TITLE,
     description: DEFAULT_DESCRIPTION,
     url: SITE_URL,
-    images: [{ url: `${SITE_URL}/images/og-cover.png`, width: 1280, height: 720, alt: 'AtelierCode, agence web à Nîmes' }],
+    images: [OG_IMAGE],
   },
   twitter: {
     card: 'summary_large_image',
     title: DEFAULT_TITLE,
     description: DEFAULT_DESCRIPTION,
-    images: [`${SITE_URL}/images/og-cover.png`],
+    images: [OG_IMAGE.url],
   },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true } },
 };

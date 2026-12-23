@@ -2,6 +2,14 @@ import type { Metadata } from 'next';
 
 export const SITE_URL = 'https://www.ateliercode.fr';
 
+/** Image de partage par défaut (réseaux sociaux, messageries). */
+export const OG_IMAGE = {
+  url: `${SITE_URL}/images/og-cover.png`,
+  width: 1280,
+  height: 720,
+  alt: 'AtelierCode, agence web à Nîmes',
+};
+
 export const CONTACT = {
   email: 'contact@ateliercode.fr',
   phone: '07 67 77 29 15',
@@ -82,8 +90,9 @@ export function pageMetadata({
       siteName: 'AtelierCode',
       locale: 'fr_FR',
       type: 'website',
+      images: [OG_IMAGE],
     },
-    twitter: { card: 'summary_large_image', title, description },
+    twitter: { card: 'summary_large_image', title, description, images: [OG_IMAGE.url] },
   };
 }
 
@@ -97,7 +106,8 @@ export const localBusinessSchema = {
   url: SITE_URL,
   telephone: '+33767772915',
   email: CONTACT.email,
-  image: `${SITE_URL}/images/og-cover.png`,
+  image: OG_IMAGE.url,
+  logo: `${SITE_URL}/images/logo.png`,
   address: {
     '@type': 'PostalAddress',
     streetAddress: CONTACT.street,

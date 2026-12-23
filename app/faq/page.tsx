@@ -1,20 +1,12 @@
-import type { Metadata } from 'next';
 import FAQ from '../components/FAQ';
+import { pageMetadata } from '../lib/site';
 
-export const metadata: Metadata = {
-  title: 'FAQ — Création de site web à Nîmes',
+export const metadata = pageMetadata({
+  title: 'FAQ — Création de site web à Nîmes | AtelierCode',
   description:
     'Toutes les réponses à vos questions sur la création de sites web avec AtelierCode : délais de livraison, tarifs, processus, maintenance et support.',
-  alternates: {
-    canonical: 'https://www.ateliercode.fr/faq',
-  },
-  openGraph: {
-    title: 'FAQ — AtelierCode | Questions fréquentes',
-    description:
-      'Toutes les réponses à vos questions sur la création de sites web avec AtelierCode : délais, tarifs, processus et support.',
-    url: 'https://www.ateliercode.fr/faq',
-  },
-};
+  path: '/faq',
+});
 
 const faqSchema = {
   '@context': 'https://schema.org',
@@ -25,7 +17,7 @@ const faqSchema = {
       name: 'Combien de temps pour avoir mon site ?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: '5 à 21 jours selon le projet. Landing page : 2-3 jours. Site vitrine : 5-15 jours. Site avancé : 2-3 semaines.',
+        text: 'Ça dépend du projet : 7 à 15 jours pour un site vitrine, 2 à 4 semaines pour une boutique e-commerce. Pour une application web, le délai est estimé ensemble selon la complexité du projet.',
       },
     },
     {

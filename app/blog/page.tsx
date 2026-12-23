@@ -1,24 +1,16 @@
-import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRight, Calendar } from 'lucide-react';
 import { getAllPosts, formatDate } from '../lib/blog';
 import { PageHeader } from '../components/site/ui';
+import { pageMetadata } from '../lib/site';
 
-export const metadata: Metadata = {
-  title: 'Blog — Conseils web pour pros à Nîmes',
+export const metadata = pageMetadata({
+  title: 'Blog — Conseils web pour pros à Nîmes | AtelierCode',
   description:
     'Guides et conseils pour les professionnels à Nîmes : création de site web, SEO local, e-commerce, applications web.',
-  alternates: {
-    canonical: 'https://www.ateliercode.fr/blog',
-  },
-  openGraph: {
-    title: 'Blog — Conseils web pour pros à Nîmes',
-    description:
-      'Guides et conseils pour les professionnels à Nîmes : création de site web, SEO local, e-commerce, applications web.',
-    url: 'https://www.ateliercode.fr/blog',
-  },
-};
+  path: '/blog',
+});
 
 export default function BlogPage() {
   const posts = getAllPosts();

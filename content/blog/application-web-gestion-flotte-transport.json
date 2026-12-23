@@ -4,6 +4,7 @@
   "seoTitle": "Application web : gestion de flotte",
   "date": "2026-08-03",
   "excerpt": "Un patron de transport sous-traitant gérait vingt chauffeurs, une flotte et des pannes par téléphone, sans visibilité en temps réel sur sa rentabilité. Voici l'application qu'on a construite pour lui.",
+  "metaDescription": "Vingt chauffeurs, une flotte et des pannes gérées par téléphone : voici l'application sur mesure construite pour un patron de transport sous-traitant.",
   "category": "Application web",
   "image": "/images/blog/gestion-flotte-transport.jpg",
   "imageAlt": "Avant/après : un gérant débordé par la paperasse, puis pilotant son activité depuis une tablette",
