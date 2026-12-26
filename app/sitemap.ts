@@ -14,7 +14,7 @@ const LAST_MODIFIED = {
   realisations: '2026-10-11',
   aPropos: '2026-12-02',
   contact: '2026-12-02',
-  faq: '2026-12-23',
+  faq: '2026-12-26',
   nimes: '2026-12-23',
   villes: '2026-12-23',
   // Gabarit des articles : bloc « À lire aussi » (nouveaux liens internes).
