@@ -3,6 +3,7 @@
 import { useId, useState, type FormEvent } from 'react';
 import { Check } from 'lucide-react';
 import { buttonClass } from './ui';
+import { track } from '../../lib/analytics';
 
 type Variant = 'audit' | 'contact';
 
@@ -86,6 +87,7 @@ export default function FormContact({ variant }: { variant: Variant }) {
       if (!res.ok) throw new Error(data.error || 'L’envoi a échoué.');
       form.reset();
       setStatus('sent');
+      track('generate_lead', { form_type: variant });
     } catch (err) {
       setStatus('error');
       setError(

@@ -115,6 +115,7 @@ export default function PolitiqueConfidentialiteContent() {
                     {[
                       { title: "Données de navigation", desc: "Adresse IP, type de navigateur, pages visitées" },
                       { title: "Données techniques", desc: "Appareil utilisé, système d'exploitation" },
+                      { title: "Mesure d'audience, uniquement si vous acceptez les cookies", desc: "Google Analytics et Microsoft Clarity enregistrent les pages visitées, les clics, le défilement et l'envoi d'un formulaire, sans son contenu. Google et Microsoft peuvent traiter ces données hors de l'Union européenne. Vous pouvez changer d'avis à tout moment avec le lien « Gérer les cookies » en bas de page." },
                     ].map((item, i) => (
                       <li key={i} className="flex items-start gap-2 text-sm text-gray-600">
                         <div className="w-1.5 h-1.5 rounded-full bg-gray-300 mt-1.5 flex-shrink-0" />

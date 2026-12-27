@@ -5,6 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Check, X, AlertTriangle } from 'lucide-react';
 import type { AuditResult } from '../api/audit/route';
+import { track } from '../lib/analytics';
 
 type Status = 'good' | 'warning' | 'bad';
 
@@ -423,6 +424,7 @@ export default function Audit() {
       setResult(data);
       setAnalyzedAt(new Date());
       setStatus('results');
+      track('audit_express');
     } catch {
       setErrorMessage('Impossible de contacter le serveur. Réessayez.');
       setStatus('idle');

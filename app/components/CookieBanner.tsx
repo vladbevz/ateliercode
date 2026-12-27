@@ -3,8 +3,7 @@
 import { useState, useEffect } from 'react';
 import Script from 'next/script';
 import Link from 'next/link';
-
-const CONSENT_KEY = 'cookie_consent';
+import { CONSENT_KEY, contactEvent, track } from '../lib/analytics';
 
 export default function CookieBanner() {
   const [consent, setConsent] = useState<'accepted' | 'refused' | null>(null);
@@ -17,6 +16,17 @@ export default function CookieBanner() {
     } else {
       setVisible(true);
     }
+  }, []);
+
+  // Clics sur téléphone, email et WhatsApp, où qu'ils soient dans la page.
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      const link = e.target instanceof Element ? e.target.closest('a[href]') : null;
+      const event = link && contactEvent(link.getAttribute('href') ?? '');
+      if (event) track(event);
+    };
+    document.addEventListener('click', onClick, true);
+    return () => document.removeEventListener('click', onClick, true);
   }, []);
 
   const accept = () => {
