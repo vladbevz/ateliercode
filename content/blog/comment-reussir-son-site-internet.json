@@ -1,0 +1,123 @@
+{
+  "slug": "comment-reussir-son-site-internet",
+  "title": "Comment réussir son site internet : 30 points techniques à vérifier",
+  "seoTitle": "Comment réussir son site internet : 30 points clés",
+  "metaDescription": "Vitesse, mobile, SEO, sécurité, conversion : 30 points techniques concrets pour réussir son site internet, à vérifier avant et après la mise en ligne.",
+  "keywords": [
+    "comment réussir son site internet",
+    "réussir son site web",
+    "checklist site internet",
+    "mise en ligne site internet",
+    "optimiser son site internet"
+  ],
+  "date": "2026-12-27",
+  "excerpt": "Un beau design ne suffit pas. Voici la liste de ce qui se joue sous le capot, point par point, avec les chiffres à viser.",
+  "category": "Création de site web",
+  "image": "/images/blog/reussir-son-site-internet.webp",
+  "imageAlt": "Bureau de développeur : code et maquette de site sur un grand écran, tablette et téléphone à côté",
+  "sections": [
+    {
+      "paragraphs": [
+        "Un site réussi se charge vite, se lit sur un téléphone, se trouve sur Google et donne envie d'appeler. Le reste est de la décoration.",
+        "Voici 30 points à cocher. Si vous faites votre site vous-même, suivez la liste. Si quelqu'un le fait pour vous, envoyez-la-lui et demandez où il en est."
+      ]
+    },
+    {
+      "heading": "1. La vitesse",
+      "paragraphs": [
+        "Testez votre page d'accueil sur PageSpeed Insights, l'outil gratuit de Google. Regardez d'abord le score mobile."
+      ],
+      "list": [
+        "**Affichage principal en moins de 2,5 secondes.** C'est le LCP, le temps que met le plus gros élément visible à apparaître.",
+        "**Réaction au clic en moins de 200 millisecondes.** C'est l'INP. S'il est mauvais, cherchez du côté des scripts trop lourds.",
+        "**Rien qui bouge pendant le chargement.** C'est le CLS, à garder sous 0,1. Indiquez la largeur et la hauteur de chaque image.",
+        "**Images en WebP ou AVIF, à la bonne taille.** Une photo de 4 000 pixels affichée sur 400, c'est du poids pour rien.",
+        "**Chargement différé pour les images du bas de page.** Jamais pour la grande image du haut : elle doit arriver en premier."
+      ]
+    },
+    {
+      "heading": "2. Le mobile",
+      "paragraphs": [
+        "Google explore votre site dans sa version mobile. Prenez votre téléphone, coupez le wifi et ouvrez votre site."
+      ],
+      "list": [
+        "**Texte d'au moins 16 pixels.** S'il faut zoomer pour lire, c'est raté.",
+        "**Boutons d'environ 48 pixels, bien espacés.** Un pouce est moins précis qu'une souris.",
+        "**Numéro de téléphone cliquable.** Un lien « tel: » suffit pour lancer l'appel.",
+        "**Aucun défilement horizontal.** Le coupable est souvent un tableau ou une image trop large.",
+        "**Le bon clavier au bon moment.** Pavé numérique pour un téléphone, touche @ pour un email."
+      ]
+    },
+    {
+      "heading": "3. Le référencement",
+      "paragraphs": [
+        "Google ne devine pas ce que vous faites. Il lit."
+      ],
+      "list": [
+        "**Un titre unique par page, d'environ 60 caractères.** Votre métier et votre ville, pas « Accueil ».",
+        "**Un seul H1, puis des H2 et H3 dans l'ordre.** C'est le sommaire de votre page.",
+        "**Une page par service.** Une page qui parle de tout ne ressort sur rien.",
+        "**Un sitemap envoyé dans Google Search Console.** Vérifiez aussi que votre robots.txt ne bloque pas tout le site : l'oubli est classique après une mise en ligne.",
+        "**Des données structurées.** Le balisage LocalBusiness donne aux moteurs votre adresse, votre téléphone et vos horaires sans ambiguïté."
+      ]
+    },
+    {
+      "paragraphs": [
+        "Votre site est en ligne mais reste introuvable ? On détaille les causes dans [Pourquoi je n'apparais pas sur Google](/blog/site-en-ligne-six-mois-invisible-google)."
+      ]
+    },
+    {
+      "heading": "4. La sécurité",
+      "paragraphs": [
+        "Un petit site intéresse aussi les pirates. Les attaques sont automatiques : elles cherchent une faille, pas une entreprise connue."
+      ],
+      "list": [
+        "**HTTPS partout.** L'adresse en http doit rediriger seule vers la version sécurisée.",
+        "**Des mises à jour régulières.** CMS, thème, extensions, dépendances : une faille connue est vite exploitée.",
+        "**Des sauvegardes automatiques, stockées ailleurs.** Et testées : une sauvegarde jamais restaurée n'est qu'un espoir.",
+        "**La double authentification.** Sur l'administration, l'hébergement et surtout le nom de domaine.",
+        "**Un anti-spam sur les formulaires.** Avec un contrôle des données côté serveur, pas seulement dans le navigateur."
+      ]
+    },
+    {
+      "heading": "5. La prise de contact",
+      "paragraphs": [
+        "Un visiteur convaincu qui ne sait pas où cliquer est un client perdu."
+      ],
+      "list": [
+        "**Ce que vous faites, où, et comment vous joindre.** Les trois doivent être visibles sans faire défiler la page.",
+        "**Une action principale par page.** Appeler, demander un devis ou réserver. Pas les trois au même niveau.",
+        "**Un formulaire court.** Nom, contact, message. Chaque champ en plus fait fuir du monde.",
+        "**Des emails qui arrivent.** Configurez SPF, DKIM et DMARC sur votre domaine, sinon les demandes risquent de finir dans les spams.",
+        "**De vraies preuves.** Vos photos de chantier et vos avis clients valent mieux qu'une banque d'images."
+      ]
+    },
+    {
+      "heading": "6. Les finitions que tout le monde oublie",
+      "paragraphs": [
+        "Elles prennent peu de temps et évitent de gros ennuis."
+      ],
+      "list": [
+        "**Des redirections 301 après une refonte.** Chaque ancienne adresse doit mener à la nouvelle, sinon vous perdez le référencement acquis.",
+        "**Une page 404 utile.** Avec un lien vers l'accueil et vos services.",
+        "**Des mentions légales et des cookies en règle.** Refuser doit être aussi simple qu'accepter.",
+        "**Un contraste suffisant.** Au moins 4,5 pour 1 entre le texte et le fond. Le gris clair sur blanc est élégant, mais illisible au soleil.",
+        "**Une mesure des résultats.** Suivez les appels et les formulaires envoyés, pas seulement les visites."
+      ]
+    },
+    {
+      "heading": "Par où commencer ?",
+      "paragraphs": [
+        "Ne faites pas tout en même temps. Voici l'ordre qui a du sens :",
+        "Vous n'avez pas le temps de tout vérifier ? Notre [audit gratuit](/audit) mesure la vitesse, le SEO technique et la sécurité en moins d'une minute. Pour un site à créer ou à refaire, voyez comment on travaille en tant qu'[agence web à Nîmes](/agence-web/nimes).",
+        "**Un site réussi n'est jamais tout à fait terminé. Mais avec ces 30 points, il part sur de bonnes bases.**"
+      ],
+      "list": [
+        "**Aujourd'hui :** testez votre formulaire et votre numéro depuis un téléphone.",
+        "**Cette semaine :** HTTPS, sauvegardes, double authentification, Search Console.",
+        "**Ce mois-ci :** images, titres des pages, une page par service.",
+        "**Ensuite :** mesurez, corrigez, recommencez."
+      ]
+    }
+  ]
+}

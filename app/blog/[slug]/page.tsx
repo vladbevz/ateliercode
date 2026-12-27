@@ -184,7 +184,7 @@ export default async function ArticlePage({ params }: Props) {
                   {section.list.map((item, i) => (
                     <li key={i} className="flex items-start gap-3 text-gray-600">
                       <div className="mt-2.5 w-1.5 h-1.5 rounded-full bg-gray-400 shrink-0" />
-                      <span className="text-lg leading-relaxed">{item}</span>
+                      <span className="text-lg leading-relaxed">{renderTextWithLinks(item)}</span>
                     </li>
                   ))}
                 </ul>
