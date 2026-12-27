@@ -96,6 +96,15 @@ export function pageMetadata({
   };
 }
 
+/** Tarifs de départ, lisibles par les moteurs et les assistants IA. */
+const startingPrice = (name: string, price: number) => ({
+  '@type': 'Offer',
+  name,
+  priceSpecification: { '@type': 'PriceSpecification', minPrice: price, priceCurrency: 'EUR' },
+  url: `${SITE_URL}/services/sites-web-ecommerce`,
+});
+export const WEB_OFFERS = [startingPrice('Site vitrine', 790), startingPrice('Boutique e-commerce', 1290)];
+
 export const localBusinessSchema = {
   '@context': 'https://schema.org',
   '@type': 'LocalBusiness',
@@ -119,10 +128,13 @@ export const localBusinessSchema = {
   geo: { '@type': 'GeoCoordinates', latitude: 43.8402392, longitude: 4.3564017 },
   areaServed: ['Nîmes', 'Gard', 'Montpellier', 'Occitanie'],
   knowsAbout: ['Next.js', 'React', 'TypeScript', 'PostgreSQL', 'Automatisation', 'Agents IA'],
-  makesOffer: SERVICES.map((s) => ({
-    '@type': 'Offer',
-    itemOffered: { '@type': 'Service', name: s.title, url: `${SITE_URL}${s.href}` },
-  })),
+  makesOffer: [
+    ...SERVICES.map((s) => ({
+      '@type': 'Offer',
+      itemOffered: { '@type': 'Service', name: s.title, description: s.short, url: `${SITE_URL}${s.href}` },
+    })),
+    ...WEB_OFFERS,
+  ],
   priceRange: '€€',
 };
 

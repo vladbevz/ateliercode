@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { Gauge, FileSearch, MapPin, MousePointerClick, Workflow, Check, Plus } from 'lucide-react';
 import Audit from '../components/Audit';
 import FormContact from '../components/site/FormContact';
@@ -179,6 +180,30 @@ export default function AuditPage() {
           <div className="lg:col-span-5">
             <RevealImage photo={PHOTOS.auditReport} parallax sizes="(min-width: 1024px) 440px, 90vw" className="aspect-4/3 lg:aspect-4/5" />
           </div>
+        </div>
+      </Section>
+
+      {/* Audit local */}
+      <Section labelledBy="local-title">
+        <div className="grid gap-8 lg:grid-cols-12 lg:gap-16">
+          <h2 id="local-title" className="text-3xl md:text-4xl font-semibold tracking-[-0.025em] text-gray-900 text-balance lg:col-span-5">
+            Un audit SEO pour les entreprises de Nîmes et du Gard
+          </h2>
+          <Prose className="lg:col-span-7">
+            <p>
+              Un plombier à Nîmes n’a pas les mêmes concurrents qu’une boutique qui vend dans toute la France. L’audit complet part donc des recherches que font vos clients ici : votre métier, votre ville et les communes où vous intervenez.
+            </p>
+            <p>
+              On compare votre site et votre fiche Google à ceux des entreprises qui apparaissent avant vous, puis on vous dit ce qui explique l’écart. À Nîmes et dans les environs, on peut vous présenter le rapport de vive voix.
+            </p>
+            <p>
+              Si le rapport conclut qu’il vaut mieux repartir sur de bonnes bases, notre{' '}
+              <Link href="/agence-web/nimes" className="font-medium text-gray-900 underline decoration-gray-300 underline-offset-4 hover:decoration-gray-900">
+                agence web à Nîmes
+              </Link>{' '}
+              peut s’occuper de la refonte.
+            </p>
+          </Prose>
         </div>
       </Section>
 

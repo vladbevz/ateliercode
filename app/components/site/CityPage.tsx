@@ -20,6 +20,8 @@ export type CityContent = {
   zoneTitle: string;
   zoneText: string;
   zones: { name: string; dept: string; href: string }[];
+  /** Types de projets détaillés (page principale de Nîmes uniquement). */
+  projets?: { title: string; intro: string; items: { title: string; text: string; link: { label: string; href: string } }[] };
 };
 
 const SEGMENTS = [
@@ -132,6 +134,34 @@ export default function CityPage({ city }: { city: CityContent }) {
           </ServiceCard>
         </ServiceGrid>
       </Section>
+
+      {/* Types de projets */}
+      {city.projets && (
+        <Section labelledBy="city-projects">
+          <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
+            <div className="lg:col-span-4">
+              <h2 id="city-projects" className="text-3xl md:text-4xl font-semibold tracking-[-0.025em] text-gray-900 text-balance">
+                {city.projets.title}
+              </h2>
+              <p className="mt-5 text-lg leading-relaxed text-gray-600">{city.projets.intro}</p>
+            </div>
+            <div className="border-t border-gray-200 lg:col-span-8">
+              {city.projets.items.map((p) => (
+                <div key={p.title} className="border-b border-gray-200 py-8">
+                  <h3 className="text-xl font-semibold tracking-[-0.015em] text-gray-900">{p.title}</h3>
+                  <p className="mt-3 max-w-[65ch] text-[17px] leading-relaxed text-gray-600">{p.text}</p>
+                  <Link
+                    href={p.link.href}
+                    className="mt-4 inline-block text-[15px] font-medium text-gray-900 underline decoration-gray-300 underline-offset-4 hover:decoration-gray-900"
+                  >
+                    {p.link.label}
+                  </Link>
+                </div>
+              ))}
+            </div>
+          </div>
+        </Section>
+      )}
 
       {/* Réalisations */}
       <Section tone="muted" labelledBy="city-work">

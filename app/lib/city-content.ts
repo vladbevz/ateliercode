@@ -33,6 +33,32 @@ export const NIMES_CONTENT: CityContent = {
       desc: 'Les quartiers, les mots-clés locaux et les habitudes des consommateurs gardois : votre référencement est ciblé.',
     },
   ],
+  projets: {
+    title: 'Créer, refaire ou développer votre site à Nîmes',
+    intro: 'Quatre types de projets, et la façon dont on les aborde.',
+    items: [
+      {
+        title: 'Création de site internet à Nîmes',
+        text: 'Vous partez de zéro : on prépare une maquette gratuite, puis on rédige les textes avec vous et on développe un site de 4 à 6 pages. Les bases du référencement local sont comprises, pour que Google sache ce que vous faites et où. Dès 790 €, en ligne en 7 à 15 jours.',
+        link: { label: 'Voir ce que comprend un site', href: '/services/sites-web-ecommerce' },
+      },
+      {
+        title: 'Refonte de site internet à Nîmes',
+        text: 'Votre site est lent, daté ou n’amène plus de demandes. On commence par un audit, on garde les contenus qui fonctionnent, et les anciennes adresses sont redirigées vers les nouvelles pour préserver le référencement déjà acquis.',
+        link: { label: 'Faire auditer votre site gratuitement', href: '/audit' },
+      },
+      {
+        title: 'Site internet pour artisan',
+        text: 'Plombier, électricien, maçon, coiffeur : vos clients cherchent un métier et une ville, souvent depuis leur téléphone. Le site montre vos réalisations, votre zone d’intervention et un numéro à appeler en un geste, en complément de votre fiche Google.',
+        link: { label: 'Combien coûte un site pour artisan', href: '/blog/combien-coute-site-internet-artisan-2026' },
+      },
+      {
+        title: 'Développeur React et Next.js à Nîmes',
+        text: 'Pour une application métier, un portail client ou un tableau de bord, vous échangez directement avec le développeur. On travaille en React, Next.js et TypeScript, avec une base PostgreSQL et des connexions à vos outils existants.',
+        link: { label: 'Voir les applications métier', href: '/services/applications-metier' },
+      },
+    ],
+  },
   contenu: [
     'Nîmes, préfecture du Gard et ville d’environ 150 000 habitants, conjugue un centre historique romain parmi les plus visités de France (les Arènes, la Maison Carrée) et un tissu économique fait avant tout de commerces de proximité, d’artisans et de professions libérales. Cette double identité, touristique et locale, crée deux besoins numériques différents : être visible auprès des visiteurs de passage, et être trouvé par les habitants qui cherchent un professionnel près de chez eux.',
     'Le centre-ville historique concentre une forte densité de commerçants et d’indépendants, souvent en concurrence directe avec les zones commerciales périphériques et avec les grandes enseignes déjà bien installées en ligne. Un site bien référencé sur les recherches locales (« plombier Nîmes », « restaurant centre-ville Nîmes ») fait souvent la différence entre un client qui appelle et un client qui passe au résultat suivant sur Google.',
