@@ -38,6 +38,13 @@ export const metadata: Metadata = {
     description: DEFAULT_DESCRIPTION,
     images: [OG_IMAGE.url],
   },
+  icons: {
+    icon: [
+      { url: '/favicon.ico', sizes: '48x48' },
+      { url: '/icon.svg', type: 'image/svg+xml' },
+    ],
+    apple: '/apple-touch-icon.png',
+  },
   robots: { index: true, follow: true, googleBot: { index: true, follow: true } },
 };
 
@@ -57,7 +64,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="fr">
       <head>
-        <link rel="icon" href="/images/favicon.ico" />
         <JsonLd data={[localBusinessSchema, personSchema]} />
       </head>
       <body className={`${inter.className} bg-white text-gray-900 antialiased`}>
