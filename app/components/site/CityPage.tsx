@@ -4,6 +4,7 @@ import { Check } from 'lucide-react';
 import { ButtonLink, CTABanner, Container, Prose, Section, ServiceCard, ServiceGrid, SplitHeading } from './ui';
 import { HeroPhotos, HeroRotation, type HeroSlide } from './hero';
 import { MotionItem, MotionList } from './motion';
+import ProcessScroll from './ProcessScroll';
 import { PHOTOS } from '../../lib/images';
 import { projects } from '../../lib/projects-data';
 
@@ -135,31 +136,31 @@ export default function CityPage({ city }: { city: CityContent }) {
         </ServiceGrid>
       </Section>
 
-      {/* Types de projets */}
+      {/* Types de projets — même défilement que « Comment on travaille » */}
       {city.projets && (
         <Section labelledBy="city-projects">
-          <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
-            <div className="lg:col-span-4">
-              <h2 id="city-projects" className="text-3xl md:text-4xl font-semibold tracking-[-0.025em] text-gray-900 text-balance">
-                {city.projets.title}
-              </h2>
-              <p className="mt-5 text-lg leading-relaxed text-gray-600">{city.projets.intro}</p>
-            </div>
-            <div className="border-t border-gray-200 lg:col-span-8">
-              {city.projets.items.map((p) => (
-                <div key={p.title} className="border-b border-gray-200 py-8">
-                  <h3 className="text-xl font-semibold tracking-[-0.015em] text-gray-900">{p.title}</h3>
-                  <p className="mt-3 max-w-[65ch] text-[17px] leading-relaxed text-gray-600">{p.text}</p>
-                  <Link
-                    href={p.link.href}
-                    className="mt-4 inline-block text-[15px] font-medium text-gray-900 underline decoration-gray-300 underline-offset-4 hover:decoration-gray-900"
-                  >
-                    {p.link.label}
-                  </Link>
-                </div>
-              ))}
-            </div>
-          </div>
+          <ProcessScroll
+            compact
+            titleId="city-projects"
+            title={city.projets.title}
+            intro={<p>{city.projets.intro}</p>}
+            steps={city.projets.items.map((p) => ({
+              title: p.title,
+              body: (
+                <>
+                  <p>{p.text}</p>
+                  <p>
+                    <Link
+                      href={p.link.href}
+                      className="text-[17px] font-medium text-gray-900 underline decoration-gray-300 underline-offset-4 hover:decoration-gray-900"
+                    >
+                      {p.link.label}
+                    </Link>
+                  </p>
+                </>
+              ),
+            }))}
+          />
         </Section>
       )}
 
@@ -183,33 +184,27 @@ export default function CityPage({ city }: { city: CityContent }) {
         </ServiceGrid>
       </Section>
 
-      {/* Pour qui */}
+      {/* Pour qui — même défilement */}
       <Section labelledBy="city-for">
-        <div className="grid gap-10 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-4">
-            <h2 id="city-for" className="text-3xl md:text-4xl font-semibold tracking-[-0.025em] text-gray-900 text-balance">
-              Fait pour les petites entreprises {city.avecDe}
-            </h2>
-            <p className="mt-5 text-lg leading-relaxed text-gray-600">
-              Artisans, commerçants, professions libérales, TPE : votre activité mérite une présence en ligne qui travaille pour vous.
-            </p>
-          </div>
-          <MotionList stagger={0.1} className="border-t border-gray-200 lg:col-span-8">
-            {SEGMENTS.map((s) => (
-              <MotionItem key={s.title} direction="left" className="grid gap-3 border-b border-gray-200 py-7 md:grid-cols-[14rem_1fr] md:gap-8">
-                <h3 className="text-lg font-semibold text-gray-900">{s.title}</h3>
-                <div>
-                  <p className="text-[16px] leading-relaxed text-gray-600">{s.desc}</p>
-                  <ul className="mt-3 flex flex-wrap gap-2">
-                    {s.tags.map((t) => (
-                      <li key={t} className="rounded-full border border-gray-200 px-3 py-1 text-sm text-gray-700">{t}</li>
-                    ))}
-                  </ul>
-                </div>
-              </MotionItem>
-            ))}
-          </MotionList>
-        </div>
+        <ProcessScroll
+          compact
+          titleId="city-for"
+          title={`Fait pour les petites entreprises ${city.avecDe}`}
+          intro={<p>Artisans, commerçants, professions libérales, TPE : votre activité mérite une présence en ligne qui travaille pour vous.</p>}
+          steps={SEGMENTS.map((s) => ({
+            title: s.title,
+            body: (
+              <>
+                <p>{s.desc}</p>
+                <ul className="flex flex-wrap gap-2 pt-2">
+                  {s.tags.map((t) => (
+                    <li key={t} className="rounded-full border border-gray-200 px-3 py-1 text-sm text-gray-700">{t}</li>
+                  ))}
+                </ul>
+              </>
+            ),
+          }))}
+        />
       </Section>
 
       {/* Pourquoi local */}

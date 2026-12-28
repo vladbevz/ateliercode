@@ -12,20 +12,25 @@ export type ProcessStep = { title: string; body: ReactNode };
  * - à droite, chaque étape occupe une hauteur d'écran partielle ; seule l'étape
  *   au centre de l'écran est pleinement lisible.
  * Sur mobile, les étapes s'empilent simplement, toutes lisibles.
+ * `compact` : titres plus petits et liste non ordonnée, pour les pages villes
+ * (intitulés plus longs, sans ordre entre eux).
  */
 export default function ProcessScroll({
   title,
   intro,
   steps,
   titleId,
+  compact = false,
 }: {
   title: string;
   intro: ReactNode;
   steps: ProcessStep[];
   titleId: string;
+  compact?: boolean;
 }) {
   const [active, setActive] = useState(0);
-  const stepsRef = useRef<HTMLOListElement>(null);
+  const stepsRef = useRef<HTMLDivElement>(null);
+  const List = compact ? 'ul' : 'ol';
   const { scrollYProgress } = useScroll({ target: stepsRef, offset: ['start 55%', 'end 55%'] });
   const fill = useSpring(scrollYProgress, { stiffness: 160, damping: 30, mass: 0.4 });
 
@@ -40,7 +45,7 @@ export default function ProcessScroll({
     <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
       <div className="lg:col-span-5">
         <div className="lg:sticky lg:top-32">
-          <h2 id={titleId} className="text-3xl md:text-5xl font-semibold tracking-[-0.03em] text-gray-900">
+          <h2 id={titleId} className={`text-3xl font-semibold tracking-[-0.03em] text-gray-900 text-balance ${compact ? 'md:text-4xl' : 'md:text-5xl'}`}>
             {title}
           </h2>
           <div className="mt-5 max-w-[40ch] text-lg leading-relaxed text-gray-600">{intro}</div>
@@ -72,22 +77,30 @@ export default function ProcessScroll({
         </div>
       </div>
 
-      <ol ref={stepsRef} className="lg:col-span-7">
-        {steps.map((s, i) => (
-          <Step key={s.title} step={s} isActive={i === active} />
-        ))}
-      </ol>
+      <div ref={stepsRef} className="lg:col-span-7">
+        <List>
+          {steps.map((s, i) => (
+            <Step key={s.title} step={s} isActive={i === active} compact={compact} />
+          ))}
+        </List>
+      </div>
     </div>
   );
 }
 
-function Step({ step, isActive }: { step: ProcessStep; isActive: boolean }) {
+function Step({ step, isActive, compact }: { step: ProcessStep; isActive: boolean; compact: boolean }) {
   return (
     <li
       data-active={isActive}
-      className="border-t border-gray-300 py-10 first:border-t-0 first:pt-0 lg:flex lg:min-h-[52vh] lg:flex-col lg:justify-center lg:border-t-0 lg:py-0 lg:transition-opacity lg:duration-500 lg:data-[active=false]:opacity-25"
+      className="border-t border-gray-300 py-10 first:border-t-0 first:pt-0 lg:flex lg:min-h-[52vh] lg:flex-col lg:justify-center lg:border-t-0 lg:py-0 lg:transition-opacity lg:duration-500 lg:data-[active=false]:opacity-25 lg:focus-within:opacity-100!"
     >
-      <h3 className="text-3xl md:text-5xl lg:text-6xl font-semibold tracking-[-0.035em] text-gray-900">{step.title}</h3>
+      <h3
+        className={`font-semibold tracking-[-0.035em] text-gray-900 text-balance ${
+          compact ? 'text-2xl md:text-4xl lg:text-5xl' : 'text-3xl md:text-5xl lg:text-6xl'
+        }`}
+      >
+        {step.title}
+      </h3>
       <div className="mt-5 max-w-[46ch] space-y-3 text-lg md:text-xl leading-relaxed text-gray-600">{step.body}</div>
     </li>
   );
